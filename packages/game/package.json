@@ -1,0 +1,21 @@
+{
+  "name": "@ootmm/game",
+  "version": "0.0.1",
+  "private": true,
+  "description": "The native game (native/), as consumed by the TypeScript packages",
+  "main": "src/index.ts",
+  "scripts": {
+    "setup": "cd ../../native && python3 -m venv .venv && .venv/bin/pip install -q -r requirements.txt",
+    "build": "cd ../../native && node configure.ts --data ../packages/data/dist --dist ../packages/game/dist && ninja"
+  },
+  "devDependencies": {
+    "@ootmm/data": "workspace:*"
+  },
+  "nx": {
+    "targets": {
+      "build": {
+        "cache": false
+      }
+    }
+  }
+}

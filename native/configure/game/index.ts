@@ -1,6 +1,6 @@
 /*
  * Builds a decomp-based game (OoT, MM) into build/<game>/<game>.elf, plus the
- * flat image and file list the generator consumes (dist/<game>.z64, .json).
+ * flat image and file list the generator consumes (<dist>/<game>.z64, .json).
  *
  * Non-matching only: this does what a working ELF needs (spec, assets, audio,
  * overlay relocations), none of the matching machinery.
@@ -10,6 +10,7 @@
  */
 import type { NinjaWriter } from '../ninja.ts';
 import { join } from '../util.ts';
+import { DIST_DIR } from '../options.ts';
 import { DATA_FLAGS, gccObjectFlags } from '../flags.ts';
 import { LOADER_SYMS } from '../loader.ts';
 import { compileC, compileCWithLinkerScript } from '../steps/compile.ts';
@@ -74,7 +75,7 @@ export function configureGame(n: NinjaWriter, game: Game, codegenOutputs: string
   });
 
   /* Outputs for the generator */
-  const dist = [join('dist', `${game.name}.z64`), join('dist', `${game.name}.json`)];
+  const dist = [join(DIST_DIR, `${game.name}.z64`), join(DIST_DIR, `${game.name}.json`)];
   elfToBinary(n, { out: dist[0], elf });
   spec2fs(n, { out: dist[1], elf, spec: spec.spec });
 

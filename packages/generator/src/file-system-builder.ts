@@ -1,13 +1,15 @@
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
 
+import { DIST_DIR } from '@ootmm/game';
+
 import { GAMES } from './config';
 import { RandoFileSystem } from './file-system';
 
 export class RandoFileSystemBuilder {
   async run() {
     const rfs = new RandoFileSystem();
-    const dir = path.resolve(__dirname, '..', 'node_modules', '@ootmm', 'game', 'dist');
+    const dir = DIST_DIR;
     let gameId = 0;
     for (const game of GAMES) {
       gameId++;

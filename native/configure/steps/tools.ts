@@ -87,24 +87,24 @@ export function spec2fs(n: NinjaWriter, args: { out: string; elf: string; spec: 
 /* Writes its outputs only when they change, hence restat */
 const CODEGEN: Rule = {
   name: 'codegen',
-  command: 'pnpm exec tsx codegen.ts',
+  command: 'node codegen.ts $data_dir',
   description: 'CODEGEN',
   restat: true,
 };
 
-/* Headers generated from @ootmm/data */
-export function codegen(n: NinjaWriter, args: { outputs: string[]; implicit: Paths }) {
-  n.build({ rule: CODEGEN, outputs: args.outputs, implicit: args.implicit });
+/* Headers generated from @ootmm/data's JSON */
+export function codegen(n: NinjaWriter, args: { outputs: string[]; dataDir: string; implicit: Paths }) {
+  n.build({ rule: CODEGEN, outputs: args.outputs, implicit: args.implicit, vars: { data_dir: args.dataDir } });
 }
 
 const CONFIGURE: Rule = {
   name: 'configure',
-  command: 'node configure.ts',
+  command: 'node configure.ts $configure_args',
   description: 'CONFIGURE',
   generator: true,
 };
 
 /* Re-run configure.ts when anything it read changes */
-export function regenerate(n: NinjaWriter, args: { implicit: string[] }) {
-  n.build({ rule: CONFIGURE, outputs: 'build.ninja', implicit: args.implicit });
+export function regenerate(n: NinjaWriter, args: { configureArgs: string[]; implicit: string[] }) {
+  n.build({ rule: CONFIGURE, outputs: 'build.ninja', implicit: args.implicit, vars: { configure_args: args.configureArgs } });
 }

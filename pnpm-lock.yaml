@@ -21,17 +21,17 @@ importers:
         specifier: ^6.0.3
         version: 6.0.3
 
-  game:
-    devDependencies:
-      '@ootmm/data':
-        specifier: workspace:*
-        version: link:../packages/data
-
   packages/data:
     devDependencies:
       csv:
         specifier: ^6.3.10
         version: 6.6.4
+
+  packages/game:
+    devDependencies:
+      '@ootmm/data':
+        specifier: workspace:*
+        version: link:../data
 
   packages/generator:
     dependencies:
@@ -40,7 +40,7 @@ importers:
         version: link:../data
       '@ootmm/game':
         specifier: workspace:*
-        version: link:../../game
+        version: link:../game
       yaz0:
         specifier: ^4.0.2
         version: 4.0.2(supports-color@7.2.0)

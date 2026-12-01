@@ -5,6 +5,7 @@
 import type { NinjaWriter } from './ninja.ts';
 import { BUILD_DIR, join, walk } from './util.ts';
 import { ARCH_FLAGS } from './flags.ts';
+import { DIST_DIR } from './options.ts';
 import { compileAsm, compileC } from './steps/compile.ts';
 import { elfToBinary, exportSymbols, link } from './steps/link.ts';
 
@@ -18,8 +19,8 @@ export const LOADER_ELF = join(OUT, 'loader.elf');
 /* Linker script defining the loader's symbols, for linking the games against it */
 export const LOADER_SYMS = join(OUT, 'loader_syms.ld');
 /* Outputs for the generator */
-export const LOADER_BIN = 'dist/loader.bin';
-export const MAKEROM_BIN = 'dist/makerom.bin';
+export const LOADER_BIN = join(DIST_DIR, 'loader.bin');
+export const MAKEROM_BIN = join(DIST_DIR, 'makerom.bin');
 
 const DEFINES = ['-DOOT_VERSION=NTSC_1_0', '-DOOT_REGION=REGION_US', '-DPLATFORM_N64=1', '-DAVOID_UB=1', '-DNON_MATCHING=1'];
 const INCLUDES = ['-Iinclude', '-Iinclude/libc', '-Isrc', `-I${SRC}/include`];

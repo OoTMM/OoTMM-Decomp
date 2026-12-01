@@ -1,6 +1,17 @@
+/*
+ * Generates C headers from @ootmm/data's JSON.
+ *
+ * Usage: node codegen.ts <data dir>
+ */
 import fs from 'fs';
 import path from 'path';
-import * as DATA from '@ootmm/data';
+
+const DATA_DIR = process.argv[2];
+if (!DATA_DIR) {
+  console.error('Usage: node codegen.ts <data dir>');
+  process.exit(1);
+}
+const RAW_GI: { id: string }[] = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'data-gi.json'), 'utf8'));
 
 async function fileExists(filename: string) {
   try {
@@ -14,8 +25,12 @@ async function fileExists(filename: string) {
 
 class CodeGen {
   private data: string[] = [];
+  private filename: string;
+  private guard?: string;
 
-  constructor(private filename: string, private guard?: string) {
+  constructor(filename: string, guard?: string) {
+    this.filename = filename;
+    this.guard = guard;
   }
 
   define(k: string, v: number) {
@@ -80,8 +95,8 @@ async function genGI() {
   const cg = new CodeGen(path.resolve('build', 'include', 'combo', 'gi.h'), "GENERATED_GI_H");
   cg.define('GI_NONE', 0);
   let maxId = 0;
-  for (let i = 0; i < DATA.RAW_GI.length; i++) {
-    const rawGi = DATA.RAW_GI[i];
+  for (let i = 0; i < RAW_GI.length; i++) {
+    const rawGi = RAW_GI[i];
     cg.define(`GI_${rawGi.id}`, i + 1);
     maxId = i + 2;
   }

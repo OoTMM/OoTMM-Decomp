@@ -5,5 +5,5 @@
     "allowImportingTsExtensions": true,
     "erasableSyntaxOnly": true
   },
-  "include": ["configure.ts", "configure/**/*.ts"]
+  "include": ["configure.ts", "codegen.ts", "spec2fs.ts", "configure/**/*.ts"]
 }
