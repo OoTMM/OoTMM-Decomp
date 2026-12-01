@@ -1,12 +1,12 @@
-import { NinjaWriter } from './configure/ninja.ts';
-import { writeRules } from './configure/rules.ts';
-import { configureLoader, LOADER_BIN, LOADER_ELF, MAKEROM_BIN } from './configure/loader.ts';
-import { configureGame } from './configure/game.ts';
-import { OOT } from './configure/oot.ts';
-import { MM } from './configure/mm.ts';
 import fs from 'node:fs';
 import path from 'node:path';
+import { NinjaWriter } from './configure/ninja.ts';
 import { BUILD_DIR, CROSS, ROOT, join, walk } from './configure/util.ts';
+import { codegen, regenerate } from './configure/steps/tools.ts';
+import { configureLoader, LOADER_BIN, LOADER_ELF, MAKEROM_BIN } from './configure/loader.ts';
+import { configureGame } from './configure/game/index.ts';
+import { OOT } from './configure/oot.ts';
+import { MM } from './configure/mm.ts';
 
 function configure() {
   const n = new NinjaWriter();
@@ -18,23 +18,16 @@ function configure() {
   n.variable('cross', CROSS);
   n.newline();
 
-  writeRules(n);
-
   /* Headers generated from @ootmm/data */
   const codegenOutputs = [join(BUILD_DIR, 'include/combo/gi.h')];
-  n.build({ outputs: codegenOutputs, rule: 'codegen', implicit: ['codegen.ts', '../packages/data/dist/data-gi.json'] });
+  codegen(n, { outputs: codegenOutputs, implicit: ['codegen.ts', '../packages/data/dist/data-gi.json'] });
 
   const loader = configureLoader(n);
   const oot = configureGame(n, OOT, codegenOutputs);
   const mm = configureGame(n, MM, codegenOutputs);
 
-  /* Self-regeneration: re-run configure when it, or anything it read, changes */
   n.newline();
-  n.build({
-    outputs: 'build.ninja',
-    rule: 'configure',
-    implicit: ['configure.ts', ...walk('configure', (f) => f.endsWith('.ts')), ...loader.regenDeps, ...oot.regenDeps, ...mm.regenDeps],
-  });
+  regenerate(n, { implicit: ['configure.ts', ...walk('configure', (f) => f.endsWith('.ts')), ...loader.regenDeps, ...oot.regenDeps, ...mm.regenDeps] });
 
   n.newline();
   n.phony('loader', [LOADER_ELF, LOADER_BIN, MAKEROM_BIN]);

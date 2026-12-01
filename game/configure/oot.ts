@@ -1,12 +1,13 @@
 /* Ocarina of Time (NTSC 1.0) */
-import { NinjaWriter } from './ninja.ts';
-import { BUILD_DIR, join } from './util.ts';
-import { ARCH_ASM_FLAGS, ARCH_FLAGS, WARNING_FLAGS } from './flags.ts';
-import { DATA_FLAGS, type Game } from './game.ts';
+import { BUILD_DIR, exists, join } from './util.ts';
+import { ARCH_ASM_FLAGS, ARCH_FLAGS, DATA_FLAGS, WARNING_FLAGS } from './flags.ts';
+import { bin2c, n64texconv } from './steps/assets.ts';
+import { compileAsm, preprocessAndAssemble } from './steps/compile.ts';
+import { partialLink } from './steps/link.ts';
+import type { Game, ObjectRule } from './game/types.ts';
 
-const VERSION = 'ntsc-1.0';
 const SRC = 'src/oot';
-const EXTRACTED = join(SRC, 'extracted', VERSION);
+const EXTRACTED = join(SRC, 'extracted/ntsc-1.0');
 const OUT = join(BUILD_DIR, 'oot');
 const TOOLS = join(SRC, 'tools');
 
@@ -24,19 +25,50 @@ const INCLUDES = [
   `-I${SRC}/src`, `-I${OUT}`, `-I${SRC}`, `-I${EXTRACTED}`,
 ];
 
-const CCASFLAGS = [...DEFINES, '-DF3DEX_GBI_2', ...INCLUDES, ...ARCH_ASM_FLAGS, '-mips3', '-O1'];
-const CPPFLAGS = ['-P', '-xc', '-fno-dollars-in-identifiers', ...DEFINES];
-const DATA_CPPFLAGS = [...CPPFLAGS, `-I${SRC}/include`, '-Iinclude', '-Iinclude/libc', `-I${BUILD_DIR}/include`];
-const ASFLAGS = ['-march=vr4300', '-32', '-no-pad-sections', `-I${SRC}/include`, '-Iinclude', '-Iinclude/libc', `-I${BUILD_DIR}/include`, `-I${EXTRACTED}`];
+const CPP_FLAGS = ['-P', '-xc', '-fno-dollars-in-identifiers', ...DEFINES];
+const C_FLAGS = [...DEFINES, '-DF3DEX_GBI_2', ...INCLUDES, ...ARCH_FLAGS, ...WARNING_FLAGS, '-mips3', '-Os', '-ffast-math', '-fno-unsafe-math-optimizations'];
+const AS_FLAGS = ['-march=vr4300', '-32', '-no-pad-sections', `-I${SRC}/include`, '-Iinclude', '-Iinclude/libc', `-I${BUILD_DIR}/include`, `-I${EXTRACTED}`];
+
+/* src/*.s go through gcc; data/*.s through cpp + as */
+const ASM_FLAGS = [...DEFINES, '-DF3DEX_GBI_2', ...INCLUDES, ...ARCH_ASM_FLAGS, '-mips3', '-O1'];
+const DATA_CPP_FLAGS = [...CPP_FLAGS, `-I${SRC}/include`, '-Iinclude', '-Iinclude/libc', `-I${BUILD_DIR}/include`];
 
 const N64TEXCONV = join(TOOLS, 'assets/n64texconv/n64texconv');
 
-/* Per-object extra flags */
 const OBJECT_FLAGS: Record<string, string[]> = {
   /* Fixed values: the base ROM must be reproducible */
   'src/boot/build': ['\'-DBUILD_CREATOR="ootmm"\'', '\'-DBUILD_DATE="00-00-00"\'', '\'-DBUILD_TIME="00:00:00"\''],
   'src/audio/lib/seqplayer': ['-DMML_VERSION=MML_VERSION_OOT'],
 };
+
+const OBJECT_RULES: ObjectRule[] = [
+  /* z_message and z_game_over, partial-linked together with their data moved into .rodata */
+  {
+    match: (obj) => obj.rel === 'src/code/z_message_z_game_over',
+    build: (ctx, obj) => {
+      const parts = ['src/code/z_message', 'src/code/z_game_over'].map((p) => {
+        ctx.compile(join(OUT, p + '.o'), join(SRC, p + '.c'), DATA_FLAGS);
+        return join(OUT, p + '.o');
+      });
+      const ldscript = join(SRC, 'linker_scripts/data_with_rodata.ld');
+      partialLink(ctx.n, { out: obj.path, inputs: parts, flags: ['-G 0', '-T', ldscript], implicit: ldscript });
+    },
+  },
+
+  /* Undecompiled data */
+  {
+    match: (obj) => obj.rel.startsWith('data/'),
+    build: (ctx, obj) => {
+      preprocessAndAssemble(ctx.n, { out: obj.path, src: join(SRC, obj.rel + '.s'), cppflags: DATA_CPP_FLAGS, asflags: AS_FLAGS, orderOnly: ctx.generated });
+    },
+  },
+
+  /* Hand-written assembly */
+  {
+    match: (obj) => obj.rel.startsWith('src/') && exists(join(SRC, obj.rel + '.s')),
+    build: (ctx, obj) => compileAsm(ctx.n, { out: obj.path, src: join(SRC, obj.rel + '.s'), flags: ASM_FLAGS, orderOnly: ctx.generated }),
+  },
+];
 
 export const OOT: Game = {
   name: 'oot',
@@ -45,9 +77,7 @@ export const OOT: Game = {
   out: OUT,
   tools: TOOLS,
 
-  cppflags: CPPFLAGS,
-  cflags: [...DEFINES, '-DF3DEX_GBI_2', ...INCLUDES, ...ARCH_FLAGS, ...WARNING_FLAGS, '-mips3', '-Os', '-ffast-math', '-fno-unsafe-math-optimizations'],
-  asflags: ASFLAGS,
+  flags: { cpp: CPP_FLAGS, c: C_FLAGS, as: AS_FLAGS },
   mmlVersion: 'MML_VERSION_OOT',
 
   mkldscript: 'mkldscript',
@@ -60,42 +90,21 @@ export const OOT: Game = {
     { out: 'assets/text/message_data.enc.jpn.h', src: 'assets/text/message_data.h', extracted: 'text/message_data.h', charmap: 'assets/text/charmap.jpn.txt', msgencArgs: '--encoding SHIFT-JIS --wchar' },
   ],
 
-  texture(n: NinjaWriter, file: string, out: string, fmt: string, u32: boolean) {
-    /* CI textures also produce a palette */
-    const pal = fmt.startsWith('ci') ? out.replace(/\.inc\.c$/, '.pal.inc.c') : undefined;
-    n.build({ outputs: out, implicitOutputs: pal, rule: 'texconv', inputs: file, implicit: N64TEXCONV, vars: { tool: N64TEXCONV, fmt, u32: u32 ? 'u32' : '', pal: pal ?? '' } });
-    return [out];
-  },
-  blob(n: NinjaWriter, file: string, out: string) {
-    n.build({ outputs: out, rule: 'bin2c', inputs: file, vars: { tool: join(TOOLS, 'bin2c') } });
-  },
-  jpeg(n: NinjaWriter, file: string, out: string) {
-    n.build({ outputs: out, rule: 'texconv', inputs: file, implicit: N64TEXCONV, vars: { tool: N64TEXCONV, fmt: 'JFIF', u32: '', pal: '' } });
-  },
-
-  objectFlags(rel: string) {
-    return OBJECT_FLAGS[rel] ?? [];
+  assets: {
+    texture(n, { src, out, format, u32 }) {
+      /* CI textures also produce their palette */
+      const palette = format.startsWith('ci') ? out.replace(/\.inc\.c$/, '.pal.inc.c') : undefined;
+      n64texconv(n, { tool: N64TEXCONV, out, src, format, u32, palette });
+      return [out];
+    },
+    blob(n, { src, out }) {
+      bin2c(n, { tool: join(TOOLS, 'bin2c'), out, src });
+    },
+    jpeg(n, { src, out }) {
+      n64texconv(n, { tool: N64TEXCONV, out, src, format: 'JFIF' });
+    },
   },
 
-  assembleSource(n: NinjaWriter, obj: string, src: string, orderOnly: string) {
-    if (src.startsWith(join(SRC, 'data/'))) {
-      n.build({ outputs: obj, rule: 'cpp_as', inputs: src, orderOnly, vars: { cppflags: DATA_CPPFLAGS, asflags: ASFLAGS } });
-    } else {
-      n.build({ outputs: obj, rule: 'ccas', inputs: src, orderOnly, vars: { cflags: CCASFLAGS } });
-    }
-  },
-
-  resolveObject(ctx, rel, obj) {
-    if (rel === 'src/code/z_message_z_game_over') {
-      /* Partial link moving z_message and z_game_over data into rodata */
-      const parts = ['src/code/z_message', 'src/code/z_game_over'];
-      for (const p of parts) {
-        ctx.cc(join(OUT, p + '.o'), join(SRC, p + '.c'), DATA_FLAGS);
-      }
-      const ld = join(SRC, 'linker_scripts/data_with_rodata.ld');
-      ctx.n.build({ outputs: obj, rule: 'ld_r', inputs: parts.map((p) => join(OUT, p + '.o')), implicit: ld, vars: { ldflags: ['-G 0', '-T', ld] } });
-      return true;
-    }
-    return false;
-  },
+  objectFlags: (rel) => OBJECT_FLAGS[rel] ?? [],
+  objectRules: OBJECT_RULES,
 };

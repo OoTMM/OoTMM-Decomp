@@ -1,70 +1,58 @@
-import { NinjaWriter } from './ninja.ts';
+/*
+ * The loader: the code IPL3 boots into, shared by both games. It loads a game,
+ * and switches between them. Linked once; the games import its symbols.
+ */
+import type { NinjaWriter } from './ninja.ts';
 import { BUILD_DIR, join, walk } from './util.ts';
 import { ARCH_FLAGS } from './flags.ts';
+import { compileAsm, compileC } from './steps/compile.ts';
+import { elfToBinary, exportSymbols, link } from './steps/link.ts';
 
 /* The loader owns RAM from 0x80000400 up to this address; games start here */
 export const LOADER_RAM_END = 0x80010000;
 
-const LOADER_ROOT = 'src/loader';
-const LOADER_OUT = join(BUILD_DIR, 'loader');
-export const LOADER_ELF = join(LOADER_OUT, 'loader.elf');
+const SRC = 'src/loader';
+const OUT = join(BUILD_DIR, 'loader');
+
+export const LOADER_ELF = join(OUT, 'loader.elf');
 /* Linker script defining the loader's symbols, for linking the games against it */
-export const LOADER_SYMS = join(LOADER_OUT, 'loader_syms.ld');
-/* Outputs consumed by the generator */
+export const LOADER_SYMS = join(OUT, 'loader_syms.ld');
+/* Outputs for the generator */
 export const LOADER_BIN = 'dist/loader.bin';
 export const MAKEROM_BIN = 'dist/makerom.bin';
 
-export function configureLoader(n: NinjaWriter) {
-  const defines = ['-DOOT_VERSION=NTSC_1_0', '-DOOT_REGION=REGION_US', '-DPLATFORM_N64=1', '-DAVOID_UB=1', '-DNON_MATCHING=1'];
-  const includes = ['-Iinclude', '-Iinclude/libc', '-Isrc', `-I${LOADER_ROOT}/include`];
-  const cflags = [...ARCH_FLAGS, '-mips3', '-O2', ...defines, ...includes];
+const DEFINES = ['-DOOT_VERSION=NTSC_1_0', '-DOOT_REGION=REGION_US', '-DPLATFORM_N64=1', '-DAVOID_UB=1', '-DNON_MATCHING=1'];
+const INCLUDES = ['-Iinclude', '-Iinclude/libc', '-Isrc', `-I${SRC}/include`];
+const FLAGS = [...ARCH_FLAGS, '-mips3', '-O2', ...DEFINES, ...INCLUDES];
 
+/* IPL3 comes from the extracted OoT ROM */
+const IPL3 = 'src/oot/extracted/ntsc-1.0/incbin/ipl3';
+
+export function configureLoader(n: NinjaWriter) {
   n.newline();
   n.comment('Loader');
 
   /* entry.S must be the first object: it is the code at 0x80000400 */
-  const srcRoot = join(LOADER_ROOT, 'src');
-  const sources = [join(LOADER_ROOT, 'entry.S'), ...walk(srcRoot, (f) => /\.(c|s|S)$/.test(f))];
-  const objs: string[] = [];
-  for (const src of sources) {
-    const rel = src.startsWith(srcRoot + '/') ? src.slice(srcRoot.length + 1) : src.slice(LOADER_ROOT.length + 1);
-    const obj = join(LOADER_OUT, rel + '.o');
-    n.build({ outputs: obj, rule: src.endsWith('.c') ? 'cc' : 'ccas', inputs: src, vars: { cflags } });
-    objs.push(obj);
-  }
-
-  const ldscript = join(LOADER_ROOT, 'loader.ld');
-  const map = join(LOADER_OUT, 'loader.map');
-  n.build({
-    outputs: LOADER_ELF,
-    implicitOutputs: map,
-    rule: 'ld',
-    inputs: objs,
-    implicit: ldscript,
-    vars: { ldscript, map, ldflags: '--orphan-handling=error' },
+  const srcDir = join(SRC, 'src');
+  const objects = [join(SRC, 'entry.S'), ...walk(srcDir, (f) => /\.(c|s|S)$/.test(f))].map((src) => {
+    const rel = src.startsWith(srcDir + '/') ? src.slice(srcDir.length + 1) : src.slice(SRC.length + 1);
+    const out = join(OUT, rel + '.o');
+    (src.endsWith('.c') ? compileC : compileAsm)(n, { out, src, flags: FLAGS });
+    return out;
   });
-  n.build({ outputs: LOADER_SYMS, rule: 'syms_ld', inputs: LOADER_ELF });
 
-  /* Flat loader image, as loaded by IPL3 at 0x80000400 */
-  n.build({ outputs: LOADER_BIN, rule: 'objcopy_binary', inputs: LOADER_ELF });
+  link(n, { out: LOADER_ELF, map: join(OUT, 'loader.map'), ldscript: join(SRC, 'loader.ld'), flags: ['--orphan-handling=error'], inputs: objects });
+  exportSymbols(n, { out: LOADER_SYMS, elf: LOADER_ELF });
 
-  /*
-   * ROM header + IPL3. The header's entrypoint comes from the loader.
-   * IPL3 is taken from the extracted OoT ROM.
-   */
-  const makeromObj = join(LOADER_OUT, 'makerom.o');
-  const makeromElf = join(LOADER_OUT, 'makerom.elf');
-  const ipl3 = 'src/oot/extracted/ntsc-1.0/incbin/ipl3';
-  n.build({ outputs: makeromObj, rule: 'ccas', inputs: join(LOADER_ROOT, 'makerom.S'), implicit: ipl3, vars: { cflags: [...cflags, '-Wa,-Isrc'] } });
-  n.build({
-    outputs: makeromElf,
-    implicitOutputs: join(LOADER_OUT, 'makerom.map'),
-    rule: 'ld',
-    inputs: makeromObj,
-    implicit: [join(LOADER_ROOT, 'raw.ld'), LOADER_SYMS],
-    vars: { ldscript: join(LOADER_ROOT, 'raw.ld'), map: join(LOADER_OUT, 'makerom.map'), ldflags: ['-T', LOADER_SYMS] },
-  });
-  n.build({ outputs: MAKEROM_BIN, rule: 'objcopy_binary', inputs: makeromElf, vars: { flags: '-j .text' } });
+  /* Flat image, as IPL3 loads it at 0x80000400 */
+  elfToBinary(n, { out: LOADER_BIN, elf: LOADER_ELF });
 
-  return { regenDeps: [srcRoot] };
+  /* ROM header + IPL3. The header's entrypoint comes from the loader */
+  const makeromObj = join(OUT, 'makerom.o');
+  const makeromElf = join(OUT, 'makerom.elf');
+  compileAsm(n, { out: makeromObj, src: join(SRC, 'makerom.S'), flags: [...FLAGS, '-Wa,-Isrc'], implicit: IPL3 });
+  link(n, { out: makeromElf, map: join(OUT, 'makerom.map'), ldscript: join(SRC, 'raw.ld'), flags: ['-T', LOADER_SYMS], inputs: makeromObj, implicit: LOADER_SYMS });
+  elfToBinary(n, { out: MAKEROM_BIN, elf: makeromElf, sections: ['.text'] });
+
+  return { regenDeps: [srcDir] };
 }
