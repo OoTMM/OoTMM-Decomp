@@ -1,5 +1,6 @@
 {
   "name": "@ootmm/game",
+  "type": "module",
   "scripts": {
     "build": "make"
   },
