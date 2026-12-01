@@ -1,18 +1,12 @@
-/*
- * Generates build.ninja for the native game build.
- *
- * Usage: node configure.ts && ninja
- *
- * Written in erasable-only TypeScript (no enums / parameter properties) so it
- * runs directly with Node's built-in type stripping, without tsx.
- */
 import { NinjaWriter } from './configure/ninja.ts';
 import { writeRules } from './configure/rules.ts';
 import { configureLoader, LOADER_BIN, LOADER_ELF, MAKEROM_BIN } from './configure/loader.ts';
 import { configureGame } from './configure/game.ts';
 import { OOT } from './configure/oot.ts';
 import { MM } from './configure/mm.ts';
-import { BUILD_DIR, CROSS, join, walk, writeIfChanged } from './configure/util.ts';
+import fs from 'node:fs';
+import path from 'node:path';
+import { BUILD_DIR, CROSS, ROOT, join, walk } from './configure/util.ts';
 
 function configure() {
   const n = new NinjaWriter();
@@ -51,4 +45,9 @@ function configure() {
   return n.toString();
 }
 
-writeIfChanged('build.ninja', configure());
+/*
+ * Always write build.ninja, even when unchanged: ninja re-runs configure until
+ * build.ninja is newer than its inputs. Edges whose commands didn't change are
+ * not rebuilt anyway.
+ */
+fs.writeFileSync(path.join(ROOT, 'build.ninja'), configure());
