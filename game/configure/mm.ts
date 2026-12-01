@@ -64,20 +64,9 @@ export const MM: Game = {
 
   objectFlags(rel: string) {
     const flags: string[] = [];
-    if (rel.startsWith('src/')) {
-      /* Strings in the sources are EUC-JP in the original game */
-      flags.push('-fexec-charset=euc-jp');
-    }
-    if (rel.startsWith('src/overlays/')) {
-      /* Keeps relocations in a form fado understands */
-      flags.push('-fno-merge-constants', '-mno-explicit-relocs', '-mno-split-addresses');
-    }
     if (rel.startsWith('assets/')) {
       /* Some assets still contain hardcoded pointers */
       flags.push('-Wno-error=int-conversion');
-    }
-    if (rel === 'src/libultra/libc/ll') {
-      flags.push('-Ofast');
     }
     if (rel === 'src/audio/lib/seqplayer') {
       flags.push('-DMML_VERSION=MML_VERSION_MM');

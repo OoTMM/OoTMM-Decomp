@@ -11,7 +11,7 @@
   "dependencies": {
     "@ootmm/data": "workspace:*",
     "@ootmm/game": "workspace:*",
-    "yaz0": "^4.0.3"
+    "yaz0": "^4.0.2"
   },
   "nx": {
     "targets": {

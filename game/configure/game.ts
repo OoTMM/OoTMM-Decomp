@@ -20,6 +20,27 @@ import { LOADER_RAM_END, LOADER_SYMS } from './loader.ts';
  */
 export const DATA_FLAGS = ['-fno-zero-initialized-in-bss', '-fno-toplevel-reorder'];
 
+/* Per-object flags both decomps need when building with GCC */
+function gccObjectFlags(rel: string): string[] {
+  const flags: string[] = [];
+  if (rel.startsWith('src/')) {
+    /* Strings in the sources are EUC-JP in the original games */
+    flags.push('-fexec-charset=euc-jp');
+  }
+  if (rel.startsWith('src/overlays/')) {
+    /*
+     * Overlays are relocated at runtime from fado's tables. The relocator pairs each
+     * %lo with the lui (%hi) that loaded the same register, so keep %hi/%lo pairs on
+     * the same register and constants inside the overlay.
+     */
+    flags.push('-fno-merge-constants', '-mno-explicit-relocs', '-mno-split-addresses');
+  }
+  if (rel === 'src/libultra/libc/ll') {
+    flags.push('-Ofast');
+  }
+  return flags;
+}
+
 /* Python for the decomp's scripts (see requirements.txt) */
 export const PYTHON = '.venv/bin/python3';
 
@@ -206,7 +227,7 @@ export function configureGame(n: NinjaWriter, game: Game, codegenOutputs: string
     barrier,
     cc(obj, src, extra = []) {
       const rel = obj.slice(OUT.length + 1, -'.o'.length);
-      n.build({ outputs: obj, rule: 'cc', inputs: src, orderOnly: barrier, vars: { cflags: [...game.cflags, ...game.objectFlags(rel), ...extra] } });
+      n.build({ outputs: obj, rule: 'cc', inputs: src, orderOnly: barrier, vars: { cflags: [...game.cflags, ...gccObjectFlags(rel), ...game.objectFlags(rel), ...extra] } });
     },
     ccDataWithRodata(obj, src, extra = [], implicit = []) {
       const rel = obj.slice(OUT.length + 1, -'.o'.length);
@@ -216,7 +237,7 @@ export function configureGame(n: NinjaWriter, game: Game, codegenOutputs: string
         inputs: src,
         implicit: [...implicit, dataWithRodata],
         orderOnly: barrier,
-        vars: { cflags: [...game.cflags, ...game.objectFlags(rel), ...DATA_FLAGS, ...extra], ldscript: dataWithRodata },
+        vars: { cflags: [...game.cflags, ...gccObjectFlags(rel), ...game.objectFlags(rel), ...DATA_FLAGS, ...extra], ldscript: dataWithRodata },
       });
     },
   };
@@ -292,7 +313,12 @@ export function configureGame(n: NinjaWriter, game: Game, codegenOutputs: string
     },
   });
 
-  return { elf, regenDeps };
+  /* Outputs consumed by the generator: flat ROM image + file list */
+  const dist = [join('dist', `${game.name}.z64`), join('dist', `${game.name}.json`)];
+  n.build({ outputs: dist[0], rule: 'objcopy_binary', inputs: elf });
+  n.build({ outputs: dist[1], rule: 'spec2fs', inputs: elf, implicit: [spec, 'spec2fs.ts'], vars: { spec } });
+
+  return { elf, dist, regenDeps };
 }
 
 /* -------------------------------------------------------------------------- */

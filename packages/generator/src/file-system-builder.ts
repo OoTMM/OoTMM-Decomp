@@ -31,16 +31,12 @@ export class RandoFileSystemBuilder {
       rfs.meta.games[game].ram = metadata.game.ram;
     }
 
-    /* Make the loader & makerom unique */
-    rfs.deleteFile('mm/makerom');
-    rfs.deleteFile('mm/loader');
-
-    const makerom = rfs.findFile('oot/makerom')!;
-    const loader = rfs.findFile('oot/loader')!;
-    makerom.name = 'makerom';
-    loader.name = 'loader';
-    makerom.id = 0;
-    loader.id = 1;
+    /* The loader & makerom are built once, separately from the games */
+    for (const [id, name] of [[0, 'makerom'], [1, 'loader']] as const) {
+      const buf = await fs.readFile(path.join(dir, `${name}.bin`));
+      const data = new Uint8Array(buf.buffer, buf.byteOffset, buf.byteLength);
+      rfs.addFile({ id, name, data, compressed: false, dma: {} });
+    }
 
     /* Delete the old dmadata */
     rfs.deleteFile('oot/dmadata');

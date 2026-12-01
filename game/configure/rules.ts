@@ -44,6 +44,16 @@ export function writeRules(n: NinjaWriter) {
     command: '${cross}objcopy -I binary -O elf32-big $in $out',
     description: 'OBJCOPY $out',
   });
+  /* ELF -> flat image laid out by load address */
+  n.rule('objcopy_binary', {
+    command: '${cross}objcopy --gap-fill=0x00 -O binary $flags $in $out',
+    description: 'OBJCOPY $out',
+  });
+  /* Game ELF + spec -> file list consumed by the generator */
+  n.rule('spec2fs', {
+    command: 'node spec2fs.ts $spec $in $out',
+    description: 'SPEC2FS $out',
+  });
   n.rule('ld_r', {
     command: '${cross}ld -r $ldflags -o $out $in',
     description: 'LD $out',

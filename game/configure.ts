@@ -8,7 +8,7 @@
  */
 import { NinjaWriter } from './configure/ninja.ts';
 import { writeRules } from './configure/rules.ts';
-import { configureLoader, LOADER_ELF } from './configure/loader.ts';
+import { configureLoader, LOADER_BIN, LOADER_ELF, MAKEROM_BIN } from './configure/loader.ts';
 import { configureGame } from './configure/game.ts';
 import { OOT } from './configure/oot.ts';
 import { MM } from './configure/mm.ts';
@@ -43,10 +43,10 @@ function configure() {
   });
 
   n.newline();
-  n.phony('loader', LOADER_ELF);
-  n.phony('oot', oot.elf);
-  n.phony('mm', mm.elf);
-  n.default([LOADER_ELF, oot.elf, mm.elf]);
+  n.phony('loader', [LOADER_ELF, LOADER_BIN, MAKEROM_BIN]);
+  n.phony('oot', [oot.elf, ...oot.dist]);
+  n.phony('mm', [mm.elf, ...mm.dist]);
+  n.default(['loader', 'oot', 'mm']);
 
   return n.toString();
 }

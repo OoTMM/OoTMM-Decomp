@@ -2,7 +2,7 @@
   "name": "@ootmm/game",
   "type": "module",
   "scripts": {
-    "build": "make"
+    "build": "node configure.ts && ninja"
   },
   "dependencies": {
   },
@@ -14,7 +14,11 @@
       "build": {
         "inputs": [
           "{projectRoot}/src/**/*",
-          "{projectRoot}/include/**/*"
+          "{projectRoot}/include/**/*",
+          "{projectRoot}/configure.ts",
+          "{projectRoot}/configure/**/*",
+          "{projectRoot}/codegen.ts",
+          "{projectRoot}/spec2fs.ts"
         ],
         "outputs": [
           "{projectRoot}/dist/**/*"
