@@ -1,11 +1,3 @@
-/*
- * Objects shared by both games (see spec/gi_objects.inc), appended to each game's
- * object table: DEFINE_OBJECT(segment name, enum value).
- *
- * No include guard: like the games' own object_table.h, this is included several
- * times with different DEFINE_OBJECT definitions.
- */
-
 DEFINE_OBJECT(object_gi_nutsmask, OBJECT_GI_NUTSMASK)
 DEFINE_OBJECT(object_gi_melody, OBJECT_GI_MELODY)
 DEFINE_OBJECT(object_gi_heart, OBJECT_GI_HEART)
@@ -40,8 +32,6 @@ DEFINE_OBJECT(object_gi_sutaru, OBJECT_GI_SUTARU)
 DEFINE_OBJECT(object_gi_insect, OBJECT_GI_INSECT)
 DEFINE_OBJECT(object_gi_ghost, OBJECT_GI_GHOST)
 DEFINE_OBJECT(object_gi_soul, OBJECT_GI_SOUL)
-
-// Only in OoT originally
 DEFINE_OBJECT(object_gi_jewel, OBJECT_GI_JEWEL)
 DEFINE_OBJECT(object_gi_medal, OBJECT_GI_MEDAL)
 DEFINE_OBJECT(object_gi_shield_1, OBJECT_GI_SHIELD_1)
@@ -78,8 +68,6 @@ DEFINE_OBJECT(object_gi_goddess, OBJECT_GI_GODDESS)
 DEFINE_OBJECT(object_gi_fire, OBJECT_GI_FIRE)
 DEFINE_OBJECT(object_gi_butterfly, OBJECT_GI_BUTTERFLY)
 DEFINE_OBJECT(object_gi_dekupouch, OBJECT_GI_DEKUPOUCH)
-
-// Only in MM originally
 DEFINE_OBJECT(object_gi_mask18, OBJECT_GI_MASK18)
 DEFINE_OBJECT(object_gi_bottle_red, OBJECT_GI_BOTTLE_RED)
 DEFINE_OBJECT(object_gi_bottle_15, OBJECT_GI_BOTTLE_15)
