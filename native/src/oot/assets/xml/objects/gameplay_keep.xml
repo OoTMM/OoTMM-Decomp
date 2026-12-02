@@ -972,7 +972,7 @@
         <DList Name="gEffFire1DL" Offset="0x52A10"/>
         <DList Name="gEffFire2DL" Offset="0x52AD0"/>
         <Texture Name="gDecorativeFlameMaskTex" OutName="eff_fire_mask" Format="i4" Width="32" Height="128" Offset="0x52B90"/>
-        <Texture Name="gDecorativeFlameTex" OutName="eff_fire" Format="i8" Width="32" Height="64" Offset="0x53390"/>
+        <Texture Name="gEffFireTex" OutName="eff_fire" Format="i8" Width="32" Height="64" Offset="0x53390"/>
         <DList Name="gUnusedUnknownShape1DL" Offset="0x547E0"/>
         <DList Name="gUnusedUnknownShape1RefDL" Offset="0x54B60"/>
         <DList Name="gUnusedUnknownShape2DL" Offset="0x55810"/>

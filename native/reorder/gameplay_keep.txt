@@ -13,3 +13,6 @@ gSpinAttack2Tex
 gSwordBeam1Tex
 gSwordBeam2Tex
 gEffIceFragmentTex
+gUnknownWoodBoardTex
+gUnknownCircle6Tex
+gEffFireTex

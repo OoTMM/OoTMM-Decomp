@@ -1137,7 +1137,7 @@
         <Texture Name="gEffUnknown10Tex" OutName="tex_0447B0" Format="i8" Width="32" Height="32" Offset="0x447B0" />
         <Texture Name="gEffUnknown11Tex" OutName="tex_044BB0" Format="i8" Width="32" Height="32" Offset="0x44BB0" />
         <Texture Name="gEffIceFragmentTex" OutName="eff_ice_fragment" Format="i8" Width="32" Height="32" Offset="0x44FB0" />
-        <Texture Name="gameplay_keep_Tex_0453B0" OutName="tex_0453B0" Format="i8" Width="32" Height="32" Offset="0x453B0" />
+        <Texture Name="gUnknownWoodBoardTex" OutName="tex_0453B0" Format="i8" Width="32" Height="32" Offset="0x453B0" />
 
         <!-- Goron Elegy of Emptiness Shell -->
         <DList Name="gElegyShellGoronDL" Offset="0x48DF0" /> <!-- Original name is "pgs_zo_model" -->
@@ -1242,7 +1242,7 @@
 
         <TextureAnimation Name="gameplay_keep_Matanimheader_054F18" Offset="0x54F18" />
 
-        <Texture Name="gameplay_keep_Tex_054F20" OutName="tex_054F20" Format="i8" Width="32" Height="32" Offset="0x54F20" />
+        <Texture Name="gUnknownCircle6Tex" OutName="tex_054F20" Format="i8" Width="32" Height="32" Offset="0x54F20" />
         <DList Name="gameplay_keep_DL_055360" Offset="0x55360" />
         <DList Name="gameplay_keep_DL_055620" Offset="0x55620" />
         <DList Name="gameplay_keep_DL_055628" Offset="0x55628" />
