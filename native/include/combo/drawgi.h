@@ -10,11 +10,13 @@ typedef void (*DrawGiFunc)(PlayState*, s16);
 typedef struct DrawGiEntry
 {
     DrawGiFunc func;
-    void*      params[8];
+    void*      dlists[8];
 }
 DrawGiEntry;
 
 extern const DrawGiEntry kDrawGiEntries[];
+
+void GetItem_DrawGi(PlayState* play, s16 gi);
 
 void GetItem_DrawOpa0(PlayState* play, s16 drawId);
 void GetItem_DrawOpa01(PlayState* play, s16 drawId);

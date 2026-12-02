@@ -14,6 +14,7 @@ extern struct PadMgr gPadMgr;
 extern struct IrqMgr gIrqMgr;
 
 #include <combo/heap.h>
+#include <combo/cache.h>
 #include "libc64/malloc.h"
 #include "libu64/rcp_utils.h"
 #include "libu64/runtime.h"
@@ -102,6 +103,7 @@ void Main(void* arg) {
            fb, gSystemHeapSize);
     Runtime_Init((void*)systemHeapStart, gSystemHeapSize);
     ComboHeap_Init();
+    ComboCache_Init();
 
     Regs_Init();
 

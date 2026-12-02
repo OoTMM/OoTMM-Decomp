@@ -18,6 +18,7 @@
 #include "z64play.h"
 #include "z64player.h"
 #include "z64save.h"
+#include <combo/drawgi.h>
 
 #include "assets/objects/gameplay_keep/gameplay_keep.h"
 
@@ -1014,19 +1015,9 @@ void EnItem00_Draw(Actor* thisx, PlayState* play) {
                 break;
             case ITEM00_RECOVERY_HEART:
                 if (this->despawnTimer < 0) {
-                    if (this->despawnTimer == -1) {
-                        s8 objectSlot = Object_GetSlot(&play->objectCtx, OBJECT_GI_HEART);
-
-                        if (Object_IsLoaded(&play->objectCtx, objectSlot)) {
-                            this->actor.objectSlot = objectSlot;
-                            Actor_SetObjectDependency(play, &this->actor);
-                            this->despawnTimer = -2;
-                        }
-                    } else {
-                        mtxScale = 16.0f;
-                        Matrix_Scale(mtxScale, mtxScale, mtxScale, MTXMODE_APPLY);
-                        GetItem_Draw(play, GID_RECOVERY_HEART);
-                    }
+                    mtxScale = 16.0f;
+                    Matrix_Scale(mtxScale, mtxScale, mtxScale, MTXMODE_APPLY);
+                    GetItem_DrawGi(play, GI_OOT_RECOVERY_HEART);
                     break;
                 }
                 FALLTHROUGH;
@@ -1046,16 +1037,16 @@ void EnItem00_Draw(Actor* thisx, PlayState* play) {
                 EnItem00_DrawCollectible(this, play);
                 break;
             case ITEM00_SHIELD_DEKU:
-                GetItem_Draw(play, GID_SHIELD_DEKU);
+                GetItem_DrawGi(play, GI_OOT_SHIELD_DEKU);
                 break;
             case ITEM00_SHIELD_HYLIAN:
-                GetItem_Draw(play, GID_SHIELD_HYLIAN);
+                GetItem_DrawGi(play, GI_OOT_SHIELD_HYLIAN);
                 break;
             case ITEM00_TUNIC_ZORA:
-                GetItem_Draw(play, GID_TUNIC_ZORA);
+                GetItem_DrawGi(play, GI_OOT_TUNIC_ZORA);
                 break;
             case ITEM00_TUNIC_GORON:
-                GetItem_Draw(play, GID_TUNIC_GORON);
+                GetItem_DrawGi(play, GI_OOT_TUNIC_GORON);
                 break;
             case ITEM00_FLEXIBLE:
                 break;

@@ -5,6 +5,7 @@
 #include "assets/objects/object_gi_hearts/object_gi_hearts.h"
 #include "overlays/actors/ovl_En_Elf/z_en_elf.h"
 #include "overlays/actors/ovl_En_Elforg/z_en_elforg.h"
+#include <combo/drawgi.h>
 
 #define FLAGS 0x00000000
 
@@ -723,18 +724,8 @@ void EnItem00_Draw(Actor* thisx, PlayState* play) {
 
             case ITEM00_RECOVERY_HEART:
                 if (this->unk152 < 0) {
-                    if (this->unk152 == -1) {
-                        s8 objectSlot = Object_GetSlot(&play->objectCtx, OBJECT_GI_HEART);
-
-                        if (Object_IsLoaded(&play->objectCtx, objectSlot)) {
-                            this->actor.objectSlot = objectSlot;
-                            Actor_SetObjectDependency(play, &this->actor);
-                            this->unk152 = -2;
-                        }
-                    } else {
-                        Matrix_Scale(16.0f, 16.0f, 16.0f, MTXMODE_APPLY);
-                        GetItem_Draw(play, GID_RECOVERY_HEART);
-                    }
+                    Matrix_Scale(16.0f, 16.0f, 16.0f, MTXMODE_APPLY);
+                    GetItem_DrawGi(play, GI_MM_RECOVERY_HEART);
                     break;
                 }
                 FALLTHROUGH;
@@ -755,15 +746,15 @@ void EnItem00_Draw(Actor* thisx, PlayState* play) {
                 break;
 
             case ITEM00_SHIELD_HERO:
-                GetItem_Draw(play, GID_SHIELD_HERO);
+                GetItem_DrawGi(play, GI_MM_SHIELD_HERO);
                 break;
 
             case ITEM00_MAP:
-                GetItem_Draw(play, GID_DUNGEON_MAP);
+                GetItem_DrawGi(play, GI_MM_MAP);
                 break;
 
             case ITEM00_COMPASS:
-                GetItem_Draw(play, GID_COMPASS);
+                GetItem_DrawGi(play, GI_MM_COMPASS);
                 break;
 
             case ITEM00_MASK:

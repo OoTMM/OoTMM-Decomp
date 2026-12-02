@@ -1,4 +1,5 @@
 #include <combo.h>
+#include <combo/cache.h>
 #include "PR/ultratypes.h"
 #include "functions.h"
 
@@ -1053,6 +1054,8 @@ void Play_UpdateMain(PlayState* this) {
 }
 
 void Play_Update(PlayState* this) {
+    ComboCache_Update();
+
     if (!sBombersNotebookOpen) {
         if (this->pauseCtx.bombersNotebookOpen) {
             sBombersNotebookOpen = true;

@@ -43,6 +43,7 @@ struct PadMgr gPadMgr;
 #include "z64nmi_buff.h"
 #include "z64thread.h"
 #include <combo/heap.h>
+#include <combo/cache.h>
 
 s32 gScreenWidth = SCREEN_WIDTH;
 s32 gScreenHeight = SCREEN_HEIGHT;
@@ -65,6 +66,7 @@ void Main(void* arg) {
     gSystemHeapSize = (uintptr_t)(OS_PHYSICAL_TO_K0(osMemSize)) - sysHeap;
     SystemHeap_Init((void*)sysHeap, gSystemHeapSize);
     ComboHeap_Init();
+    ComboCache_Init();
 
     Regs_Init();
 
