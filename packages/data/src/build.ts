@@ -114,30 +114,95 @@ emit('data-regions', loadYaml('defs/regions.yml'));
 emit('data-hints', loadYaml('defs/hints.yml'));
 emit('data-entrances', loadYaml('defs/entrances.yml'));
 const GI = loadYaml('defs/gi.yml');
+const DrawGI = loadYaml('defs/drawgi.yml');
 emit('data-gi', GI);
-emit('data-drawgi', loadYaml('defs/drawgi.yml'));
+emit('data-drawgi', DrawGI);
 emit('data-files', DATA_FILES);
 emit('data-macros', MACROS);
 emit('data-pool', POOL);
 emit('data-hints-raw', HINTS_DATA);
 
-function buildGI() {
-  emitHeaders({ gi: GI });
+function buildGiHeader() {
+  const src: string[] = [];
+  src.push('#ifndef GENERATED_GI_H');
+  src.push('#define GENERATED_GI_H');
+  src.push('');
+  src.push('#define GI_NONE 0x00');
+  src.push('');
+  for (let i in GI) {
+    const gi = GI[i];
+    src.push(`#define GI_${gi.id} 0x${Number(i).toString(16)}`);
+  }
+  src.push(`#define GI_MAX 0x${(GI.length + 1).toString(16)}`)
+  src.push('');
+  src.push('#endif');
+  emitRaw('include/combo/gi_generated.h', src.join('\n'));
+}
 
-  const cDrawGi: string[] = [];
-  cDrawGi.push('#include <z64.h>');
-  cDrawGi.push('');
-  cDrawGi.push('const u16 kGetItemObjects[] = {');
+function buildGiSource() {
+  const src: string[] = [];
+  src.push('#include <z64.h>');
+  src.push('#include <combo/drawgi.h>')
+  src.push('');
+  src.push('const u16 kGetItemObjects[] = {');
   for (const g of GI) {
     let objTxt = '0';
     const obj = g.object;
     if (obj) {
       objTxt = `OBJECT_${obj}`;
     }
-    cDrawGi.push(`${objTxt},`)
+    src.push(`${objTxt},`)
   }
-  cDrawGi.push('};')
-  emitRaw('src/z64/drawgi_generated.c', cDrawGi.join('\n'));
+  src.push('};')
+  src.push('');
+  src.push('const u8 kGetItemDrawID[] = {');
+  for (const g of GI) {
+    const draw = g.draw ?? 'NONE';
+    src.push(`DRAWGI_${draw},`);
+  }
+  src.push('};');
+  emitRaw('src/z64/gi_generated.c', src.join('\n'));
+}
+
+function buildDrawGiHeader() {
+  const hDrawGi: string[] = [];
+  hDrawGi.push('#ifndef GENERATED_DRAWGI_H');
+  hDrawGi.push('#define GENERATED_DRAWGI_H');
+  hDrawGi.push('');
+  hDrawGi.push('#define DRAWGI_NONE 0xff');
+  hDrawGi.push('');
+  for (let i in DrawGI) {
+    const dgi = DrawGI[i];
+    hDrawGi.push(`#define DRAWGI_${dgi.id} 0x${Number(i).toString(16)}`);
+  }
+  hDrawGi.push('');
+  hDrawGi.push('#endif');
+  emitRaw('include/combo/drawgi_generated.h', hDrawGi.join('\n'));
+}
+
+function buildDrawGiSource() {
+  const src: string[] = [];
+  const uniqueParams: string[] = [...new Set((DrawGI as any[]).map(x => (x.params || [])).flat())].sort();
+
+  src.push('#include <combo/drawgi.h>')
+  src.push('');
+  for (const p of uniqueParams) {
+    src.push(`extern u8 ${uniqueParams}[];`);
+  }
+  src.push('');
+  src.push('const DrawGiEntry kDrawGiEntries[] = {');
+  for (const g of DrawGI) {
+    src.push(`GetItem_Draw${g.func}, { ${(g.params || []).join(', ')} },`);
+  }
+  src.push('};')
+  emitRaw('src/z64/drawgi_generated.c', src.join('\n'));
+}
+
+function buildGI() {
+  buildGiHeader();
+  buildGiSource();
+  buildDrawGiHeader();
+  buildDrawGiSource();
 }
 
 buildGI()

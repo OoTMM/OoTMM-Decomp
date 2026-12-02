@@ -115,7 +115,7 @@
 - { id: MM_RUPEE_GOLD, object: GI_RUPY }
 - { id: MM_WALLET2 }
 - { id: MM_WALLET3 }
-- { id: MM_RECOVERY_HEART, object: GI_HEART }
+- { id: MM_RECOVERY_HEART, draw: RECOVERY_HEART, object: GI_HEART }
 - { id: MM_HEART_PIECE }
 - { id: MM_HEART_CONTAINER }
 - { id: MM_STRAY_FAIRY }

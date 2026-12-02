@@ -1,11 +1,20 @@
 #ifndef COMBO_DRAWGI_H
 #define COMBO_DRAWGI_H
 
+#include <combo/drawgi_generated.h>
 #include <PR/ultratypes.h>
 
 typedef struct PlayState PlayState;
+typedef void (*DrawGiFunc)(PlayState*, s16);
 
+typedef struct DrawGiEntry
+{
+    DrawGiFunc func;
+    void*      params[8];
+}
+DrawGiEntry;
 
+extern const DrawGiEntry kDrawGiEntries[];
 
 void GetItem_DrawOpa0(PlayState* play, s16 drawId);
 void GetItem_DrawOpa01(PlayState* play, s16 drawId);

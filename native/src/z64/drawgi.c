@@ -1,3 +1,4 @@
+#include <combo/gi.h>
 #include <combo/drawgi.h>
 
 #if defined(__OOT__)
@@ -21,7 +22,20 @@ typedef struct DrawItemTableEntry {
     /* 0x04 */ Gfx* dlists[8];
 } DrawItemTableEntry; // size = 0x24
 
+extern const u16 kGetItemObjects[];
 extern DrawItemTableEntry sDrawItemTable[];
+
+void GetItem_DrawGi(PlayState* play, s16 gi)
+{
+    u16 objectId;
+
+    if (gi == GI_NONE)
+        return;
+
+    objectId = kGetItemObjects[gi - 1];
+    if (!objectId)
+        return;
+}
 
 void GetItem_Draw(PlayState* play, s16 drawId) {
     sDrawItemTable[drawId].drawFunc(play, drawId);
