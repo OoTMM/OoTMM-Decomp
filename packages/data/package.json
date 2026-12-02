@@ -1,22 +1,43 @@
 {
   "name": "@ootmm/data",
-  "version": "0.0.1",
+  "version": "1.0.0",
   "description": "",
-  "main": "src/index.ts",
+  "type": "module",
+  "main": "lib/index.ts",
+  "exports": {
+    ".": "./lib/index.ts",
+    "./build": "./build/index.ts"
+  },
+  "sideEffects": false,
   "scripts": {
-    "build": "tsx src/build.ts",
+    "build": "tsx ./build/run.ts",
     "typecheck": "tsc --noEmit"
   },
-  "author": "Nax",
-  "license": "MIT",
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "lodash-es": "catalog:"
+  },
   "devDependencies": {
-    "csv": "^6.3.10"
+    "@types/lodash-es": "catalog:",
+    "csv": "catalog:",
+    "fast-xml-parser": "catalog:",
+    "type-fest": "catalog:",
+    "yaml": "catalog:"
   },
   "nx": {
     "targets": {
+      "typecheck": {
+        "dependsOn": [
+          "build"
+        ]
+      },
       "build": {
         "inputs": [
-          "{projectRoot}/src/**/*"
+          "{workspaceRoot}/data/**/*",
+          "{projectRoot}/build/**/*",
+          "{projectRoot}/lib/**/*"
         ],
         "outputs": [
           "{projectRoot}/dist/**/*"

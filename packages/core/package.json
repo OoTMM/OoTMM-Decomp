@@ -1,0 +1,27 @@
+{
+  "name": "@ootmm/core",
+  "version": "1.0.0",
+  "description": "",
+  "type": "module",
+  "main": "src/index.ts",
+  "sideEffects": false,
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@ootmm/data": "workspace:*",
+    "lodash-es": "catalog:",
+    "pako": "catalog:",
+    "uint8array-extras": "catalog:"
+  },
+  "devDependencies": {
+    "@types/lodash-es": "catalog:",
+    "csv": "catalog:",
+    "fast-xml-parser": "catalog:",
+    "type-fest": "catalog:",
+    "yaml": "catalog:"
+  }
+}
