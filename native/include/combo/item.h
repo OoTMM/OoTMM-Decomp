@@ -1,6 +1,7 @@
 #ifndef COMBO_ITEM_H
 #define COMBO_ITEM_H
 
+#include <PR/ultratypes.h>
 #include <combo/gi.h>
 
 /* Item slots */
@@ -79,5 +80,49 @@
 #define SLOT_MM_MASK_FIERCE_DEITY       0x2F
 
 #define SLOT_NONE 0xff
+
+#define OV_NONE         0x00
+#define OV_CHEST        0x01
+#define OV_COLLECTIBLE  0x02
+#define OV_NPC          0x03
+#define OV_GS           0x04
+#define OV_SF           0x05
+#define OV_COW          0x06
+#define OV_SHOP         0x07
+#define OV_SCRUB        0x08
+#define OV_SR           0x09
+#define OV_FISH         0x0a
+#define OV_XFLAG        0x10
+
+#define OVF_RENEW             (1 << 0)
+#define OVF_PRECOND           (1 << 1)
+
+#define ITEM_QUERY_INIT {0}
+
+typedef struct ItemQuery
+{
+    s16 gi;
+    s16 giRenew;
+    u16 ovFlags;
+    u8  ovType;
+    u8  sceneId;
+    u8  roomId;
+    u8  id;
+    u8  from;
+}
+ItemQuery;
+
+typedef struct ItemOverride
+{
+    u8  player;
+    u8  playerFrom;
+    u8  playerName[8];
+    s16 giRaw;
+    s16 gi;
+    s16 cloakGi;
+}
+ItemOverride;
+
+void Item_Override(ItemOverride* o, const ItemQuery* q);
 
 #endif

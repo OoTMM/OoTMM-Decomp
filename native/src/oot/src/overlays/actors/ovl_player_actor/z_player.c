@@ -7323,12 +7323,12 @@ s32 Player_ActionHandler_2(Player* this, PlayState* play) {
 
     if (DEBUG_iREG_67 ||
         (((interactedActor = this->interactRangeActor) != NULL) && TitleCard_Clear(play, &play->actorCtx.titleCtx))) {
-        if (DEBUG_iREG_67 || (this->getItemId >GI_NONE)) {
+        if (DEBUG_iREG_67 || (this->getItemId > GI_NONE)) {
             if (DEBUG_iREG_67) {
                 this->getItemId = iREG(68);
             }
 
-            if (this->getItemId <GI_MAX) {
+            if (this->getItemId < GI_MAX) {
                 GetItemEntry* giEntry = &sGetItemTable[this->getItemId - 1];
 
 #if DEBUG_FEATURES
@@ -7361,17 +7361,9 @@ s32 Player_ActionHandler_2(Player* this, PlayState* play) {
             }
         } else if (CHECK_BTN_ALL(sControlInput->press.button, BTN_A) &&
                    !(this->stateFlags1 & PLAYER_STATE1_CARRYING_ACTOR) && !(this->stateFlags2 & PLAYER_STATE2_10)) {
-            if (this->getItemId !=GI_NONE) {
+            if (this->getItemId != GI_NONE) {
                 GetItemEntry* giEntry = &sGetItemTable[-this->getItemId - 1];
                 EnBox* chest = (EnBox*)interactedActor;
-
-                if (giEntry->itemId != ITEM_NONE) {
-                    if (((Item_CheckObtainability(giEntry->itemId) == ITEM_NONE) && (giEntry->field & 0x40)) ||
-                        ((Item_CheckObtainability(giEntry->itemId) != ITEM_NONE) && (giEntry->field & 0x20))) {
-                        this->getItemId = -GI_OOT_RUPEE_BLUE;
-                        giEntry = &sGetItemTable[GI_OOT_RUPEE_BLUE - 1];
-                    }
-                }
 
                 Player_SetupWaitForPutAway(play, this, func_8083A434);
                 this->stateFlags1 |= PLAYER_STATE1_10 | PLAYER_STATE1_CARRYING_ACTOR | PLAYER_STATE1_29;
