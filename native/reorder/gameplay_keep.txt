@@ -16,3 +16,4 @@ gEffIceFragmentTex
 gUnknownWoodBoardTex
 gUnknownCircle6Tex
 gEffFireTex
+gEffFleckTex
