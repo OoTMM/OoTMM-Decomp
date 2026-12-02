@@ -58,13 +58,13 @@
 typedef struct GetItemEntry {
     /* 0x00 */ u8 itemId;
     /* 0x01 */ u8 field; // various bit-packed data
-    /* 0x02 */ s8 gid;   // defines the draw id and chest opening animation
+    /* 0x02 */ u8 gid;   // defines the draw id and chest opening animation
     /* 0x03 */ u8 textId;
     /* 0x04 */ u16 objectId;
 } GetItemEntry; // size = 0x06
 
 #define GET_ITEM(itemId, objectId, drawId, textId, field, chestAnim) \
-    { itemId, field, (chestAnim != CHEST_ANIM_SHORT ? 1 : -1) * (drawId + 1), textId, objectId }
+    { itemId, field, drawId + 1, textId, objectId }
 
 #define CHEST_ANIM_SHORT 0
 #define CHEST_ANIM_LONG 1
@@ -2232,7 +2232,7 @@ s32 func_808332E4(Player* this) {
 
 void func_808332F4(Player* this, PlayState* play) {
     GetItemEntry* giEntry = &sGetItemTable[this->getItemId - 1];
-    this->unk_862 = ABS(giEntry->gid);
+    this->unk_862 = giEntry->gid;
 }
 
 /**
@@ -7383,20 +7383,8 @@ s32 Player_ActionHandler_2(Player* this, PlayState* play) {
                     chest->dyna.actor.world.pos.z - (Math_CosS(chest->dyna.actor.shape.rot.y) * 29.4343f);
                 this->yaw = this->actor.shape.rot.y = chest->dyna.actor.shape.rot.y;
                 func_80832224(this);
-
-                if ((giEntry->itemId != ITEM_NONE) && (giEntry->gid >= 0) &&
-                    (Item_CheckObtainability(giEntry->itemId) == ITEM_NONE)) {
-                    Player_AnimPlayOnceAdjusted(play, this, this->ageProperties->unk_98);
-                    Player_StartAnimMovement(play, this,
-                                             PLAYER_ANIM_MOVEMENT_RESET_BY_AGE | ANIM_FLAG_UPDATE_XZ |
-                                                 ANIM_FLAG_UPDATE_Y | ANIM_FLAG_DISABLE_CHILD_ROOT_ADJUSTMENT |
-                                                 ANIM_FLAG_ENABLE_MOVEMENT | ANIM_FLAG_OVERRIDE_MOVEMENT);
-                    chest->unk_1F4 = 1;
-                    Camera_RequestSetting(Play_GetCamera(play, CAM_ID_MAIN), CAM_SET_SLOW_CHEST_CS);
-                } else {
-                    Player_AnimPlayOnce(play, this, &gPlayerAnim_link_normal_box_kick);
-                    chest->unk_1F4 = -1;
-                }
+                Player_AnimPlayOnce(play, this, &gPlayerAnim_link_normal_box_kick);
+                chest->unk_1F4 = -1;
 
                 return 1;
             }

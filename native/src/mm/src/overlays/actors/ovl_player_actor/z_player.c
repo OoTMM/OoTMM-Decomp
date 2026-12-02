@@ -480,7 +480,7 @@ typedef struct {
 typedef struct GetItemEntry {
     /* 0x0 */ u8 itemId;
     /* 0x1 */ u8 field; // various bit-packed data
-    /* 0x2 */ s8 gid;   // defines the draw id and chest opening animation
+    /* 0x2 */ u8 gid;   // defines the draw id and chest opening animation
     /* 0x3 */ u8 textId;
     /* 0x4 */ u16 objectId;
 } GetItemEntry; // size = 0x6
@@ -2060,7 +2060,7 @@ s32 Player_IsUsingZoraBoomerang(Player* this) {
 
 // TODO: consider what to do with the NONEs: cannot use a zero-argument macro like OoT since the text id is involved.
 #define GET_ITEM(itemId, objectId, drawId, textId, field, chestAnim) \
-    { itemId, field, (chestAnim != CHEST_ANIM_SHORT ? 1 : -1) * (drawId + 1), textId, objectId }
+    { itemId, field, drawId + 1, textId, objectId }
 
 #define GIFIELD_GET_DROP_TYPE(field) ((field)&0x1F)
 #define GIFIELD_20 (1 << 5)
@@ -2564,8 +2564,7 @@ GetItemEntry sGetItemTable[GI_MAX - 1] = {
 // Player_UpdateCurrentGetItemDrawId?
 void func_8082ECE0(Player* this) {
     GetItemEntry* giEntry = &sGetItemTable[this->getItemId - 1];
-
-    this->getItemDrawIdPlusOne = ABS_ALT(giEntry->gid);
+    this->getItemDrawIdPlusOne = giEntry->gid;
 }
 
 typedef enum FidgetType {
@@ -9511,20 +9510,8 @@ s32 Player_ActionHandler_2(Player* this, PlayState* play) {
                             this->yaw = this->actor.shape.rot.y = interactRangeActor->shape.rot.y;
 
                             func_8082DAD4(this);
-                            if ((giEntry->itemId != ITEM_NONE) && (giEntry->gid >= 0) &&
-                                (Item_CheckObtainability(giEntry->itemId) == ITEM_NONE)) {
-                                this->csId = chest->csId2;
-                                Player_Anim_PlayOnceAdjusted(play, this, this->ageProperties->openChestAnim);
-                                Player_AnimReplace_Setup(play, this,
-                                                         ANIM_FLAG_1 | ANIM_FLAG_UPDATE_Y | ANIM_FLAG_4 |
-                                                             ANIM_FLAG_ENABLE_MOVEMENT | ANIM_FLAG_NOMOVE |
-                                                             ANIM_FLAG_80);
-                                this->actor.bgCheckFlags &= ~BGCHECKFLAG_WATER;
-                                chest->unk_1EC = 1;
-                            } else {
-                                Player_Anim_PlayOnce(play, this, &gPlayerAnim_link_normal_box_kick);
-                                chest->unk_1EC = -1;
-                            }
+                            Player_Anim_PlayOnce(play, this, &gPlayerAnim_link_normal_box_kick);
+                            chest->unk_1EC = -1;
 
                             return true;
                         }
