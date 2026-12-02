@@ -578,7 +578,7 @@ static GetItemEntry sGetItemTable[] = {
     GET_ITEM(ITEM_BOTTLE_FAIRY, OBJECT_GI_BOTTLE, GID_BOTTLE_EMPTY, 0x46, 0x80, CHEST_ANIM_LONG),
     //GI_OOT_BOTTLE_MILK
     GET_ITEM(ITEM_BOTTLE_MILK_FULL, OBJECT_GI_MILK, GID_BOTTLE_MILK_FULL, 0x98, 0x80, CHEST_ANIM_LONG),
-    //GI_OOT_RUTO_LETTER
+    //GI_OOT_BOTTLE_RUTO_LETTER
     GET_ITEM(ITEM_BOTTLE_RUTOS_LETTER, OBJECT_GI_BOTTLE_LETTER, GID_BOTTLE_RUTOS_LETTER, 0x99, 0x80, CHEST_ANIM_LONG),
     //GI_OOT_MAGIC_BEAN
     GET_ITEM(ITEM_MAGIC_BEAN, OBJECT_GI_BEAN, GID_MAGIC_BEAN, 0x48, 0x80, CHEST_ANIM_SHORT),
@@ -784,7 +784,7 @@ static GetItemEntry sGetItemTable[] = {
     GET_ITEM(ITEM_DEKU_NUT_UPGRADE_40, OBJECT_GI_NUTS, GID_DEKU_NUTS, 0xA8, 0x80, CHEST_ANIM_SHORT),
     //GI_OOT_BULLET_BAG3
     GET_ITEM(ITEM_BULLET_BAG_50, OBJECT_GI_DEKUPOUCH, GID_BULLET_BAG_50, 0x6C, 0x80, CHEST_ANIM_LONG),
-    //GI_OOT_ICE_TRAP
+    //GI_OOT_TRAP_ICE
     GET_ITEM_NONE,
     //GI_OOT_TEXT_0
     GET_ITEM_NONE,
@@ -6004,12 +6004,12 @@ static u8 D_80854528[] = {
    GI_OOT_MASK_GORON,          // EXCH_ITEM_MASK_GORON
    GI_OOT_MASK_ZORA,           // EXCH_ITEM_MASK_ZORA
    GI_OOT_MASK_GERUDO,         // EXCH_ITEM_MASK_GERUDO
-   GI_OOT_RUTO_LETTER,         // EXCH_ITEM_BOTTLE_FISH
-   GI_OOT_RUTO_LETTER,         // EXCH_ITEM_BOTTLE_BLUE_FIRE
-   GI_OOT_RUTO_LETTER,         // EXCH_ITEM_BOTTLE_BUG
-   GI_OOT_RUTO_LETTER,         // EXCH_ITEM_BOTTLE_POE
-   GI_OOT_RUTO_LETTER,         // EXCH_ITEM_BOTTLE_BIG_POE
-   GI_OOT_RUTO_LETTER,         // EXCH_ITEM_BOTTLE_RUTOS_LETTER
+   GI_OOT_BOTTLE_RUTO_LETTER,  // EXCH_ITEM_BOTTLE_FISH
+   GI_OOT_BOTTLE_RUTO_LETTER,  // EXCH_ITEM_BOTTLE_BLUE_FIRE
+   GI_OOT_BOTTLE_RUTO_LETTER,  // EXCH_ITEM_BOTTLE_BUG
+   GI_OOT_BOTTLE_RUTO_LETTER,  // EXCH_ITEM_BOTTLE_POE
+   GI_OOT_BOTTLE_RUTO_LETTER,  // EXCH_ITEM_BOTTLE_BIG_POE
+   GI_OOT_BOTTLE_RUTO_LETTER,  // EXCH_ITEM_BOTTLE_RUTOS_LETTER
 };
 
 static LinkAnimationHeader* D_80854548[] = {
@@ -13891,10 +13891,10 @@ void Player_Action_8084E6D4(Player* this, PlayState* play) {
         } else {
             Player_FinishAnimMovement(this);
 
-            if (this->getItemId == GI_OOT_ICE_TRAP) {
+            if (this->getItemId == GI_OOT_TRAP_ICE) {
                 this->stateFlags1 &= ~(PLAYER_STATE1_10 | PLAYER_STATE1_CARRYING_ACTOR);
 
-                if (this->getItemId != GI_OOT_ICE_TRAP) {
+                if (this->getItemId != GI_OOT_TRAP_ICE) {
                     Actor_Spawn(&play->actorCtx, play, ACTOR_EN_CLEAR_TAG, this->actor.world.pos.x,
                                 this->actor.world.pos.y + 100.0f, this->actor.world.pos.z, 0, 0, 0, 0);
                     func_8083C0E8(this, play);

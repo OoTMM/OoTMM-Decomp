@@ -615,7 +615,7 @@ void EnBox_Update(Actor* thisx, PlayState* play) {
                                 UPDBGCHECKINFO_FLAG_4 | UPDBGCHECKINFO_FLAG_8 | UPDBGCHECKINFO_FLAG_10);
     }
     Actor_SetFocus(&this->dyna.actor, 40.0f);
-    if ((this->getItemId == GI_OOT_ICE_TRAP) && (this->actionFunc == EnBox_Open) && (this->skelAnime.curFrame > 45.0f) &&
+    if ((this->getItemId == GI_OOT_TRAP_ICE) && (this->actionFunc == EnBox_Open) && (this->skelAnime.curFrame > 45.0f) &&
         (this->iceSmokeTimer < 100)) {
         EnBox_SpawnIceSmoke(this, play);
     }

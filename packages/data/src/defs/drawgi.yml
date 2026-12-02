@@ -1,5 +1,5 @@
 - { id: BOTTLE_EMPTY, func: Opa0_Xlu1, params: [0x6000670, 0x6000750] }
-- { id: SMALL_KEY, func: CustomSmallKey, params: [0x6000800, 0] }
+- { id: SMALL_KEY, func: CustomSmallKey, params: [0x6000800] }
 - { id: RECOVERY_HEART, func: Heart, params: [0x60000e0] }
 - { id: BOSS_KEY, func: Opa0_Xlu1, params: [0x6000ca0, 0x6000f08] }
 - { id: COMPASS, func: Compass, params: [0x6000960, 0x6000c50] }
@@ -9,7 +9,7 @@
 - { id: OOT_MEDALLION_SPIRIT, func: Medallion, params: [GI_MEDALLION_SPIRIT_0, GI_MEDALLION_SPIRIT_1] }
 - { id: OOT_MEDALLION_SHADOW, func: Medallion, params: [GI_MEDALLION_SHADOW_0, GI_MEDALLION_SHADOW_1] }
 - { id: OOT_MEDALLION_LIGHT, func: Medallion, params: [GI_MEDALLION_LIGHT_0, GI_MEDALLION_LIGHT_1] }
-- { id: DEKU_NUT, func: CustomNut, params: [0x6000e90, 0] }
+- { id: DEKU_NUT, func: CustomNut, params: [0x6000e90] }
 - { id: HEART_CONTAINER, func: CustomHeartContainer, params: [0x0, 0x6001290, 0x6001470] }
 - { id: HEART_PIECE, func: CustomHeartContainer, params: [0x0, 0x6001290, 0x6001590] }
 - { id: QUIVER, func: Opa1023, params: [0x6000990, 0x60008d0, 0x6000930, 0x6000a80] }
@@ -20,7 +20,8 @@
 - { id: BOMB_BAG3, func: Opa1023, params: [0x6000b90, 0x6000b10, 0x6000b70, 0x6000d98] }
 - { id: DEKU_STICK, func: CustomStick, params: [0x60004d0, 0] }
 - { id: MAP, func: Opa0, params: [0x60003c0] }
-- { id: OOT_SHIELD_DEKU, func: Opa0, params: [0x6000a50] }
+- { id: OOT_SHIELD_DEKU, func: CustomShield, params: [0x6000a50, 0, 0] }
+- { id: OOT_SHIELD_HYLIAN, func: CustomShield, params: [0x6000c70, 0, 1] }
 - { id: MAGIC_SMALL, func: MagicJar, params: [0x6000580, 0, 0] }
 - { id: MAGIC_LARGE, func: MagicJar, params: [0x6000ee0, 0, 1] }
 - { id: BOMB, func: Opa0, params: [0x60009a0] }
@@ -33,9 +34,7 @@
 - { id: ARROW3, func: Opa0, params: [0x6001830] }
 - { id: BOMBCHU, func: BombchuMask, params: [0x60004b0] }
 - { id: OOT_EGG, func: Medallion, params: [0x6000fd0, 0x6001008] }
-- { id: OOT_SCALE_SILVER, func: Scale, params: [0x6000aa0, 0x6000a20, 0x6000a60, 0x6000cc8] }
-- { id: OOT_SCALE_GOLD, func: Scale, params: [0x6000aa0, 0x6000a40, 0x6000a80, 0x6000cc8] }
-- { id: OOT_SHIELD_HYLIAN, func: Opa0, params: [0x6000c70] }
+- { id: SCALE, func: CustomScale, params: [0x6000aa0, 0x6000cc8] }
 - { id: OOT_HOOKSHOT, func: Opa0, params: [0x6000750] }
 - { id: OOT_LONGSHOT, func: Opa0, params: [0x6001240] }
 - { id: OCARINA_TIME, func: Opa0_Xlu1, params: [0x60008c0, 0x6000af8] }
@@ -59,7 +58,7 @@
 - { id: OOT_MEGATON_HAMMER, func: Opa0, params: [0x60009d0] }
 - { id: OOT_BIGGORON_SWORD, func: GiantKnife, params: [0x6000600] }
 - { id: OOT_CHICKEN, func: Opa10_Xlu2, params: [0x6001630, 0x60015f0, 0x6001948] }
-- { id: OOT_RUTO_LETTER, func: RutosLetter, params: [0x60008e0, 0x6000ae0] }
+- { id: OOT_BOTTLE_RUTO_LETTER, func: BottleRutosLetter, params: [0x60008e0, 0x6000ae0] }
 - { id: OOT_OCARINA_FAIRY, func: Opa0_Xlu1, params: [0x60008e0, 0x6000b58] }
 - { id: OOT_BOOTS_IRON, func: Opa0_Xlu1, params: [0x6001630, 0x6001a98] }
 - { id: OOT_SEEDS, func: Opa0, params: [0x6000810] }
@@ -85,7 +84,6 @@
 - { id: ARROW_FIRE, func: Opa0_Xlu12, params: [0x6000ae0, 0x6000ca0, 0x6000d00] }
 - { id: ARROW_ICE, func: Opa0_Xlu12, params: [0x6000ae0, 0x6000cc0, 0x6000d00] }
 - { id: ARROW_LIGHT, func: Opa0_Xlu12, params: [0x6000ae0, 0x6000ce0, 0x6000d00] }
-- { id: OOT_GS_TOKEN, func: CustomGS, params: [0] }
 - { id: OOT_SPELL_FIRE, func: Spell, params: [0x6000920, 0x60009e0, 0x6000a40] }
 - { id: OOT_SPELL_WIND, func: Spell, params: [0x6000920, 0x6000a00, 0x6000a40] }
 - { id: OOT_SPELL_LOVE, func: Spell, params: [0x6000920, 0x6000a20, 0x6000a40] }
@@ -117,7 +115,7 @@
 - { id: MM_MASK_BREMEN, func: Opa01, params: [0x6000808, 0x6000800] }
 - { id: MM_MASK_ALL_NIGHT, func: Opa0_Xlu1, params: [0x6000968, 0x60006f0] }
 - { id: MM_MASK_DON_GERO, func: Opa0_Xlu1, params: [0x6001438, 0x6001040] }
-- { id: MM_SHIELD_HERO, func: Opa0_Xlu1, params: [0x6000d28, 0x60009f0] }
+- { id: MM_SHIELD_HERO, func: CustomShield, params: [0x6000d28, 0x60009f0, 1] }
 - { id: MM_HOOKSHOT, func: Opa01, params: [0x6000e48, 0x6000a10] }
 - { id: MM_WORLD_MAP, func: Opa01, params: [0x60006e8, 0x60006e0] }
 - { id: MM_BOW, func: Opa01, params: [0x6000c80, 0x6000f40] }
@@ -166,35 +164,23 @@
 - { id: MM_PICTOBOX, func: Opa0_Xlu1, params: [0x6000ec8, 0x6000bc0] }
 - { id: MM_MASK_FIERCE_DEITY, func: Opa01, params: [0x6000b90, 0x60009b0] }
 - { id: NOTE, func: CustomNote, params: [0x6000ae0] }
-- { id: OOT_STICK_UPGRADE, func: CustomStick, params: [0x60004d0, 1] }
-- { id: OOT_STICK_UPGRADE2, func: CustomStick, params: [0x60004d0, 2] }
-- { id: OOT_NUT_UPGRADE, func: CustomNut, params: [0x6000e90, 1] }
-- { id: OOT_NUT_UPGRADE2, func: CustomNut, params: [0x6000e90, 2] }
 - { id: SPIN_UPGRADE, func: CustomSpin, params: [0x6000998, 0x6000850, 0x6000960] }
-- { id: MM_STRAY_FAIRY, func: CustomStrayFairy, params: [0] }
-- { id: MM_GS_TOKEN_SWAMP, func: CustomGS, params: [1] }
-- { id: MM_GS_TOKEN_OCEAN, func: CustomGS, params: [2] }
-- { id: MM_STRAY_FAIRY_WF, func: CustomStrayFairy, params: [1] }
-- { id: MM_STRAY_FAIRY_SH, func: CustomStrayFairy, params: [2] }
-- { id: MM_STRAY_FAIRY_GB, func: CustomStrayFairy, params: [3] }
-- { id: MM_STRAY_FAIRY_ST, func: CustomStrayFairy, params: [4] }
-- { id: MM_STRAY_FAIRY_TOWN, func: CustomStrayFairy, params: [5] }
+- { id: STRAY_FAIRY, func: CustomStrayFairy, params: [0] }
 - { id: MILK, func: CustomPotion, params: [3] }
 - { id: MM_CHATEAU, func: CustomPotion, params: [4] }
 - { id: MM_OWL, func: CustomOwl, params: [0x6003770] }
 - { id: TRIFORCE, func: Triforce, params: [TRIFORCE_0] }
 - { id: TRIFORCE_FULL, func: TriforceFull, params: [TRIFORCE_0] }
+- { id: SKELETON_KEY, func: Opa0, params: [SKELETON_KEY_0] }
 - { id: MASK_MAJORA, func: MaskMajora, params: [GI_MASK_MAJORA_0] }
 - { id: OOT_RUPEE_SILVER, func: SilverRupee, params: [0] }
-- { id: SOUL, func: CustomGS, params: [3] }
-- { id: SKELETON_KEY, func: CustomSmallKey, params: [0x6000800, 1] }
+- { id: GS_SOUL, func: CustomGS, params: [0] }
 - { id: COIN_YELLOW, func: Coin, params: [0x060005e0, 0x06000560, 0x06000768] }
 - { id: COIN_RED, func: Coin, params: [0x060005e0, 0x06000580, 0x06000768] }
 - { id: COIN_GREEN, func: Coin, params: [0x060005e0, 0x060005a0, 0x06000768] }
 - { id: COIN_BLUE, func: Coin, params: [0x060005e0, 0x060005c0, 0x06000768] }
 - { id: MAGIC_UPGRADE, func: MagicJar, params: [0x6000580, 1, 0] }
 - { id: MAGIC_UPGRADE2, func: MagicJar, params: [0x6000ee0, 1, 1] }
-- { id: SOUL_BOSS, func: CustomGS, params: [4] }
 - { id: WALLET3, func: Wallet, params: [0x6001850, 0, 0x6001790, 0x60019a0, 0x60017b0, 0x6001a28, 2, 0x6001ad8] }
 - { id: WALLET4, func: Wallet, params: [0x6001850, 1, 0x60017f0, 0x60019a0, 0x6001810, 0x6001a28, 3, 0x6001ad8] }
 - { id: WALLET5, func: Wallet, params: [0x6001850, 1, 0x60017f0, 0x60019a0, 0x6001810, 0x6001a28, 4, 0x6001ad8] }
@@ -205,10 +191,11 @@
 - { id: BUTTON_C_LEFT, func: Button, params: [1, 1, BTN_C_HORIZONTAL_0] }
 - { id: BUTTON_C_UP, func: Button, params: [1, 0, BTN_C_VERTICAL_0] }
 - { id: BUTTON_C_DOWN, func: Button, params: [1, 1, BTN_C_VERTICAL_0] }
-- { id: SOUL_NPC, func: CustomGS, params: [5] }
-- { id: SOUL_MISC, func: CustomGS, params: [6] }
 - { id: BOMBCHU_BAG, func: BombchuBag, params: [BOMBCHU_BAG_0, BOMBCHU_BAG_1, BOMBCHU_BAG_2] }
 - { id: FAIRY_BIG, func: BigFairy, params: [0x6000bd0, 0x6000db8, 0x6000ef0] }
 - { id: BOTTLE_BLUE_FIRE, func: BottleBlueFire, params: [0x6000670, 0x6000750] }
 - { id: CLOCK, func: Clock, params: [GI_CLOCK_0, GI_CLOCK_1, GI_CLOCK_2, GI_CLOCK_3] }
 - { id: POND_FISH, func: PondFish, params: [GI_POND_FISH_0] }
+- { id: SHOVEL, func: Opa0, params: [GI_SHOVEL_0] }
+- { id: TRAP, func: Trap, params: [0] }
+- { id: MASK_ADULT, func: Opa01, params: [MASK_ADULT_1, MASK_ADULT_0] }

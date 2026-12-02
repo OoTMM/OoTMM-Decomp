@@ -2374,7 +2374,7 @@ GetItemEntry sGetItemTable[GI_MAX - 1] = {
     GET_ITEM(ITEM_NONE, OBJECT_UNSET_0, GID_NONE, 0x74, 0, 0),
     // GI_MM_75
     GET_ITEM(ITEM_NONE, OBJECT_UNSET_0, GID_NONE, 0x75, 0, 0),
-    // GI_OOT_ICE_TRAP
+    // GI_OOT_TRAP_ICE
     GET_ITEM(ITEM_NONE, OBJECT_UNSET_0, GID_NONE, 0x76, 0, 0),
     // GI_MM_77
     GET_ITEM(ITEM_NONE, OBJECT_UNSET_0, GID_NONE, 0x77, 0, 0),
@@ -17578,7 +17578,7 @@ void Player_Action_65(Player* this, PlayState* play) {
         } else {
             Player_Anim_ResetMove(this);
 
-            if ((this->getItemId == GI_MM_STRAY_FAIRY) || (this->getItemId == GI_OOT_ICE_TRAP)) {
+            if ((this->getItemId == GI_MM_STRAY_FAIRY) || (this->getItemId == GI_OOT_TRAP_ICE)) {
                 Player_StopCutscene(this);
                 this->stateFlags1 &= ~(PLAYER_STATE1_400 | PLAYER_STATE1_CARRYING_ACTOR);
                 if (this->getItemId == GI_MM_STRAY_FAIRY) {

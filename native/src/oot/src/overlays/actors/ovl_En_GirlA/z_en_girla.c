@@ -284,7 +284,7 @@ static ShopItemEntry sShopItemEntries[] = {
     { OBJECT_GI_FIRE, GID_BLUE_FIRE, func_8002EBCC, 300, 1, 0x00B9, 0x00B8, GI_OOT_BLUE_FIRE,
       EnGirlA_CanBuy_BlueFire, EnGirlA_ItemGive_BottledItem, EnGirlA_BuyEvent_ShieldDiscount },
     /* SI_BUGS */
-    { OBJECT_GI_INSECT, GID_BUG, func_80A3C498, 50, 1, 0x00BB, 0x00BA, GI_OOT_BUG, EnGirlA_CanBuy_Bugs,
+    { OBJECT_GI_INSECT, GID_BUG, func_80A3C498, 50, 1, 0x00BB, 0x00BA, GI_OOT_BUGS, EnGirlA_CanBuy_Bugs,
       EnGirlA_ItemGive_BottledItem, EnGirlA_BuyEvent_ShieldDiscount },
     /* SI_BIG_POE */
     { OBJECT_GI_GHOST, GID_BIG_POE, func_80A3C498, 50, 1, 0x506F, 0x5070, GI_OOT_BIG_POE, EnGirlA_CanBuy_Poe,
