@@ -2097,10 +2097,10 @@ void DmStk_Draw(Actor* thisx, PlayState* play) {
         OPEN_DISPS(play->state.gfxCtx);
 
         this->alpha = this->alpha; // Set to itself
-        Gfx_SetupDL25_Opa(play->state.gfxCtx);
+        Gfx_SetupDL_25Opa(play->state.gfxCtx);
 
         if (this->alpha < 255) {
-            Gfx_SetupDL25_Xlu(play->state.gfxCtx);
+            Gfx_SetupDL_25Xlu(play->state.gfxCtx);
             Scene_SetRenderModeXlu(play, 1, 2);
 
             gDPPipeSync(POLY_XLU_DISP++);

@@ -212,7 +212,7 @@ void ArrowIce_Draw(Actor* thisx, PlayState* play) {
         }
 
         // Draw ice on the arrow
-        Gfx_SetupDL25_Xlu(play->state.gfxCtx);
+        Gfx_SetupDL_25Xlu(play->state.gfxCtx);
         gDPSetPrimColor(POLY_XLU_DISP++, 0x80, 0x80, 170, 255, 255, (s32)(this->alpha * 0.5f) & 0xFF);
         gDPSetEnvColor(POLY_XLU_DISP++, 0, 0, 255, 128);
         Matrix_RotateZYX(0x4000, 0, 0, MTXMODE_APPLY);

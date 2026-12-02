@@ -997,7 +997,7 @@ Gfx* Gfx_SetupDL26(Gfx* gfx) {
     return gfx;
 }
 
-void Gfx_SetupDL26_Opa(GraphicsContext* gfxCtx) {
+void Gfx_SetupDL_26Opa(GraphicsContext* gfxCtx) {
     OPEN_DISPS(gfxCtx);
 
     POLY_OPA_DISP = Gfx_SetupDL26(POLY_OPA_DISP);
@@ -1010,7 +1010,7 @@ Gfx* Gfx_SetupDL23(Gfx* gfx) {
     return gfx;
 }
 
-void Gfx_SetupDL23_Opa(GraphicsContext* gfxCtx) {
+void Gfx_SetupDL_23Opa(GraphicsContext* gfxCtx) {
     OPEN_DISPS(gfxCtx);
 
     POLY_OPA_DISP = Gfx_SetupDL23(POLY_OPA_DISP);
@@ -1027,10 +1027,10 @@ void Gfx_SetupDL25_Xlu2(GraphicsContext* gfxCtx) {
 }
 
 void func_8012C268(GameState* gameState) {
-    Gfx_SetupDL25_Opa(gameState->gfxCtx);
+    Gfx_SetupDL_25Opa(gameState->gfxCtx);
 }
 
-void Gfx_SetupDL25_Opa(GraphicsContext* gfxCtx) {
+void Gfx_SetupDL_25Opa(GraphicsContext* gfxCtx) {
     OPEN_DISPS(gfxCtx);
 
     gSPDisplayList(POLY_OPA_DISP++, gSetupDLs[SETUPDL_25]);
@@ -1043,7 +1043,7 @@ Gfx* Gfx_SetupDL71(Gfx* gfx) {
     return gfx;
 }
 
-void Gfx_SetupDL25_Xlu(GraphicsContext* gfxCtx) {
+void Gfx_SetupDL_25Xlu(GraphicsContext* gfxCtx) {
     OPEN_DISPS(gfxCtx);
 
     gSPDisplayList(POLY_XLU_DISP++, gSetupDLs[SETUPDL_25]);

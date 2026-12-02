@@ -2176,8 +2176,8 @@ void EnKaizoku_Draw(Actor* thisx, PlayState* play) {
     f32 drawDmgEffAlpha;
     EnKaizoku* this = (EnKaizoku*)thisx;
 
-    Gfx_SetupDL25_Xlu(play->state.gfxCtx);
-    Gfx_SetupDL25_Opa(play->state.gfxCtx);
+    Gfx_SetupDL_25Xlu(play->state.gfxCtx);
+    Gfx_SetupDL_25Opa(play->state.gfxCtx);
 
     OPEN_DISPS(play->state.gfxCtx);
 

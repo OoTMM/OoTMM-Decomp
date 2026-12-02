@@ -1344,7 +1344,7 @@ void EnRd_Draw(Actor* thisx, PlayState* play) {
     this->bodyPartIndex = 0;
 
     if (this->alpha == 255) {
-        Gfx_SetupDL25_Opa(play->state.gfxCtx);
+        Gfx_SetupDL_25Opa(play->state.gfxCtx);
 
         gDPSetEnvColor(POLY_OPA_DISP++, 0, 0, 0, this->alpha);
         gSPSegment(POLY_OPA_DISP++, 0x08, D_801AEFA0);
@@ -1355,7 +1355,7 @@ void EnRd_Draw(Actor* thisx, PlayState* play) {
 
         func_800BC620(&pos, &sScale, 255, play);
     } else {
-        Gfx_SetupDL25_Xlu(play->state.gfxCtx);
+        Gfx_SetupDL_25Xlu(play->state.gfxCtx);
 
         gDPSetEnvColor(POLY_XLU_DISP++, 0, 0, 0, this->alpha);
         gSPSegment(POLY_XLU_DISP++, 0x08, D_801AEF88);

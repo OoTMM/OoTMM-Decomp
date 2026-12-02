@@ -892,8 +892,8 @@ void EnRaf_TransformLimbDraw(PlayState* play2, s32 limbIndex, Actor* thisx) {
 void EnRaf_Draw(Actor* thisx, PlayState* play) {
     EnRaf* this = (EnRaf*)thisx;
 
-    Gfx_SetupDL25_Opa(play->state.gfxCtx);
-    Gfx_SetupDL25_Xlu(play->state.gfxCtx);
+    Gfx_SetupDL_25Opa(play->state.gfxCtx);
+    Gfx_SetupDL_25Xlu(play->state.gfxCtx);
     SkelAnime_DrawTransformFlexOpa(play, this->skelAnime.skeleton, this->skelAnime.jointTable,
                                    this->skelAnime.dListCount, NULL, NULL, EnRaf_TransformLimbDraw, &this->dyna.actor);
 
@@ -967,7 +967,7 @@ void EnRaf_DrawEffects(EnRaf* this, PlayState* play) {
 
     OPEN_DISPS(gfxCtx);
 
-    Gfx_SetupDL25_Opa(play->state.gfxCtx);
+    Gfx_SetupDL_25Opa(play->state.gfxCtx);
     for (i = 0; i < ARRAY_COUNT(this->effects); i++, effect++) {
         if (effect->isEnabled) {
             Matrix_Translate(effect->pos.x, effect->pos.y, effect->pos.z, MTXMODE_NEW);

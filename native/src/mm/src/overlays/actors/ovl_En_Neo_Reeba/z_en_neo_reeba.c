@@ -733,7 +733,7 @@ s32 EnNeoReeba_OverrideLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec
 void EnNeoReeba_Draw(Actor* thisx, PlayState* play) {
     EnNeoReeba* this = (EnNeoReeba*)thisx;
 
-    Gfx_SetupDL25_Opa(play->state.gfxCtx);
+    Gfx_SetupDL_25Opa(play->state.gfxCtx);
 
     OPEN_DISPS(play->state.gfxCtx);
 

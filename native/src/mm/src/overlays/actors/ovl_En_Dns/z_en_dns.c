@@ -432,7 +432,7 @@ s32 func_8092D068(EnDns* this) {
 void func_8092D108(EnDns* this, PlayState* play) {
     OPEN_DISPS(play->state.gfxCtx);
 
-    Gfx_SetupDL25_Opa(play->state.gfxCtx);
+    Gfx_SetupDL_25Opa(play->state.gfxCtx);
 
     Matrix_SetTranslateRotateYXZ(this->actor.home.pos.x, this->actor.home.pos.y, this->actor.home.pos.z,
                                  &this->actor.home.rot);
@@ -695,7 +695,7 @@ void EnDns_Draw(Actor* thisx, PlayState* play) {
 
     OPEN_DISPS(play->state.gfxCtx);
 
-    Gfx_SetupDL25_Opa(play->state.gfxCtx);
+    Gfx_SetupDL_25Opa(play->state.gfxCtx);
 
     gSPSegment(POLY_OPA_DISP++, 0x08, Lib_SegmentedToVirtual(sEyeTextures[this->eyeIndex]));
     gDPPipeSync(POLY_OPA_DISP++);

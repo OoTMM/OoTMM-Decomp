@@ -1328,7 +1328,7 @@ void EnAn_DrawAccessory(EnAn* this, PlayState* play, EnAnAccessory accessoryId) 
             if ((this->stateFlags & ENAN_STATE_DRAW_TRAY) && !this->forceDraw) {
                 this->trayTexScrollTimer1++;
                 this->trayTexScrollTimer2 -= 2;
-                Gfx_SetupDL25_Xlu(play->state.gfxCtx);
+                Gfx_SetupDL_25Xlu(play->state.gfxCtx);
 
                 MATRIX_FINALIZE_AND_LOAD(POLY_XLU_DISP++, play->state.gfxCtx);
                 gSPSegment(POLY_XLU_DISP++, 0x08,
@@ -1336,7 +1336,7 @@ void EnAn_DrawAccessory(EnAn* this, PlayState* play, EnAnAccessory accessoryId) 
                                             this->trayTexScrollTimer2, 16, 16));
                 gSPDisplayList(POLY_XLU_DISP++, gAnju1FoodTrayDL);
 
-                Gfx_SetupDL25_Opa(play->state.gfxCtx);
+                Gfx_SetupDL_25Opa(play->state.gfxCtx);
             }
             break;
 
@@ -3519,7 +3519,7 @@ void EnAn_Draw(Actor* thisx, PlayState* play) {
 
         OPEN_DISPS(play->state.gfxCtx);
 
-        Gfx_SetupDL25_Opa(play->state.gfxCtx);
+        Gfx_SetupDL_25Opa(play->state.gfxCtx);
 
         gSPSegment(POLY_OPA_DISP++, 0x08, Lib_SegmentedToVirtual(sEyeTextures[this->eyeTexIndex]));
         gSPSegment(POLY_OPA_DISP++, 0x09, Lib_SegmentedToVirtual(sMouthTextures[this->mouthTexIndex]));

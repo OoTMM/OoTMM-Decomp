@@ -73,7 +73,7 @@ void DmChar07_Draw(Actor* thisx, PlayState* play) {
 
     OPEN_DISPS(play->state.gfxCtx);
 
-    Gfx_SetupDL25_Opa(play->state.gfxCtx);
+    Gfx_SetupDL_25Opa(play->state.gfxCtx);
     MATRIX_FINALIZE_AND_LOAD(POLY_OPA_DISP++, play->state.gfxCtx);
     switch (this->dyna.actor.params) {
         case DMCHAR07_STAGE:
@@ -116,7 +116,7 @@ void DmChar07_Draw(Actor* thisx, PlayState* play) {
             break;
     }
 
-    Gfx_SetupDL25_Xlu(play->state.gfxCtx);
+    Gfx_SetupDL_25Xlu(play->state.gfxCtx);
     MATRIX_FINALIZE_AND_LOAD(POLY_XLU_DISP++, play->state.gfxCtx);
 
     switch (this->dyna.actor.params) {

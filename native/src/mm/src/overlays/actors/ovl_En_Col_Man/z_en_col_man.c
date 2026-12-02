@@ -235,7 +235,7 @@ void func_80AFE414(Actor* thisx, PlayState* play) {
 
     OPEN_DISPS(play->state.gfxCtx);
 
-    Gfx_SetupDL25_Xlu(play->state.gfxCtx);
+    Gfx_SetupDL_25Xlu(play->state.gfxCtx);
     func_800B8118(&this->actor, play, 0);
     MATRIX_FINALIZE_AND_LOAD(POLY_XLU_DISP++, play->state.gfxCtx);
     gSPDisplayList(POLY_XLU_DISP++, gHeartPieceInteriorDL);
@@ -246,8 +246,8 @@ void func_80AFE414(Actor* thisx, PlayState* play) {
 void func_80AFE4AC(Actor* thisx, PlayState* play) {
     EnColMan* this = (EnColMan*)thisx;
 
-    Gfx_SetupDL25_Xlu(play->state.gfxCtx);
-    Gfx_SetupDL25_Opa(play->state.gfxCtx);
+    Gfx_SetupDL_25Xlu(play->state.gfxCtx);
+    Gfx_SetupDL_25Opa(play->state.gfxCtx);
 
     OPEN_DISPS(play->state.gfxCtx);
 
@@ -261,8 +261,8 @@ void func_80AFE4AC(Actor* thisx, PlayState* play) {
 }
 
 void func_80AFE584(Actor* thisx, PlayState* play) {
-    Gfx_SetupDL25_Xlu(play->state.gfxCtx);
-    Gfx_SetupDL25_Opa(play->state.gfxCtx);
+    Gfx_SetupDL_25Xlu(play->state.gfxCtx);
+    Gfx_SetupDL_25Opa(play->state.gfxCtx);
 
     OPEN_DISPS(play->state.gfxCtx);
 
@@ -275,7 +275,7 @@ void func_80AFE584(Actor* thisx, PlayState* play) {
 }
 
 void func_80AFE650(Actor* thisx, PlayState* play) {
-    Gfx_SetupDL25_Opa(play->state.gfxCtx);
+    Gfx_SetupDL_25Opa(play->state.gfxCtx);
 
     OPEN_DISPS(play->state.gfxCtx);
 

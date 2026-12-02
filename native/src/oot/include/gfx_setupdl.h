@@ -90,6 +90,7 @@ void Gfx_SetupDL_54Opa(struct GraphicsContext* gfxCtx);
 void Gfx_SetupDL_26Opa(struct GraphicsContext* gfxCtx);
 void Gfx_SetupDL_25Xlu2(struct GraphicsContext* gfxCtx);
 void func_80093C80(struct PlayState* play);
+void Gfx_SetupDL_23Opa(struct GraphicsContext* gfxCtx);
 void Gfx_SetupDL_25Opa(struct GraphicsContext* gfxCtx);
 void Gfx_SetupDL_25Xlu(struct GraphicsContext* gfxCtx);
 Gfx* Gfx_SetupDL_64(Gfx* gfx);

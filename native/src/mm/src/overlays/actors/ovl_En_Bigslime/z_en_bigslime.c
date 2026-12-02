@@ -2949,7 +2949,7 @@ void EnBigslime_DrawMinislime(EnBigslime* this, PlayState* play2) {
         lights = LightContext_NewLights(&play->lightCtx, play->state.gfxCtx);
         Lights_BindAll(lights, play->lightCtx.listHead, &minislime->actor.world.pos, play);
         Lights_Draw(lights, play->state.gfxCtx);
-        Gfx_SetupDL25_Xlu(play->state.gfxCtx);
+        Gfx_SetupDL_25Xlu(play->state.gfxCtx);
         func_800B8118(&minislime->actor, play, 0);
         Matrix_SetTranslateRotateYXZ(minislime->actor.world.pos.x, minislime->actor.world.pos.y,
                                      minislime->actor.world.pos.z, &minislime->actor.shape.rot);
@@ -2989,7 +2989,7 @@ void EnBigslime_DrawBigslime(Actor* thisx, PlayState* play) {
     MtxF* billboardMtxF;
     s32 i;
 
-    Gfx_SetupDL25_Xlu(play->state.gfxCtx);
+    Gfx_SetupDL_25Xlu(play->state.gfxCtx);
     func_800B8118(&this->actor, play, 0);
 
     OPEN_DISPS(play->state.gfxCtx);
@@ -3092,7 +3092,7 @@ void EnBigslime_DrawGekko(Actor* thisx, PlayState* play) {
     EnBigslime* this = (EnBigslime*)thisx;
     s32 pad;
 
-    Gfx_SetupDL25_Opa(play->state.gfxCtx);
+    Gfx_SetupDL_25Opa(play->state.gfxCtx);
     if (this->actionFunc == EnBigslime_DamageGekko) {
         func_800AE434(play, &sGekkoDamageColor, this->damageSpinTimer, 20);
     } else if ((this->actionFunc == EnBigslime_CutsceneDefeat) || (this->actionFunc == EnBigslime_GekkoDespawn)) {
@@ -3145,7 +3145,7 @@ void EnBigslime_DrawShatteringEffects(EnBigslime* this, PlayState* play) {
 
     OPEN_DISPS(play->state.gfxCtx);
 
-    Gfx_SetupDL25_Xlu(play->state.gfxCtx);
+    Gfx_SetupDL_25Xlu(play->state.gfxCtx);
 
     // Draw Shockwave
     if (this->shockwaveAlpha > 0) {

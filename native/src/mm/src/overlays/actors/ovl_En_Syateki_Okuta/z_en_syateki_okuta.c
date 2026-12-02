@@ -557,7 +557,7 @@ void EnSyatekiOkuta_Draw(Actor* thisx, PlayState* play) {
 
     OPEN_DISPS(play->state.gfxCtx);
 
-    Gfx_SetupDL25_Opa(play->state.gfxCtx);
+    Gfx_SetupDL_25Opa(play->state.gfxCtx);
     if (this->type == SG_OCTO_TYPE_RED) {
         gSPSegment(POLY_OPA_DISP++, 0x08, D_801AEFA0);
     } else {
@@ -568,7 +568,7 @@ void EnSyatekiOkuta_Draw(Actor* thisx, PlayState* play) {
                       &this->actor);
 
     // Draw the circle or cross that appears when the player hits an Octorok
-    Gfx_SetupDL25_Xlu(play->state.gfxCtx);
+    Gfx_SetupDL_25Xlu(play->state.gfxCtx);
     if (this->actionFunc == EnSyatekiOkuta_Die) {
         Matrix_Translate(this->actor.world.pos.x, this->actor.world.pos.y + 30.0f, this->actor.world.pos.z + 20.0f,
                          MTXMODE_NEW);

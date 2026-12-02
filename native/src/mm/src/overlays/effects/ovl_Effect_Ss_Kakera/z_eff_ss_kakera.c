@@ -109,7 +109,7 @@ void EffectSsKakera_Draw(PlayState* play, u32 index, EffectSs* this) {
 
     if ((((this->rReg4 >> 7) & 1) << 7) == 0x80) {
         MATRIX_FINALIZE_AND_LOAD(POLY_XLU_DISP++, gfxCtx);
-        Gfx_SetupDL25_Xlu(play->state.gfxCtx);
+        Gfx_SetupDL_25Xlu(play->state.gfxCtx);
         if (colorIndex >= 0) {
             gDPSetPrimColor(POLY_XLU_DISP++, 0, D_8097EAD8[colorIndex].lod, D_8097EAD8[colorIndex].color.r,
                             D_8097EAD8[colorIndex].color.g, D_8097EAD8[colorIndex].color.b, 255);
@@ -117,7 +117,7 @@ void EffectSsKakera_Draw(PlayState* play, u32 index, EffectSs* this) {
         gSPDisplayList(POLY_XLU_DISP++, this->gfx);
     } else {
         MATRIX_FINALIZE_AND_LOAD(POLY_OPA_DISP++, gfxCtx);
-        Gfx_SetupDL25_Opa(play->state.gfxCtx);
+        Gfx_SetupDL_25Opa(play->state.gfxCtx);
         if (colorIndex >= 0) {
             gDPSetPrimColor(POLY_OPA_DISP++, 0, D_8097EAD8[colorIndex].lod, D_8097EAD8[colorIndex].color.r,
                             D_8097EAD8[colorIndex].color.g, D_8097EAD8[colorIndex].color.b, 255);

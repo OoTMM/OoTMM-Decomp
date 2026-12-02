@@ -181,7 +181,7 @@ void EnEncount3_Draw(Actor* thisx, PlayState* play) {
     if (this->unk170 > 0.0f) {
         OPEN_DISPS(play->state.gfxCtx);
 
-        Gfx_SetupDL25_Xlu(play->state.gfxCtx);
+        Gfx_SetupDL_25Xlu(play->state.gfxCtx);
         Matrix_Push();
 
         gDPPipeSync(POLY_XLU_DISP++);

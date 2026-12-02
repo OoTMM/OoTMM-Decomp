@@ -227,8 +227,8 @@ void DmChar09_Draw(Actor* thisx, PlayState* play) {
     DmChar09* this = (DmChar09*)thisx;
 
     if ((play->csCtx.state != CS_STATE_IDLE) && this->unk_22E) {
-        Gfx_SetupDL25_Opa(play->state.gfxCtx);
-        Gfx_SetupDL25_Xlu(play->state.gfxCtx);
+        Gfx_SetupDL_25Opa(play->state.gfxCtx);
+        Gfx_SetupDL_25Xlu(play->state.gfxCtx);
         SkelAnime_DrawOpa(play, this->skelAnime.skeleton, this->skelAnime.jointTable, DmChar09_OverrideLimbDraw, NULL,
                           &this->actor);
     }

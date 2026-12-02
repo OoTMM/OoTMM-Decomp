@@ -710,7 +710,7 @@ void EnPst_Draw(Actor* thisx, PlayState* play) {
     EnPst* this = (EnPst*)thisx;
 
     if (this->scheduleResult != POSTBOX_SCH_NONE) {
-        Gfx_SetupDL25_Opa(play->state.gfxCtx);
+        Gfx_SetupDL_25Opa(play->state.gfxCtx);
         SkelAnime_DrawFlexOpa(play, this->skelAnime.skeleton, this->skelAnime.jointTable, this->skelAnime.dListCount,
                               EnPst_OverrideLimbDraw, NULL, &this->actor);
     }

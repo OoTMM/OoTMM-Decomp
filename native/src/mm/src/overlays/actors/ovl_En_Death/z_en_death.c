@@ -1720,7 +1720,7 @@ void EnDeath_Draw(Actor* thisx, PlayState* play) {
 
     OPEN_DISPS(play->state.gfxCtx);
 
-    Gfx_SetupDL25_Opa(play->state.gfxCtx);
+    Gfx_SetupDL_25Opa(play->state.gfxCtx);
     func_800B8050(&this->actor, play, 0);
     AnimatedMat_DrawStepOpa(play, this->bodyMatAnim, this->matAnimStep);
     AnimatedMat_DrawOpa(play, this->coreMatAnim);

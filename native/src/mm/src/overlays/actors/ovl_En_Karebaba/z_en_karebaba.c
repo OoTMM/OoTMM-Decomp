@@ -653,7 +653,7 @@ void EnKarebaba_Draw(Actor* thisx, PlayState* play) {
 
     OPEN_DISPS(play->state.gfxCtx);
 
-    Gfx_SetupDL25_Opa(play->state.gfxCtx);
+    Gfx_SetupDL_25Opa(play->state.gfxCtx);
     Math_Vec3f_Copy(this->bodyPartsPos, &this->actor.world.pos);
 
     if (this->actionFunc == EnKarebaba_DeadItemDrop) {

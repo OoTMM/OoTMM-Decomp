@@ -82,7 +82,7 @@ void ConsoleLogo_Draw(GameState* thisx) {
     gSPSetLights1(POLY_OPA_DISP++, sTitleLights);
 
     ConsoleLogo_RenderView(this, 0.0f, 150.0f, 300.0f);
-    Gfx_SetupDL25_Opa(this->state.gfxCtx);
+    Gfx_SetupDL_25Opa(this->state.gfxCtx);
     Matrix_Translate(-53.0f, -5.0f, 0.0f, MTXMODE_NEW);
     Matrix_Scale(1.0f, 1.0f, 1.0f, MTXMODE_APPLY);
     Matrix_RotateZYX(0, sTitleRotation, 0, MTXMODE_APPLY);

@@ -275,7 +275,7 @@ void func_80919768(Actor* thisx, PlayState* play2) {
 
     OPEN_DISPS(gfxCtx);
 
-    Gfx_SetupDL25_Opa(gfxCtx);
+    Gfx_SetupDL_25Opa(gfxCtx);
 
     gDPPipeSync(POLY_XLU_DISP++);
 
@@ -326,7 +326,7 @@ void func_809199FC(Actor* thisx, PlayState* play2) {
 
     OPEN_DISPS(gfxCtx);
 
-    Gfx_SetupDL25_Opa(gfxCtx);
+    Gfx_SetupDL_25Opa(gfxCtx);
 
     gDPPipeSync(POLY_XLU_DISP++);
 

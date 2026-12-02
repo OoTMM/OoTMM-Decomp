@@ -463,7 +463,7 @@ void func_8093A418(Actor* thisx, PlayState* play) {
         sp28 = (2300.0f - this->actor.projectedPos.z) * 2.55f;
 
         this->actor.shape.shadowAlpha = sp28 * (160.0f / 255.0f);
-        Gfx_SetupDL25_Xlu(play->state.gfxCtx);
+        Gfx_SetupDL_25Xlu(play->state.gfxCtx);
 
         MATRIX_FINALIZE_AND_LOAD(POLY_XLU_DISP++, play->state.gfxCtx);
         gDPSetPrimColor(POLY_XLU_DISP++, 0, 0, 255, 255, 255, (s32)sp28);
@@ -487,20 +487,20 @@ void func_8093A608(Actor* thisx, PlayState* play) {
     if (this->actionFunc == func_80939EF4) {
         if ((this->actor.projectedPos.z <= 2200.0f) ||
             ((this->unk_203 & 1) && (this->actor.projectedPos.z < 2300.0f))) {
-            Gfx_SetupDL25_Opa(play->state.gfxCtx);
+            Gfx_SetupDL_25Opa(play->state.gfxCtx);
 
             gSPSegment(POLY_OPA_DISP++, 0x08, D_801AEFA0);
             MATRIX_FINALIZE_AND_LOAD(POLY_OPA_DISP++, play->state.gfxCtx);
             gDPSetPrimColor(POLY_OPA_DISP++, 0, 0x9B, 255, 255, 255, 255);
             gSPDisplayList(POLY_OPA_DISP++, object_bombiwa_DL_004560);
 
-            Gfx_SetupDL25_Xlu(play->state.gfxCtx);
+            Gfx_SetupDL_25Xlu(play->state.gfxCtx);
 
             MATRIX_FINALIZE_AND_LOAD(POLY_XLU_DISP++, play->state.gfxCtx);
             gSPDisplayList(POLY_XLU_DISP++, object_bombiwa_DL_004688);
         } else if (this->actor.projectedPos.z < 2300.0f) {
             sp38 = (2300.0f - this->actor.projectedPos.z) * 2.55f;
-            Gfx_SetupDL25_Xlu(play->state.gfxCtx);
+            Gfx_SetupDL_25Xlu(play->state.gfxCtx);
 
             gSPSegment(POLY_XLU_DISP++, 0x08, D_801AEF88);
             MATRIX_FINALIZE_AND_LOAD(POLY_XLU_DISP++, play->state.gfxCtx);
@@ -508,7 +508,7 @@ void func_8093A608(Actor* thisx, PlayState* play) {
             gSPDisplayList(POLY_XLU_DISP++, object_bombiwa_DL_004560);
         }
     } else {
-        Gfx_SetupDL25_Opa(play->state.gfxCtx);
+        Gfx_SetupDL_25Opa(play->state.gfxCtx);
 
         for (i = 0; i < ARRAY_COUNT(this->unk_190); i++) {
             ptr = &this->unk_190[i];

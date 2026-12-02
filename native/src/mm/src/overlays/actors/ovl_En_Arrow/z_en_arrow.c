@@ -690,7 +690,7 @@ void EnArrow_Draw(Actor* thisx, PlayState* play) {
     s32 phi_v0;
 
     if (ARROW_IS_ARROW(this->actor.params)) {
-        Gfx_SetupDL25_Opa(play->state.gfxCtx);
+        Gfx_SetupDL_25Opa(play->state.gfxCtx);
         SkelAnime_DrawLod(play, this->arrow.skelAnime.skeleton, this->arrow.skelAnime.jointTable, NULL, NULL,
                           &this->actor, this->actor.projectedPos.z < 160.0f ? 0 : 1);
     } else if (this->actor.params == ARROW_TYPE_DEKU_BUBBLE) {
@@ -783,7 +783,7 @@ void EnArrow_Draw(Actor* thisx, PlayState* play) {
     } else if (this->actor.velocity.y != 0.0f) {
         OPEN_DISPS(play->state.gfxCtx);
 
-        Gfx_SetupDL25_Opa(play->state.gfxCtx);
+        Gfx_SetupDL_25Opa(play->state.gfxCtx);
         Matrix_Mult(&play->billboardMtxF, MTXMODE_APPLY);
 
         MATRIX_FINALIZE_AND_LOAD(POLY_OPA_DISP++, play->state.gfxCtx);

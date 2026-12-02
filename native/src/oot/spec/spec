@@ -795,6 +795,9 @@ beginseg
     include "$(BUILD_DIR)/src/audio/tables/sequence_table.o"
     include "$(BUILD_DIR)/src/audio/tables/samplebank_table.o"
 
+    // OoTMM shared code
+    include "$(BUILD_DIR)/src/z64/drawgi.o"
+
     // Extra files for non-matching debug builds
 #if DEBUG_FEATURES
     include "$(BUILD_DIR)/src/libu64/mtxuty-cvt.o"

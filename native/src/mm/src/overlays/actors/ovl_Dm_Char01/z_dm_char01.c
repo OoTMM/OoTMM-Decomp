@@ -421,7 +421,7 @@ void DmChar01_Draw(Actor* thisx, PlayState* play) {
                     OPEN_DISPS(play->state.gfxCtx);
 
                     if ((u8)this->unk_348 == 255) {
-                        Gfx_SetupDL25_Opa(play->state.gfxCtx);
+                        Gfx_SetupDL_25Opa(play->state.gfxCtx);
 
                         gDPSetRenderMode(POLY_OPA_DISP++, G_RM_FOG_SHADE_A, G_RM_AA_ZB_OPA_SURF2);
                         gDPPipeSync(POLY_OPA_DISP++);
@@ -432,7 +432,7 @@ void DmChar01_Draw(Actor* thisx, PlayState* play) {
                         MATRIX_FINALIZE_AND_LOAD(POLY_OPA_DISP++, play->state.gfxCtx);
                         gSPDisplayList(POLY_OPA_DISP++, gWoodfallSceneryDynamicPoisonWaterDL);
                     } else {
-                        Gfx_SetupDL25_Xlu(play->state.gfxCtx);
+                        Gfx_SetupDL_25Xlu(play->state.gfxCtx);
 
                         gDPSetRenderMode(POLY_XLU_DISP++, G_RM_FOG_SHADE_A, G_RM_AA_ZB_XLU_SURF2);
                         gDPPipeSync(POLY_XLU_DISP++);
@@ -478,7 +478,7 @@ void DmChar01_Draw(Actor* thisx, PlayState* play) {
 
                 OPEN_DISPS(play->state.gfxCtx);
 
-                Gfx_SetupDL25_Xlu(play->state.gfxCtx);
+                Gfx_SetupDL_25Xlu(play->state.gfxCtx);
 
                 gDPPipeSync(POLY_XLU_DISP++);
                 gDPSetEnvColor(POLY_XLU_DISP++, 0, 0, 0, (u8)this->unk_348);

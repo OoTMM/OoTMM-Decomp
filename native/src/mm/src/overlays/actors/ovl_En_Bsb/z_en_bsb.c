@@ -1775,7 +1775,7 @@ void EnBsb_Draw(Actor* thisx, PlayState* play) {
     EnBsb_DrawEffects(this, play);
 
     if (this->alpha == 255) {
-        Gfx_SetupDL25_Opa(play->state.gfxCtx);
+        Gfx_SetupDL_25Opa(play->state.gfxCtx);
         Scene_SetRenderModeXlu(play, 0, 1);
 
         gDPPipeSync(POLY_OPA_DISP++);
@@ -1803,7 +1803,7 @@ void EnBsb_Draw(Actor* thisx, PlayState* play) {
                                     this->drawDmgEffFrozenSteamScale, drawDmgEffAlpha, this->drawDmgEffType);
         }
     } else {
-        Gfx_SetupDL25_Xlu(play->state.gfxCtx);
+        Gfx_SetupDL_25Xlu(play->state.gfxCtx);
         Scene_SetRenderModeXlu(play, 1, 2);
 
         gDPPipeSync(POLY_XLU_DISP++);
@@ -1866,7 +1866,7 @@ void EnBsb_DrawEffects(EnBsb* this, PlayState* play) {
 
     OPEN_DISPS(play->state.gfxCtx);
 
-    Gfx_SetupDL25_Opa(play->state.gfxCtx);
+    Gfx_SetupDL_25Opa(play->state.gfxCtx);
 
     for (i = 0; i < ENBSB_EFFECT_COUNT; i++, effect++) {
         if (effect->isEnabled) {

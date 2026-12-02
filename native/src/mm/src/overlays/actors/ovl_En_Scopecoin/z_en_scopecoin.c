@@ -88,7 +88,7 @@ void EnScopecoin_Draw(Actor* thisx, PlayState* play) {
     EnScopecoin* this = (EnScopecoin*)thisx;
     GraphicsContext* gfxCtx = play->state.gfxCtx;
 
-    Gfx_SetupDL25_Opa(play->state.gfxCtx);
+    Gfx_SetupDL_25Opa(play->state.gfxCtx);
     func_800B8050(&this->actor, play, 0);
 
     OPEN_DISPS(gfxCtx);

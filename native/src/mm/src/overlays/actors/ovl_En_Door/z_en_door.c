@@ -678,7 +678,7 @@ void EnDoor_Draw(Actor* thisx, PlayState* play) {
         if ((this->doorType == ENDOOR_TYPE_FRAMED) && (this->typeVar.frameType == ENDOOR_FRAMED_FRAME)) {
             Gfx_DrawDListOpa(play, gameplay_keep_DL_0221B8);
         } else {
-            Gfx_SetupDL25_Opa(play->state.gfxCtx);
+            Gfx_SetupDL_25Opa(play->state.gfxCtx);
         }
 
         SkelAnime_DrawOpa(play, this->knobDoor.skelAnime.skeleton, this->knobDoor.skelAnime.jointTable,

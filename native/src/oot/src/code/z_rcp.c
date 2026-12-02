@@ -1028,6 +1028,14 @@ void func_80093C80(PlayState* play) {
     }
 }
 
+void Gfx_SetupDL_23Opa(GraphicsContext* gfxCtx) {
+    OPEN_DISPS(gfxCtx);
+
+    gSPDisplayList(POLY_OPA_DISP++, sSetupDL[SETUPDL_23]);
+
+    CLOSE_DISPS(gfxCtx);
+}
+
 void Gfx_SetupDL_25Opa(GraphicsContext* gfxCtx) {
     OPEN_DISPS(gfxCtx, "../z_rcp.c", 1475);
 

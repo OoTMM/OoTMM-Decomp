@@ -1586,8 +1586,8 @@ void EnPp_Draw(Actor* thisx, PlayState* play) {
     f32 scale;
     f32 alpha;
 
-    Gfx_SetupDL25_Xlu(play->state.gfxCtx);
-    Gfx_SetupDL25_Opa(play->state.gfxCtx);
+    Gfx_SetupDL_25Xlu(play->state.gfxCtx);
+    Gfx_SetupDL_25Opa(play->state.gfxCtx);
     SkelAnime_DrawFlexOpa(play, this->skelAnime.skeleton, this->skelAnime.jointTable, this->skelAnime.dListCount,
                           EnPp_OverrideLimbDraw, EnPp_PostLimbDraw, &this->actor);
 

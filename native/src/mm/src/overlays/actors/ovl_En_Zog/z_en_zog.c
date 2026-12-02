@@ -1097,7 +1097,7 @@ void EnZog_Draw(Actor* thisx, PlayState* play) {
             SkelAnime_DrawFlex(play, this->skelAnime.skeleton, this->skelAnime.jointTable, this->skelAnime.dListCount,
                                NULL, EnZog_PostLimbDraw, &this->actor, POLY_XLU_DISP);
     } else {
-        Gfx_SetupDL25_Opa(play->state.gfxCtx);
+        Gfx_SetupDL_25Opa(play->state.gfxCtx);
         Scene_SetRenderModeXlu(play, 0, 1);
 
         gfx = POLY_OPA_DISP;

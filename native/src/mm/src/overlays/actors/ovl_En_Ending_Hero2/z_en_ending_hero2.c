@@ -66,8 +66,8 @@ void EnEndingHero2_Update(Actor* thisx, PlayState* play) {
 void EnEndingHero2_Draw(Actor* thisx, PlayState* play) {
     EnEndingHero2* this = (EnEndingHero2*)thisx;
 
-    Gfx_SetupDL25_Opa(play->state.gfxCtx);
-    Gfx_SetupDL25_Xlu(play->state.gfxCtx);
+    Gfx_SetupDL_25Opa(play->state.gfxCtx);
+    Gfx_SetupDL_25Xlu(play->state.gfxCtx);
     SkelAnime_DrawFlexOpa(play, this->skelAnime.skeleton, this->skelAnime.jointTable, this->skelAnime.dListCount, NULL,
                           NULL, &this->actor);
 }

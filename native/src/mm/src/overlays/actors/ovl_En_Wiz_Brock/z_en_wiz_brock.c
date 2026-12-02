@@ -94,8 +94,8 @@ void EnWizBrock_Draw(Actor* thisx, PlayState* play) {
     s32 pad;
     EnWizBrock* this = (EnWizBrock*)thisx;
 
-    Gfx_SetupDL25_Opa(play->state.gfxCtx);
-    Gfx_SetupDL25_Xlu(play->state.gfxCtx);
+    Gfx_SetupDL_25Opa(play->state.gfxCtx);
+    Gfx_SetupDL_25Xlu(play->state.gfxCtx);
 
     OPEN_DISPS(play->state.gfxCtx);
 

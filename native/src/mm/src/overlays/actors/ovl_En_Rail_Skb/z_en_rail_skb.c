@@ -1171,7 +1171,7 @@ void EnRailSkb_Draw(Actor* thisx, PlayState* play) {
     EnRailSkb* this = (EnRailSkb*)thisx;
 
     this->bodyPartsCount = 0;
-    Gfx_SetupDL25_Opa(play->state.gfxCtx);
+    Gfx_SetupDL_25Opa(play->state.gfxCtx);
     SkelAnime_DrawOpa(play, this->skelAnime.skeleton, this->skelAnime.jointTable, EnRailSkb_OverrideLimbDraw,
                       EnRailSkb_PostLimbDraw, &this->actor);
     if (this->drawDmgEffTimer > 0) {

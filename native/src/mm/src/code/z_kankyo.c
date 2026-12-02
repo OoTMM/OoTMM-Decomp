@@ -2129,7 +2129,7 @@ void Environment_DrawRainImpl(PlayState* play, View* view, GraphicsContext* gfxC
         materialApplied = false;
         for (i = 0; i < precip; i++) {
             if (!materialApplied) {
-                Gfx_SetupDL25_Xlu(gfxCtx);
+                Gfx_SetupDL_25Xlu(gfxCtx);
                 gDPSetEnvColor(POLY_XLU_DISP++, 255, 255, 255, 255);
                 gDPSetPrimColor(POLY_XLU_DISP++, 0, 0, 255, 255, 255, 100);
                 materialApplied++;

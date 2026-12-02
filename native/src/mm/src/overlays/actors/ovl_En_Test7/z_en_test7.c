@@ -310,7 +310,7 @@ void EnTest7_DrawFeathers(PlayState* play2, OwlWarpFeather* feathers) {
 
     OPEN_DISPS(play->state.gfxCtx);
 
-    Gfx_SetupDL26_Opa(play->state.gfxCtx);
+    Gfx_SetupDL_26Opa(play->state.gfxCtx);
 
     Matrix_Push();
 

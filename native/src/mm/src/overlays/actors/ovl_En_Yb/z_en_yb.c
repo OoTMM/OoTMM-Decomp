@@ -474,7 +474,7 @@ void EnYb_Draw(Actor* thisx, PlayState* play) {
                                    this->skelAnime.dListCount, NULL, EnYb_PostLimbDrawXlu, &this->actor, POLY_XLU_DISP);
 
         } else {
-            Gfx_SetupDL25_Opa(play->state.gfxCtx);
+            Gfx_SetupDL_25Opa(play->state.gfxCtx);
             Scene_SetRenderModeXlu(play, 0, 1);
             SkelAnime_DrawFlexOpa(play, this->skelAnime.skeleton, this->skelAnime.jointTable,
                                   this->skelAnime.dListCount, NULL, EnYb_PostLimbDrawOpa, &this->actor);

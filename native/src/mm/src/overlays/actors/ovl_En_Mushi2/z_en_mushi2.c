@@ -1235,6 +1235,6 @@ void EnMushi2_Draw(Actor* thisx, PlayState* play) {
     EnMushi2* this = (EnMushi2*)thisx;
 
     func_80A687A0(this);
-    Gfx_SetupDL25_Opa(play->state.gfxCtx);
+    Gfx_SetupDL_25Opa(play->state.gfxCtx);
     SkelAnime_DrawOpa(play, this->skelAnime.skeleton, this->skelAnime.jointTable, NULL, NULL, NULL);
 }

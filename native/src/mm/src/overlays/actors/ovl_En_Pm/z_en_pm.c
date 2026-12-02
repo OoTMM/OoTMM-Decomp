@@ -2028,7 +2028,7 @@ void EnPm_Draw(Actor* thisx, PlayState* play) {
     s32 pad;
 
     if (this->scheduleResult != 0) {
-        Gfx_SetupDL25_Opa(play->state.gfxCtx);
+        Gfx_SetupDL_25Opa(play->state.gfxCtx);
 
         OPEN_DISPS(play->state.gfxCtx);
 

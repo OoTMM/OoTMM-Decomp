@@ -265,7 +265,7 @@ void ArrowFire_Draw(Actor* thisx, PlayState* play) {
 
             gSPDisplayList(POLY_XLU_DISP++, D_0E000000.fillRect);
         }
-        Gfx_SetupDL25_Xlu(play->state.gfxCtx);
+        Gfx_SetupDL_25Xlu(play->state.gfxCtx);
 
         gDPSetPrimColor(POLY_XLU_DISP++, 0x80, 0x80, 255, 200, 0, this->alpha);
         gDPSetEnvColor(POLY_XLU_DISP++, 255, 0, 0, 128);

@@ -1094,7 +1094,7 @@ void EnIg_Draw(Actor* thisx, PlayState* play) {
     EnIg* this = (EnIg*)thisx;
 
     if (this->scheduleResult != 0) {
-        Gfx_SetupDL25_Opa(play->state.gfxCtx);
+        Gfx_SetupDL_25Opa(play->state.gfxCtx);
 
         OPEN_DISPS(play->state.gfxCtx);
 

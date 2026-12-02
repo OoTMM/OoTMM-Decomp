@@ -61,7 +61,7 @@ void func_80B3E168(EnDaiEffect* effect, PlayState* play2) {
 
     OPEN_DISPS(play->state.gfxCtx);
 
-    Gfx_SetupDL25_Xlu(play->state.gfxCtx);
+    Gfx_SetupDL_25Xlu(play->state.gfxCtx);
 
     for (i = 0; i < EN_DAI_EFFECT_COUNT; i++, effect++) {
         if (effect->isEnabled == true) {
@@ -695,7 +695,7 @@ void func_80B3F78C(EnDai* this, PlayState* play) {
         this->unk_1CE &= ~0x40;
     }
 
-    Gfx_SetupDL25_Xlu(play->state.gfxCtx);
+    Gfx_SetupDL_25Xlu(play->state.gfxCtx);
 
     OPEN_DISPS(play->state.gfxCtx);
 
@@ -728,7 +728,7 @@ void func_80B3F920(EnDai* this, PlayState* play) {
 
     this->unk_1CE |= 0x40;
     if (this->unk_1CD == 0xFF) {
-        Gfx_SetupDL25_Opa(play->state.gfxCtx);
+        Gfx_SetupDL_25Opa(play->state.gfxCtx);
 
         OPEN_DISPS(play->state.gfxCtx);
 
@@ -746,7 +746,7 @@ void func_80B3F920(EnDai* this, PlayState* play) {
 
         CLOSE_DISPS(play->state.gfxCtx);
     } else {
-        Gfx_SetupDL25_Xlu(play->state.gfxCtx);
+        Gfx_SetupDL_25Xlu(play->state.gfxCtx);
 
         OPEN_DISPS(play->state.gfxCtx);
 

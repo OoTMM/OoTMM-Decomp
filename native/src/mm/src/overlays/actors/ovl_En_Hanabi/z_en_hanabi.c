@@ -139,7 +139,7 @@ void func_80B22FA8(EnHanabiStruct* arg0, PlayState* play2) {
 
     OPEN_DISPS(gfxCtx);
 
-    Gfx_SetupDL25_Xlu(play->state.gfxCtx);
+    Gfx_SetupDL_25Xlu(play->state.gfxCtx);
 
     POLY_XLU_DISP = Gfx_SetupDL(POLY_XLU_DISP, SETUPDL_20);
 

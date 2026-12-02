@@ -249,7 +249,7 @@ void DoorSpiral_Draw(Actor* thisx, PlayState* play) {
         if (dList != NULL) {
             OPEN_DISPS(play->state.gfxCtx);
 
-            Gfx_SetupDL25_Opa(play->state.gfxCtx);
+            Gfx_SetupDL_25Opa(play->state.gfxCtx);
 
             MATRIX_FINALIZE_AND_LOAD(POLY_OPA_DISP++, play->state.gfxCtx);
 

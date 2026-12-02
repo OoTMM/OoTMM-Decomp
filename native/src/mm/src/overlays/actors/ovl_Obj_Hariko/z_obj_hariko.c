@@ -89,7 +89,7 @@ void ObjHariko_Draw(Actor* thisx, PlayState* play) {
 
     OPEN_DISPS(play->state.gfxCtx);
 
-    Gfx_SetupDL25_Opa(play->state.gfxCtx);
+    Gfx_SetupDL_25Opa(play->state.gfxCtx);
 
     Matrix_Push();
     Matrix_RotateXS(this->headRot.x, MTXMODE_APPLY);

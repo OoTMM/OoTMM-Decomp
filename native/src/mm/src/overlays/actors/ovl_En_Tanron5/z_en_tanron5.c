@@ -605,7 +605,7 @@ void EnTanron5_Draw(Actor* thisx, PlayState* play) {
     if ((-500.0f * sGiantModeScaleFactor) < this->actor.projectedPos.z) {
         OPEN_DISPS(play->state.gfxCtx);
 
-        Gfx_SetupDL25_Opa(play->state.gfxCtx);
+        Gfx_SetupDL_25Opa(play->state.gfxCtx);
 
         MATRIX_FINALIZE_AND_LOAD(POLY_OPA_DISP++, play->state.gfxCtx);
         gSPDisplayList(POLY_OPA_DISP++, this->dList);
@@ -629,7 +629,7 @@ void EnTanron5_ItemDrop_Draw(Actor* thisx, PlayState* play) {
     if (((-500.0f * sGiantModeScaleFactor) < this->actor.projectedPos.z) && shouldDraw) {
         OPEN_DISPS(play->state.gfxCtx);
 
-        Gfx_SetupDL25_Opa(play->state.gfxCtx);
+        Gfx_SetupDL_25Opa(play->state.gfxCtx);
         if (this->itemDropType == TWINMOLD_PROP_ITEM_DROP_TYPE_10_ARROWS) {
             texture = gDropArrows1Tex;
         } else {

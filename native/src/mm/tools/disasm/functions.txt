@@ -2331,7 +2331,7 @@
     0x8012C198:("Gfx_SetupDL26",),
     0x8012C1C0:("Gfx_SetupDL26_Opa",),
     0x8012C1EC:("Gfx_SetupDL23",),
-    0x8012C214:("Gfx_SetupDL23_Opa",),
+    0x8012C214:("Gfx_SetupDL_23Opa",),
     0x8012C240:("Gfx_SetupDL25_Xlu2",),
     0x8012C268:("func_8012C268",),
     0x8012C28C:("Gfx_SetupDL25_Opa",),

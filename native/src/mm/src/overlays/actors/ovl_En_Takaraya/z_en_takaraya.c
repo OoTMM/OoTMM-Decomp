@@ -422,7 +422,7 @@ void EnTakaraya_Draw(Actor* thisx, PlayState* play) {
     EnTakaraya* this = (EnTakaraya*)thisx;
 
     OPEN_DISPS(play->state.gfxCtx);
-    Gfx_SetupDL25_Opa(play->state.gfxCtx);
+    Gfx_SetupDL_25Opa(play->state.gfxCtx);
 
     if ((GET_PLAYER_FORM == PLAYER_FORM_DEKU) || (GET_PLAYER_FORM == PLAYER_FORM_HUMAN)) {
         gSPSegment(POLY_OPA_DISP++, 0x08, sEyesDownTextures[this->eyeTexIndex]);

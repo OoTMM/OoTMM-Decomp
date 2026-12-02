@@ -654,7 +654,7 @@ void EnMinifrog_Draw(Actor* thisx, PlayState* play) {
 
     OPEN_DISPS(play->state.gfxCtx);
 
-    Gfx_SetupDL25_Opa(play->state.gfxCtx);
+    Gfx_SetupDL_25Opa(play->state.gfxCtx);
     envColor = &sFrogEnvColors[this->frogIndex];
     gSPSegment(POLY_OPA_DISP++, 0x08, sEyeTextures[0]);
     gSPSegment(POLY_OPA_DISP++, 0x09, sEyeTextures[0]);

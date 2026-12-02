@@ -112,7 +112,7 @@ void EnBh_Update(Actor* thisx, PlayState* play) {
 void EnBh_Draw(Actor* thisx, PlayState* play) {
     EnBh* this = (EnBh*)thisx;
 
-    Gfx_SetupDL25_Opa(play->state.gfxCtx);
+    Gfx_SetupDL_25Opa(play->state.gfxCtx);
     Matrix_RotateZS(this->unk1E2, MTXMODE_APPLY);
     SkelAnime_DrawFlexOpa(play, this->skelAnime.skeleton, this->skelAnime.jointTable, this->skelAnime.dListCount, NULL,
                           NULL, &this->actor);

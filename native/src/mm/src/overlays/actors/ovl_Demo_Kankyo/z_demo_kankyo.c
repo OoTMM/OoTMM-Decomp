@@ -596,7 +596,7 @@ void DemoKankyo_DrawMoonAndGiant(Actor* thisx, PlayState* play2) {
 
         OPEN_DISPS(gfxCtx);
 
-        Gfx_SetupDL25_Xlu(gfxCtx);
+        Gfx_SetupDL_25Xlu(gfxCtx);
 
         for (i = 0; i < play->envCtx.precipitation[PRECIP_SNOW_MAX]; i++) {
             worldPos.x = this->effects[i].posBase.x + this->effects[i].posOffset.x;

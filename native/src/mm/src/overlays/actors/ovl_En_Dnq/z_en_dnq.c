@@ -551,7 +551,7 @@ void EnDnq_Update(Actor* thisx, PlayState* play) {
 void EnDnq_Draw(Actor* thisx, PlayState* play) {
     EnDnq* this = (EnDnq*)thisx;
 
-    Gfx_SetupDL25_Opa(play->state.gfxCtx);
+    Gfx_SetupDL_25Opa(play->state.gfxCtx);
     SkelAnime_DrawFlexOpa(play, this->skelAnime.skeleton, this->skelAnime.jointTable, this->skelAnime.dListCount, NULL,
                           NULL, &this->picto.actor);
 }

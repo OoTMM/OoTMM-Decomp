@@ -103,12 +103,12 @@ void ItemBHeart_Draw(Actor* thisx, PlayState* play) {
     }
 
     if (drawTranslucent || (this->actor.world.rot.y != 0)) {
-        Gfx_SetupDL25_Xlu(play->state.gfxCtx);
+        Gfx_SetupDL_25Xlu(play->state.gfxCtx);
         MATRIX_FINALIZE_AND_LOAD(POLY_XLU_DISP++, play->state.gfxCtx);
         gSPDisplayList(POLY_XLU_DISP++, &gGiHeartBorderDL);
         gSPDisplayList(POLY_XLU_DISP++, &gGiHeartContainerDL);
     } else {
-        Gfx_SetupDL25_Opa(play->state.gfxCtx);
+        Gfx_SetupDL_25Opa(play->state.gfxCtx);
         MATRIX_FINALIZE_AND_LOAD(POLY_OPA_DISP++, play->state.gfxCtx);
         gSPDisplayList(POLY_OPA_DISP++, &gGiHeartBorderDL);
         gSPDisplayList(POLY_OPA_DISP++, &gGiHeartContainerDL);
