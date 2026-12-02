@@ -1,1 +1,2 @@
     include "$(BUILD_DIR)/src/z64/drawgi.o"
+    include "$(BUILD_DIR)/src/z64/drawgi_generated.o"

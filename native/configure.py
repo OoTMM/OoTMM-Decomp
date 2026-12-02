@@ -2,10 +2,10 @@
 """
 Generates build.ninja for the native game.
 
-    configure.py --data-include <dir> --dist <dir>
+    configure.py --data-include <dir> --data-src <dir> --dist <dir>
     ninja
 """
-from buildsys.data import configure_data_headers
+from buildsys.data import configure_data
 from buildsys.game import configure_game
 from buildsys.game.types import PYTHON
 from buildsys.host_tools import configure_host_tools
@@ -30,7 +30,7 @@ def configure(options: Options) -> str:
     n.newline()
 
     host_tools = configure_host_tools(n)
-    data = configure_data_headers(n, options)
+    data = configure_data(n, options)
     loader = configure_loader(n)
     oot = configure_game(n, oot_game(host_tools), host_tools, loader, data.headers)
     mm = configure_game(n, mm_game(host_tools), host_tools, loader, data.headers)

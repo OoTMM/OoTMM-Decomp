@@ -6,9 +6,12 @@ import * as CSV from 'csv/sync';
 import { DIST_DIR, writeIfChanged } from './output';
 import { emitHeaders } from './headers';
 
-/* JSON data, in dist/data/ */
+function emitRaw(filename: string, data: string) {
+  writeIfChanged(join(DIST_DIR, filename), data);
+}
+
 function emit(filename: string, data: any) {
-  writeIfChanged(join(DIST_DIR, 'data', `${filename}.json`), JSON.stringify(data));
+  emitRaw(`data/${filename}.json`, JSON.stringify(data))
 }
 
 function loadYaml(name: string): any {
@@ -118,5 +121,23 @@ emit('data-macros', MACROS);
 emit('data-pool', POOL);
 emit('data-hints-raw', HINTS_DATA);
 
-/* C headers, in dist/include/ */
-emitHeaders({ gi: GI });
+function buildGI() {
+  emitHeaders({ gi: GI });
+
+  const cDrawGi: string[] = [];
+  cDrawGi.push('#include <z64.h>');
+  cDrawGi.push('');
+  cDrawGi.push('const u16 kGetItemObjects[] = {');
+  for (const g of GI) {
+    let objTxt = '0';
+    const obj = g.object;
+    if (obj) {
+      objTxt = `OBJECT_${obj}`;
+    }
+    cDrawGi.push(`${objTxt},`)
+  }
+  cDrawGi.push('};')
+  emitRaw('src/z64/drawgi_generated.c', cDrawGi.join('\n'));
+}
+
+buildGI()

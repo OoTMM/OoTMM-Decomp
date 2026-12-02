@@ -6,7 +6,7 @@
   "main": "src/index.ts",
   "scripts": {
     "bootstrap": "cd ../../native && python3 -m venv .venv && .venv/bin/pip install -q -r requirements.txt && .venv/bin/python3 setup.py --oot-rom ../roms/oot.z64 --mm-rom ../roms/mm.z64",
-    "build": "cd ../../native && .venv/bin/python3 configure.py --data-include ../packages/data/dist/include --dist ../packages/game/dist && ninja"
+    "build": "cd ../../native && .venv/bin/python3 configure.py --data-include ../packages/data/dist/include --data-src ../packages/data/dist/src --dist ../packages/game/dist && ninja"
   },
   "devDependencies": {
     "@ootmm/data": "workspace:*"
