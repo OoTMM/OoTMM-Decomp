@@ -27,7 +27,7 @@ WARNINGS = [
     '-Werror=implicit-int', '-Werror=implicit-function-declaration', '-Werror=int-conversion', '-Werror=incompatible-pointer-types',
 ]
 OPTIMIZATION = ['-Os', '-ffast-math', '-ftrapping-math', '-fno-associative-math']
-CPP_FLAGS = ['-DCOMPILER_GCC', '-DNON_MATCHING', '-DAVOID_UB', '-P', '-xc', '-fno-dollars-in-identifiers']
+CPP_FLAGS = ['-D__MM__', '-DCOMPILER_GCC', '-DNON_MATCHING', '-DAVOID_UB', '-P', '-xc', '-fno-dollars-in-identifiers']
 
 # Sources that must be converted from UTF-8 to Shift-JIS before compiling
 SHIFTJIS_SOURCES = {'src/libultra/voice/voicecheckword', 'src/audio/voice_external', 'src/code/z_message', 'src/code/z_message_nes'}
