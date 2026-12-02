@@ -81,21 +81,6 @@ void GetItem_DrawOpa01(PlayState* play, s16 drawId) {
     CLOSE_DISPS(play->state.gfxCtx);
 }
 
-void GetItem_DrawOpa1023(PlayState* play, s16 drawId) {
-    s32 pad;
-
-    OPEN_DISPS(play->state.gfxCtx);
-
-    Gfx_SetupDL_25Opa(play->state.gfxCtx);
-    MATRIX_FINALIZE_AND_LOAD(POLY_OPA_DISP++, play->state.gfxCtx);
-    gSPDisplayList(POLY_OPA_DISP++, kDrawGiEntries[drawId].dlists[1]);
-    gSPDisplayList(POLY_OPA_DISP++, kDrawGiEntries[drawId].dlists[0]);
-    gSPDisplayList(POLY_OPA_DISP++, kDrawGiEntries[drawId].dlists[2]);
-    gSPDisplayList(POLY_OPA_DISP++, kDrawGiEntries[drawId].dlists[3]);
-
-    CLOSE_DISPS(play->state.gfxCtx);
-}
-
 void GetItem_DrawOpa0Xlu1(PlayState* play, s16 drawId) {
     s32 pad;
 
@@ -124,24 +109,6 @@ void GetItem_DrawOpa10Xlu2(PlayState* play, s16 drawId) {
 
     Gfx_SetupDL_25Xlu(play->state.gfxCtx);
     MATRIX_FINALIZE_AND_LOAD(POLY_XLU_DISP++, play->state.gfxCtx);
-    gSPDisplayList(POLY_XLU_DISP++, kDrawGiEntries[drawId].dlists[2]);
-
-    CLOSE_DISPS(play->state.gfxCtx);
-}
-
-void GetItem_DrawOpa10Xlu32(PlayState* play, s16 drawId) {
-    s32 pad;
-
-    OPEN_DISPS(play->state.gfxCtx);
-
-    Gfx_SetupDL_25Opa(play->state.gfxCtx);
-    MATRIX_FINALIZE_AND_LOAD(POLY_OPA_DISP++, play->state.gfxCtx);
-    gSPDisplayList(POLY_OPA_DISP++, kDrawGiEntries[drawId].dlists[1]);
-    gSPDisplayList(POLY_OPA_DISP++, kDrawGiEntries[drawId].dlists[0]);
-
-    Gfx_SetupDL_25Xlu(play->state.gfxCtx);
-    MATRIX_FINALIZE_AND_LOAD(POLY_XLU_DISP++, play->state.gfxCtx);
-    gSPDisplayList(POLY_XLU_DISP++, kDrawGiEntries[drawId].dlists[3]);
     gSPDisplayList(POLY_XLU_DISP++, kDrawGiEntries[drawId].dlists[2]);
 
     CLOSE_DISPS(play->state.gfxCtx);
@@ -366,31 +333,6 @@ void GetItem_DrawPoes(PlayState* play, s16 drawId) {
     CLOSE_DISPS(play->state.gfxCtx);
 }
 
-void GetItem_DrawFairy(PlayState* play, s16 drawId) {
-    s32 pad;
-
-    OPEN_DISPS(play->state.gfxCtx);
-
-    Gfx_SetupDL_25Opa(play->state.gfxCtx);
-    MATRIX_FINALIZE_AND_LOAD(POLY_OPA_DISP++, play->state.gfxCtx);
-    gSPDisplayList(POLY_OPA_DISP++, kDrawGiEntries[drawId].dlists[0]);
-
-    Gfx_SetupDL_25Xlu(play->state.gfxCtx);
-    MATRIX_FINALIZE_AND_LOAD(POLY_XLU_DISP++, play->state.gfxCtx);
-    gSPDisplayList(POLY_XLU_DISP++, kDrawGiEntries[drawId].dlists[1]);
-    gSPSegment(POLY_XLU_DISP++, 0x08,
-               Gfx_TwoTexScroll(play->state.gfxCtx, G_TX_RENDERTILE, 0 * (play->state.frames * 0),
-                                0 * (play->state.frames * 0), 32, 32, 1, 1 * (play->state.frames * 1),
-                                1 * -(play->state.frames * 6), 32, 32));
-    Matrix_Push();
-    Matrix_ReplaceRotation(&play->billboardMtxF);
-    MATRIX_FINALIZE_AND_LOAD(POLY_XLU_DISP++, play->state.gfxCtx);
-    gSPDisplayList(POLY_XLU_DISP++, kDrawGiEntries[drawId].dlists[2]);
-    Matrix_Pop();
-
-    CLOSE_DISPS(play->state.gfxCtx);
-}
-
 void GetItem_DrawMirrorShield(PlayState* play, s16 drawId) {
     s32 pad;
 
@@ -542,7 +484,7 @@ void GetItem_DrawBombchu(PlayState* play, s16 drawId) {
     CLOSE_DISPS(play->state.gfxCtx);
 }
 
-void GetItem_DrawFairyBottle(PlayState* play, s16 drawId) {
+void GetItem_DrawFairy(PlayState* play, s16 drawId) {
     s32 pad;
 
     OPEN_DISPS(play->state.gfxCtx);
@@ -649,7 +591,7 @@ void GetItem_DrawMoonsTear(PlayState* play, s16 drawId) {
     CLOSE_DISPS(play->state.gfxCtx);
 }
 
-void GetItem_DrawUpgrades(PlayState* play, s16 drawId) {
+void GetItem_DrawOpa1023(PlayState* play, s16 drawId) {
     s32 pad;
 
     OPEN_DISPS(play->state.gfxCtx);
@@ -665,7 +607,7 @@ void GetItem_DrawUpgrades(PlayState* play, s16 drawId) {
     CLOSE_DISPS(play->state.gfxCtx);
 }
 
-void GetItem_DrawRupee(PlayState* play, s16 drawId) {
+void GetItem_DrawOpa10Xlu32(PlayState* play, s16 drawId) {
     s32 pad;
 
     OPEN_DISPS(play->state.gfxCtx);

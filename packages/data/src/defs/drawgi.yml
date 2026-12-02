@@ -1,8 +1,166 @@
-- { id: RECOVERY_HEART, func: RecoveryHeart,  object: GI_HEART,     params: [gGiRecoveryHeartDL] }
-- { id: RUPEE_GREEN,    func: SmallRupee,     object: GI_RUPY,      params: [gGiRupeeInnerDL, gGiGreenRupeeInnerColorDL, gGiRupeeOuterDL, gGiGreenRupeeOuterColorDL] }
-- { id: RUPEE_BLUE,     func: SmallRupee,     object: GI_RUPY,      params: [gGiRupeeInnerDL, gGiBlueRupeeInnerColorDL, gGiRupeeOuterDL, gGiBlueRupeeOuterColorDL] }
-- { id: RUPEE_RED,      func: SmallRupee,     object: GI_RUPY,      params: [gGiRupeeInnerDL, gGiRedRupeeInnerColorDL, gGiRupeeOuterDL, gGiRedRupeeOuterColorDL] }
-- { id: RUPEE_PURPLE,   func: Rupee,          object: GI_RUPY,      params: [gGiRupeeInnerDL, gGiPurpleRupeeInnerColorDL, gGiRupeeOuterDL, gGiPurpleRupeeOuterColorDL] }
-- { id: RUPEE_SILVER,   func: Rupee,          object: GI_RUPY,      params: [gGiRupeeInnerDL, gGiSilverRupeeInnerColorDL, gGiRupeeOuterDL, gGiSilverRupeeOuterColorDL] }
-- { id: RUPEE_GOLD,     func: Rupee,          object: GI_RUPY,      params: [gGiRupeeInnerDL, gGiGoldRupeeInnerColorDL, gGiRupeeOuterDL, gGiGoldRupeeOuterColorDL] }
-- { id: MASK_DEKU,      func: Opa0Xlu1,       object: GI_NUTSMASK,  params: [gGiDekuMaskEmptyDL, gGiDekuMaskDL] }
+- { id: RECOVERY_HEART,      func: RecoveryHeart,  object: GI_HEART,         params: [gGiRecoveryHeartDL] }
+- { id: RUPEE_GREEN,         func: SmallRupee,     object: GI_RUPY,          params: [gGiRupeeInnerDL, gGiGreenRupeeInnerColorDL, gGiRupeeOuterDL, gGiGreenRupeeOuterColorDL] }
+- { id: RUPEE_BLUE,          func: SmallRupee,     object: GI_RUPY,          params: [gGiRupeeInnerDL, gGiBlueRupeeInnerColorDL, gGiRupeeOuterDL, gGiBlueRupeeOuterColorDL] }
+- { id: RUPEE_RED,           func: SmallRupee,     object: GI_RUPY,          params: [gGiRupeeInnerDL, gGiRedRupeeInnerColorDL, gGiRupeeOuterDL, gGiRedRupeeOuterColorDL] }
+- { id: RUPEE_PURPLE,        func: Opa10Xlu32,     object: GI_RUPY,          params: [gGiRupeeInnerDL, gGiPurpleRupeeInnerColorDL, gGiRupeeOuterDL, gGiPurpleRupeeOuterColorDL] }
+- { id: RUPEE_SILVER,        func: Opa10Xlu32,     object: GI_RUPY,          params: [gGiRupeeInnerDL, gGiSilverRupeeInnerColorDL, gGiRupeeOuterDL, gGiSilverRupeeOuterColorDL] }
+- { id: RUPEE_GOLD,          func: Opa10Xlu32,     object: GI_RUPY,          params: [gGiRupeeInnerDL, gGiGoldRupeeInnerColorDL, gGiRupeeOuterDL, gGiGoldRupeeOuterColorDL] }
+- { id: MASK_DEKU,           func: Opa0Xlu1,       object: GI_NUTSMASK,      params: [gGiDekuMaskEmptyDL, gGiDekuMaskDL] }
+- { id: BOTTLE_EMPTY,        func: Opa0Xlu1,       object: GI_BOTTLE,        params: [gGiEmptyBottleCorkDL, gGiEmptyBottleGlassDL] }
+- { id: SMALL_KEY,           func: Opa0,           object: GI_KEY,           params: [gGiSmallKeyDL] }
+- { id: SONG_MINUET,         func: Xlu01,          object: GI_MELODY,        params: [gGiMinuetColorDL, gGiSongNoteDL] }
+- { id: SONG_BOLERO,         func: Xlu01,          object: GI_MELODY,        params: [gGiBoleroColorDL, gGiSongNoteDL] }
+- { id: SONG_SERENADE,       func: Xlu01,          object: GI_MELODY,        params: [gGiSerenadeColorDL, gGiSongNoteDL] }
+- { id: SONG_REQUIEM,        func: Xlu01,          object: GI_MELODY,        params: [gGiRequiemColorDL, gGiSongNoteDL] }
+- { id: SONG_NOCTURNE,       func: Xlu01,          object: GI_MELODY,        params: [gGiNocturneColorDL, gGiSongNoteDL] }
+- { id: SONG_PRELUDE,        func: Xlu01,          object: GI_MELODY,        params: [gGiPreludeColorDL, gGiSongNoteDL] }
+- { id: BOSS_KEY,            func: Opa0Xlu1,       object: GI_BOSSKEY,       params: [gGiBossKeyDL, gGiBossKeyGemDL] }
+- { id: COMPASS,             func: Compass,        object: GI_COMPASS,       params: [gGiCompassDL, gGiCompassGlassDL] }
+- { id: DEKU_NUTS,           func: DekuNuts,       object: GI_NUTS,          params: [gGiNutDL] }
+- { id: HEART_CONTAINER,     func: Xlu01,          object: GI_HEARTS,        params: [gGiHeartBorderDL, gGiHeartContainerDL] }
+- { id: HEART_PIECE,         func: Xlu01,          object: GI_HEARTS,        params: [gGiHeartBorderDL, gGiHeartPieceDL] }
+- { id: QUIVER_30,           func: Opa1023,        object: GI_ARROWCASE,     params: [gGiQuiverInnerDL, gGiQuiver30InnerColorDL, gGiQuiver30OuterColorDL, gGiQuiverOuterDL] }
+- { id: QUIVER_40,           func: Opa1023,        object: GI_ARROWCASE,     params: [gGiQuiverInnerDL, gGiQuiver40InnerColorDL, gGiQuiver40OuterColorDL, gGiQuiverOuterDL] }
+- { id: QUIVER_50,           func: Opa1023,        object: GI_ARROWCASE,     params: [gGiQuiverInnerDL, gGiQuiver50InnerColorDL, gGiQuiver50OuterColorDL, gGiQuiverOuterDL] }
+- { id: BOMB_BAG_20,         func: Opa1023,        object: GI_BOMBPOUCH,     params: [gGiBombBagDL, gGiBombBag20BagColorDL, gGiBombBag20RingColorDL, gGiBombBagRingDL] }
+- { id: BOMB_BAG_30,         func: Opa1023,        object: GI_BOMBPOUCH,     params: [gGiBombBagDL, gGiBombBag30BagColorDL, gGiBombBag30RingColorDL, gGiBombBagRingDL] }
+- { id: BOMB_BAG_40,         func: Opa1023,        object: GI_BOMBPOUCH,     params: [gGiBombBagDL, gGiBombBag40BagColorDL, gGiBombBag40RingColorDL, gGiBombBagRingDL] }
+- { id: DEKU_STICK,          func: Opa0,           object: GI_STICK,         params: [gGiStickDL] }
+- { id: DUNGEON_MAP,         func: Opa0,           object: GI_MAP,           params: [gGiDungeonMapDL] }
+- { id: SHIELD_DEKU,         func: Opa0,           object: GI_SHIELD_1,      params: [gGiDekuShieldDL] }
+- { id: MAGIC_JAR_SMALL,     func: Opa0,           object: GI_MAGICPOT,      params: [gGiMagicJarSmallDL] }
+- { id: MAGIC_JAR_LARGE,     func: Opa0,           object: GI_MAGICPOT,      params: [gGiMagicJarLargeDL] }
+- { id: BOMB,                func: Opa0,           object: GI_BOMB_1,        params: [gGiBombDL] }
+- { id: STONE_OF_AGONY,      func: Opa0,           object: GI_MAP,           params: [gGiStoneOfAgonyDL] }
+- { id: WALLET_ADULT,        func: Wallet,         object: GI_PURSE,         params: [gGiWalletDL, gGiAdultWalletColorDL, gGiAdultWalletRupeeOuterColorDL, gGiWalletRupeeOuterDL, gGiAdultWalletStringColorDL, gGiWalletStringDL, gGiAdultWalletRupeeInnerColorDL, gGiWalletRupeeInnerDL] }
+- { id: WALLET_GIANT,        func: Wallet,         object: GI_PURSE,         params: [gGiWalletDL, gGiGiantsWalletColorDL, gGiGiantsWalletRupeeOuterColorDL, gGiWalletRupeeOuterDL, gGiGiantsWalletStringColorDL, gGiWalletStringDL, gGiGiantsWalletRupeeInnerColorDL, gGiWalletRupeeInnerDL] }
+- { id: GERUDOS_CARD,        func: Opa0,           object: GI_GERUDO,        params: [gGiGerudoCardDL] }
+- { id: ARROWS_5,            func: Opa0,           object: GI_ARROW,         params: [gGiArrowSmallDL] }
+- { id: ARROWS_10,           func: Opa0,           object: GI_ARROW,         params: [gGiArrowMediumDL] }
+- { id: ARROWS_30,           func: Opa0,           object: GI_ARROW,         params: [gGiArrowLargeDL] }
+- { id: OOT_BOMBCHU,         func: MaskOrBombchu,  object: GI_BOMB_2,        params: [gGiBombchuDL] }
+- { id: EGG,                 func: EggOrMedallion, object: GI_EGG,           params: [gGiEggMaterialDL, gGiEggDL] }
+- { id: SCALE_SILVER,        func: Scale,          object: GI_SCALE,         params: [gGiScaleWaterDL, gGiSilverScaleWaterColorDL, gGiSilverScaleColorDL, gGiScaleDL] }
+- { id: SCALE_GOLDEN,        func: Scale,          object: GI_SCALE,         params: [gGiScaleWaterDL, gGiGoldenScaleWaterColorDL, gGiGoldenScaleColorDL, gGiScaleDL] }
+- { id: SHIELD_HYLIAN,       func: Opa0,           object: GI_SHIELD_2_OOT,  params: [gGiHylianShieldDL] }
+- { id: OOT_HOOKSHOT,        func: Opa0,           object: GI_HOOKSHOT_OOT,  params: [gGiHookshotOotDL] }
+- { id: LONGSHOT,            func: Opa0,           object: GI_HOOKSHOT_OOT,  params: [gGiLongshotDL] }
+- { id: OCARINA_OF_TIME,     func: Opa0Xlu1,       object: GI_OCARINA,       params: [gGiOcarinaOfTimeDL, gGiOcarinaOfTimeHolesDL] }
+- { id: BOTTLE_MILK_FULL,    func: Opa0Xlu1,       object: GI_MILK,          params: [gGiMilkBottleContentsDL, gGiMilkBottleGlassDL] }
+- { id: MASK_KEATON,         func: Opa0Xlu1,       object: GI_KI_TAN_MASK,   params: [gGiKeatonMaskDL, gGiKeatonMaskEyesDL] }
+- { id: MASK_SPOOKY,         func: Opa0,           object: GI_REDEAD_MASK,   params: [gGiSpookyMaskDL] }
+- { id: SLINGSHOT,           func: Opa0,           object: GI_PACHINKO,      params: [gGiSlingshotDL] }
+- { id: BOOMERANG,           func: Opa0,           object: GI_BOOMERANG,     params: [gGiBoomerangDL] }
+- { id: OOT_BOW,             func: Opa0,           object: GI_BOW_OOT,       params: [gGiBowDL] }
+- { id: LENS_OF_TRUTH,       func: Opa0Xlu1,       object: GI_GLASSES,       params: [gGiLensDL, gGiLensGlassDL] }
+- { id: BOTTLE_POTION_GREEN, func: Potion,         object: GI_LIQUID,        params: [gGiPotionContainerPotDL, gGiPotionContainerGreenPotColorDL, gGiPotionContainerGreenLiquidColorDL, gGiPotionContainerLiquidDL, gGiPotionContainerGreenPatternColorDL, gGiPotionContainerPatternDL] }
+- { id: BOTTLE_POTION_RED,   func: Potion,         object: GI_LIQUID,        params: [gGiPotionContainerPotDL, gGiPotionContainerRedPotColorDL, gGiPotionContainerRedLiquidColorDL, gGiPotionContainerLiquidDL, gGiPotionContainerRedPatternColorDL, gGiPotionContainerPatternDL] }
+- { id: BOTTLE_POTION_BLUE,  func: Potion,         object: GI_LIQUID,        params: [gGiPotionContainerPotDL, gGiPotionContainerBluePotColorDL, gGiPotionContainerBlueLiquidColorDL, gGiPotionContainerLiquidDL, gGiPotionContainerBluePatternColorDL, gGiPotionContainerPatternDL] }
+- { id: OOT_SHIELD_MIRROR,   func: MirrorShield,   object: GI_SHIELD_3_OOT,  params: [gGiMirrorShieldOotDL, gGiMirrorShieldSymbolDL] }
+- { id: ZELDAS_LETTER,       func: Opa0Xlu1,       object: GI_LETTER,        params: [gGiLetterDL, gGiLetterWritingDL] }
+- { id: TUNIC_GORON,         func: Opa1023,        object: GI_CLOTHES,       params: [gGiTunicCollarDL, gGiGoronCollarColorDL, gGiGoronTunicColorDL, gGiTunicDL] }
+- { id: TUNIC_ZORA,          func: Opa1023,        object: GI_CLOTHES,       params: [gGiTunicCollarDL, gGiZoraCollarColorDL, gGiZoraTunicColorDL, gGiTunicDL] }
+- { id: MAGIC_BEAN,          func: Opa0,           object: GI_BEAN,          params: [gGiBeanDL] }
+- { id: FISH,                func: Fish,           object: GI_FISH,          params: [gGiFishContainerDL] }
+- { id: POACHERS_SAW,        func: Opa0,           object: GI_SAW,           params: [gGiSawDL] }
+- { id: HAMMER,              func: Opa0,           object: GI_HAMMER,        params: [gGiHammerDL] }
+- { id: GRASS,               func: Opa0,           object: GI_GRASS,         params: [gGiGrassDL] }
+- { id: SWORD_BIGGORON,      func: GoronSword,     object: GI_LONGSWORD,     params: [gGiBiggoronSwordDL] }
+- { id: CUCCO,               func: Opa10Xlu2,      object: GI_NIWATORI,      params: [gGiChickenDL, gGiChickenColorDL, gGiChickenEyesDL] }
+- { id: BOTTLE_RUTOS_LETTER, func: Opa0Xlu1,       object: GI_BOTTLE_LETTER, params: [gGiLetterBottleContentsDL, gGiLetterBottleDL] }
+- { id: OCARINA_FAIRY,       func: Opa0Xlu1,       object: GI_OCARINA_0,     params: [gGiOcarinaFairyDL, gGiOcarinaFairyHolesDL] }
+- { id: BOOTS_IRON,          func: Opa0Xlu1,       object: GI_BOOTS_2,       params: [gGiIronBootsDL, gGiIronBootsRivetsDL] }
+- { id: DEKU_SEEDS,          func: Opa0,           object: GI_SEED,          params: [gGiSeedDL] }
+- { id: SILVER_GAUNTLETS,    func: Opa10Xlu32,     object: GI_GLOVES,        params: [gGiGauntletsDL, gGiSilverGauntletsColorDL, gGiGauntletsPlateDL, gGiSilverGauntletsPlateColorDL] }
+- { id: GOLD_GAUNTLETS,      func: Opa10Xlu32,     object: GI_GLOVES,        params: [gGiGauntletsDL, gGiGoldenGauntletsColorDL, gGiGauntletsPlateDL, gGiGoldenGauntletsPlateColorDL] }
+- { id: NCOIN_YELLOW,        func: Opa10Xlu2,      object: GI_COIN,          params: [gGiCoinDL, gGiYellowCoinColorDL, gGiNDL] }
+- { id: NCOIN_RED,           func: Opa10Xlu2,      object: GI_COIN,          params: [gGiCoinDL, gGiRedCoinColorDL, gGiNDL] }
+- { id: NCOIN_GREEN,         func: Opa10Xlu2,      object: GI_COIN,          params: [gGiCoinDL, gGiGreenCoinColorDL, gGiNDL] }
+- { id: NCOIN_BLUE,          func: Opa10Xlu2,      object: GI_COIN,          params: [gGiCoinDL, gGiBlueCoinColorDL, gGiNDL] }
+- { id: MASK_SKULL,          func: Opa0,           object: GI_SKJ_MASK,      params: [gGiSkullMaskDL] }
+- { id: MASK_BUNNY_HOOD,     func: Opa0Xlu1,       object: GI_RABIT_MASK,    params: [gGiBunnyHoodDL, gGiBunnyHoodEyesDL] }
+- { id: MASK_TRUTH,          func: Opa0Xlu1,       object: GI_TRUTH_MASK,    params: [gGiMaskOfTruthDL, gGiMaskOfTruthAccentsDL] }
+- { id: EYE_DROPS,           func: Opa0Xlu1,       object: GI_EYE_LOTION,    params: [gGiEyeDropsCapDL, gGiEyeDropsBottleDL] }
+- { id: ODD_POTION,          func: Opa0,           object: GI_POWDER,        params: [gGiOddPotionDL] }
+- { id: ODD_MUSHROOM,        func: Opa0,           object: GI_MUSHROOM,      params: [gGiOddMushroomDL] }
+- { id: CLAIM_CHECK,         func: Opa0Xlu1,       object: GI_TICKETSTONE,   params: [gGiClaimCheckDL, gGiClaimCheckWritingDL] }
+- { id: BROKEN_GORONS_SWORD, func: GoronSword,     object: GI_BROKENSWORD,   params: [gGiBrokenGoronSwordDL] }
+- { id: PRESCRIPTION,        func: Opa0Xlu1,       object: GI_PRESCRIPTION,  params: [gGiPrescriptionDL, gGiPrescriptionWritingDL] }
+- { id: GORONS_BRACELET,     func: Opa0,           object: GI_BRACELET,      params: [gGiGoronBraceletDL] }
+- { id: SOLDOUT,             func: SoldOut,        object: GI_SOLDOUT,       params: [gGiSoldOutDL] }
+- { id: EYEBALL_FROG,        func: Opa0Xlu1,       object: GI_FROG,          params: [gGiFrogDL, gGiFrogEyesDL] }
+- { id: OOT_MASK_GORON,      func: MaskOrBombchu,  object: GI_GOLONMASK_OOT, params: [gGiGoronMaskOotDL] }
+- { id: OOT_MASK_ZORA,       func: MaskOrBombchu,  object: GI_ZORAMASK_OOT,  params: [gGiZoraMaskOotDL] }
+- { id: MASK_GERUDO,         func: MaskOrBombchu,  object: GI_GERUDOMASK,    params: [gGiGerudoMaskDL] }
+- { id: COJIRO,              func: Opa10Xlu2,      object: GI_NIWATORI,      params: [gGiChickenDL, gGiCojiroColorDL, gGiChickenEyesDL] }
+- { id: BOOTS_HOVER,         func: Opa0,           object: GI_HOVERBOOTS,    params: [gGiHoverBootsDL] }
+- { id: ARROW_FIRE,          func: MagicArrow,     object: GI_M_ARROW,       params: [gGiMagicArrowAmmoDL, gGiMagicArrowFireColorDL, gGiMagicArrowGlowDL] }
+- { id: ARROW_ICE,           func: MagicArrow,     object: GI_M_ARROW,       params: [gGiMagicArrowAmmoDL, gGiMagicArrowIceColorDL, gGiMagicArrowGlowDL] }
+- { id: ARROW_LIGHT,         func: MagicArrow,     object: GI_M_ARROW,       params: [gGiMagicArrowAmmoDL, gGiMagicArrowLightColorDL, gGiMagicArrowGlowDL] }
+- { id: SKULL_TOKEN,         func: SkullToken,     object: GI_SUTARU,        params: [gGiSkulltulaTokenDL, gGiSkulltulaTokenFlameDL] }
+- { id: DINS_FIRE,           func: MagicSpell,     object: GI_GODDESS,       params: [gGiMagicSpellDiamondDL, gGiDinsFireColorDL, gGiMagicSpellOrbDL] }
+- { id: FARORES_WIND,        func: MagicSpell,     object: GI_GODDESS,       params: [gGiMagicSpellDiamondDL, gGiFaroresWindColorDL, gGiMagicSpellOrbDL] }
+- { id: NAYRUS_LOVE,         func: MagicSpell,     object: GI_GODDESS,       params: [gGiMagicSpellDiamondDL, gGiNayrusLoveColorDL, gGiMagicSpellOrbDL] }
+- { id: BLUE_FIRE,           func: BlueFire,       object: GI_FIRE,          params: [gGiBlueFireChamberstickDL, gGiBlueFireFlameDL] }
+- { id: BUG,                 func: Opa0Xlu1,       object: GI_INSECT,        params: [gGiBugContainerContentsDL, gGiBugContainerGlassDL] }
+- { id: BUTTERFLY,           func: Opa0Xlu1,       object: GI_BUTTERFLY,     params: [gGiButterflyContainerDL, gGiButterflyGlassDL] }
+- { id: POE,                 func: Poes,           object: GI_GHOST,         params: [gGiPoeContainerLidDL, gGiPoeContainerGlassDL, gGiPoeContainerContentsDL, gGiPoeContainerPoeColorDL] }
+- { id: FAIRY,               func: Fairy,          object: GI_SOUL,          params: [gGiFairyContainerBaseCapDL, gGiFairyContainerGlassDL, gGiFairyContainerContentsDL] }
+- { id: BULLET_BAG,          func: BulletBag,      object: GI_DEKUPOUCH,     params: [gGiBulletBagDL, gGiBulletBagColorDL, gGiBulletBagStringDL, gGiBulletBagStringColorDL, gGiBulletBagWritingDL] }
+- { id: BIG_POE,             func: Poes,           object: GI_GHOST,         params: [gGiPoeContainerLidDL, gGiPoeContainerGlassDL, gGiPoeContainerContentsDL, gGiPoeContainerBigPoeColorDL] }
+- { id: BULLET_BAG_50,       func: BulletBag,      object: GI_DEKUPOUCH,     params: [gGiBulletBagDL, gGiBulletBag50ColorDL, gGiBulletBagStringDL, gGiBulletBag50StringColorDL, gGiBulletBagWritingDL] }
+- { id: OOT_SWORD_KOKIRI,    func: Opa0,           object: GI_SWORD_1_OOT,   params: [gGiKokiriSwordDL] }
+- { id: SKULL_TOKEN_2,       func: SkullToken,     object: ST,               params: [gSkulltulaTokenDL, gSkulltulaTokenFlameDL] }
+- { id: MASK_KAMARO,         func: Opa01,          object: GI_MASK17,        params: [gGiKamaroMaskDL, gGiKamaroMaskEmptyDL] }
+- { id: MASK_COUPLE,         func: Opa0Xlu1,       object: GI_MASK13,        params: [gGiCouplesMaskFullDL, gGiCouplesMaskHalfDL] }
+- { id: BOMBERS_NOTEBOOK,    func: Opa0Xlu1,       object: GI_SCHEDULE,      params: [gGiBombersNotebookEmptyDL, gGiBombersNotebookDL] }
+- { id: MASK_STONE,          func: Opa0Xlu1,       object: GI_STONEMASK,     params: [gGiStoneMaskEmptyDL, gGiStoneMaskDL] }
+- { id: MASK_KAFEIS_MASK,    func: Opa01,          object: GI_MASK05,        params: [gGiKafeiMaskDL, gGiKafeiMaskEmptyDL] }
+- { id: MASK_CIRCUS_LEADER,  func: Opa0Xlu1,       object: GI_MASK11,        params: [gGiCircusLeaderMaskFaceDL, gGiCircusLeaderMaskEyebrowsDL] }
+- { id: MASK_BREMEN,         func: Opa01,          object: GI_MASK20,        params: [gGiBremenMaskDL, gGiBremenMaskEmptyDL] }
+- { id: MASK_ALL_NIGHT,      func: Opa0Xlu1,       object: GI_MASK06,        params: [gGiAllNightMaskEyesDL, gGiAllNightMaskFaceDL] }
+- { id: MASK_DON_GERO,       func: Opa0Xlu1,       object: GI_MASK16,        params: [gGiDonGeroMaskFaceDL, gGiDonGeroMaskBodyDL] }
+- { id: MM_BOMBCHU,          func: Bombchu,        object: GI_BOMB_2,        params: [gGiBombchuDL] }
+- { id: SHIELD_HERO,         func: Opa0Xlu1,       object: GI_SHIELD_2_MM,   params: [gGiHerosShieldEmblemDL, gGiHerosShieldDL] }
+- { id: MM_HOOKSHOT,         func: Opa01,          object: GI_HOOKSHOT_MM,   params: [gGiHookshotEmptyDL, gGiHookshotMmDL] }
+- { id: TINGLE_MAP,          func: Opa01,          object: GI_FIELDMAP,      params: [gGiTingleMapDL, gGiTingleMapEmptyDL] }
+- { id: MM_BOW,              func: Opa01,          object: GI_BOW_MM,        params: [gGiBowHandleDL, gGiBowStringDL] }
+- { id: MM_SHIELD_MIRROR,    func: Opa0Xlu1,       object: GI_SHIELD_3_MM,   params: [gGiMirrorShieldEmptyDL, gGiMirrorShieldMmDL] }
+- { id: LETTER_MAMA,         func: Opa0Xlu1,       object: GI_RESERVE_B_01,  params: [gGiLetterToMamaEnvelopeLetterDL, gGiLetterToMamaInscriptionsDL] }
+- { id: MASK_SUN,            func: Opa0Xlu1,       object: GI_MSSA,          params: [gGiSunMaskFaceDL, gGiSunMaskEyesSidePatternsDL] }
+- { id: MASK_BLAST,          func: Opa0Xlu1,       object: GI_MASK21,        params: [gGiBlastMaskEmptyDL, gGiBlastMaskDL] }
+- { id: FAIRY_2,             func: FairyContainer, object: GI_BOTTLE_04,     params: [gGiFairyBottleEmptyDL, gGiFairyBottleGlassCorkDL, gGiFairyBottleContentsDL, gGiFairyBottleBillboardRotMtx] }
+- { id: MASK_SCENTS,         func: Opa01,          object: GI_MASK22,        params: [gGiMaskOfScentsFaceDL, gGiMaskOfScentsTeethDL] }
+- { id: MASK_CAPTAIN,        func: Opa01,          object: GI_MASK18,        params: [gGiCaptainsHatBodyDL, gGiCaptainsHatFaceDL] }
+- { id: DEED_SWAMP,          func: Opa01,          object: GI_RESERVE01,     params: [gGiTitleDeedEmptyDL, gGiTitleDeedSwampColorDL] }
+- { id: DEED_MOUNTAIN,       func: Opa01,          object: GI_RESERVE01,     params: [gGiTitleDeedEmptyDL, gGiTitleDeedMountainColorDL] }
+- { id: DEED_OCEAN,          func: Opa01,          object: GI_RESERVE01,     params: [gGiTitleDeedEmptyDL, gGiTitleDeedOceanColorDL] }
+- { id: MM_MASK_GORON,       func: Opa0Xlu1,       object: GI_GOLONMASK_MM,  params: [gGiGoronMaskEmptyDL, gGiGoronMaskMmDL] }
+- { id: MM_MASK_ZORA,        func: Opa01,          object: GI_ZORAMASK_MM,   params: [gGiZoraMaskEmptyDL, gGiZoraMaskMmDL] }
+- { id: MM_SWORD_KOKIRI,     func: Opa01,          object: GI_SWORD_1_MM,    params: [gGiKokiriSwordBladeHiltDL, gGiKokiriSwordGuardDL] }
+- { id: BOTTLE_POTION_RED_2, func: Opa0Xlu1,       object: GI_BOTTLE_RED,    params: [gGiRedPotionBottleEmptyDL, gGiRedPotionBottleDL] }
+- { id: ZORA_EGG,            func: Opa0Xlu1,       object: GI_BOTTLE_15,     params: [gGiZoraEggBottleContentsDL, gGiZoraEggBottleGlassAndCorkDL] }
+- { id: MOONS_TEAR,          func: MoonsTear,      object: GI_RESERVE00,     params: [gGiMoonsTearItemDL, gGiMoonsTearGlowDL] }
+- { id: DEED_LAND,           func: Opa01,          object: GI_RESERVE01,     params: [gGiTitleDeedEmptyDL, gGiTitleDeedLandColorDL] }
+- { id: POWDER_KEG,          func: Opa0Xlu1,       object: GI_BIGBOMB,       params: [gGiPowderKegBarrelDL, gGiPowderKegGoronSkullAndFuseDL] }
+- { id: GOLD_DUST,           func: Opa01,          object: GI_GOLD_DUST,     params: [gGiGoldDustPowderDL, gGiGoldDustPowderEmptyDL] }
+- { id: SEAHORSE,            func: Opa0Xlu1,       object: GI_BOTTLE_16,     params: [gGiSeahorseBottleEmptyDL, gGiSeahorseBottleGlassAndCorkDL] }
+- { id: BOTTLE_HYLIAN_LOACH, func: Opa0Xlu1,       object: GI_BOTTLE_22,     params: [gGiHylianLoachBottleContentsDL, gGiHylianLoachBottleGlassCorkWaterDL] }
+- { id: HYLIAN_LOACH,        func: Opa0Xlu1,       object: GI_LOACH,         params: [gGiHylianLoachEmptyDL, gGiHylianLoachDL] }
+- { id: SEAHORSE_CAUGHT,     func: Seahorse,       object: GI_SEAHORSE,      params: [gGiSeahorseEmptyDL, gGiSeahorseBodyDL, gGiSeahorseGlowDL, gGiSeahorseBillboardRotMtx] }
+- { id: SWORD_RAZOR,         func: Opa01,          object: GI_SWORD_2,       params: [gGiRazorSwordDL, gGiRazorSwordEmptyDL] }
+- { id: SWORD_GILDED,        func: Opa01,          object: GI_SWORD_3,       params: [gGiGildedSwordDL, gGiGildedSwordEmptyDL] }
+- { id: SWORD_GREAT_FAIRY,   func: Opa0Xlu1,       object: GI_SWORD_4,       params: [gGiGreatFairysSwordBladeDL, gGiGreatFairysSwordHiltEmblemDL] }
+- { id: MASK_GARO,           func: Opa0Xlu1,       object: GI_MASK09,        params: [gGiGarosMaskCloakDL, gGiGarosMaskFaceDL] }
+- { id: MASK_GREAT_FAIRY,    func: Opa0Xlu1,       object: GI_MASK14,        params: [gGiGreatFairyMaskFaceDL, gGiGreatFairyMaskLeavesDL] }
+- { id: MASK_GIBDO,          func: Opa0Xlu1,       object: GI_MASK15,        params: [gGiGibdoMaskEmptyDL, gGiGibdoMaskDL] }
+- { id: ROOM_KEY,            func: Opa0Xlu1,       object: GI_RESERVE_B_00,  params: [gGiRoomKeyEmptyDL, gGiRoomKeyDL] }
+- { id: LETTER_TO_KAFEI,     func: Opa0Xlu1,       object: GI_RESERVE_C_00,  params: [gGiLetterToKafeiEnvelopeLetterDL, gGiLetterToKafeiInscriptionsDL] }
+- { id: PENDANT_OF_MEMORIES, func: Opa0Xlu1,       object: GI_RESERVE_C_01,  params: [gGiPendantOfMemoriesEmptyDL, gGiPendantOfMemoriesDL] }
+- { id: MUSHROOM,            func: Opa0Xlu1,       object: GI_MAGICMUSHROOM, params: [gGiMagicMushroomEmptyDL, gGiMagicMushroomDL] }
+- { id: MASK_ROMANI,         func: Opa0Xlu1,       object: GI_MASK10,        params: [gGiRomaniMaskCapDL, gGiRomaniMaskNoseEyeDL] }
+- { id: MASK_POSTMAN,        func: Opa0Xlu1,       object: GI_MASK12,        params: [gGiPostmanHatCapDL, gGiPostmanHatBunnyLogoDL] }
+- { id: MASK_GIANT,          func: Opa01,          object: GI_MASK23,        params: [gGiGiantMaskEmptyDL, gGiGiantMaskDL] }
+- { id: CHATEAU,             func: Opa0Xlu1,       object: GI_BOTTLE_21,     params: [gGiChateauRomaniBottleEmptyDL, gGiChateauRomaniBottleDL] }
+- { id: PICTOGRAPH_BOX,      func: Opa0Xlu1,       object: GI_CAMERA,        params: [gGiPictoBoxFrameDL, gGiPictoBoxBodyAndLensDL] }
+- { id: MASK_FIERCE_DEITY,   func: Opa01,          object: GI_MASK03,        params: [gGiFierceDeityMaskFaceDL, gGiFierceDeityMaskHairAndHatDL] }
