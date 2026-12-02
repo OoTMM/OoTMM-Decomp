@@ -270,7 +270,6 @@ beginseg
     number 6
 endseg
 
-// Only in OoT originally
 beginseg
     name "object_gi_jewel"
     compress
@@ -559,7 +558,6 @@ beginseg
     number 6
 endseg
 
-// Only in MM originally
 beginseg
     name "object_gi_mask18"
     compress
@@ -893,5 +891,13 @@ beginseg
     compress
     romalign 0x1000
     include "build/mm/assets/objects/object_gi_mask13/object_gi_mask13.o"
+    number 6
+endseg
+
+beginseg
+    name "object_gi_rupy"
+    compress
+    romalign 0x1000
+    include "build/mm/assets/objects/object_gi_rupy/object_gi_rupy.o"
     number 6
 endseg

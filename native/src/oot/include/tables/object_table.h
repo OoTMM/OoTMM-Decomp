@@ -321,7 +321,6 @@
 /* 0x017C */ DEFINE_OBJECT(object_ganon_anime1, OBJECT_GANON_ANIME1)
 /* 0x017D */ DEFINE_OBJECT(object_ganon_anime2, OBJECT_GANON_ANIME2)
 /* 0x017E */ DEFINE_OBJECT(object_ganon_anime3, OBJECT_GANON_ANIME3)
-/* 0x017F */ DEFINE_OBJECT(object_gi_rupy, OBJECT_GI_RUPY)
 /* 0x0180 */ DEFINE_OBJECT(object_spot01_matoya, OBJECT_SPOT01_MATOYA)
 /* 0x0181 */ DEFINE_OBJECT(object_spot01_matoyab, OBJECT_SPOT01_MATOYAB)
 /* 0x0182 */ DEFINE_OBJECT(object_mu, OBJECT_MU)

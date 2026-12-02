@@ -3252,14 +3252,6 @@ beginseg
 endseg
 
 beginseg
-    name "object_gi_rupy"
-    compress
-    romalign 0x1000
-    include "$(BUILD_DIR)/assets/objects/object_gi_rupy/object_gi_rupy.o"
-    number 6
-endseg
-
-beginseg
     name "object_spot01_matoya"
     compress
     romalign 0x1000

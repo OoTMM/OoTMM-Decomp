@@ -6237,14 +6237,6 @@ beginseg
 endseg
 
 beginseg
-    name "object_gi_rupy"
-    compress
-    romalign 0x1000
-    number 6
-    include "$(BUILD_DIR)/assets/objects/object_gi_rupy/object_gi_rupy.o"
-endseg
-
-beginseg
     name "object_po_composer"
     compress
     romalign 0x1000
