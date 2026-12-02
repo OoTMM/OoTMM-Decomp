@@ -646,7 +646,7 @@ void Fault_DrawMemDumpContents(const char* title, void* memory, u32 arg2) {
 void Fault_DrawMemDumpPC(OSThread* thread) {
     u32* pc = (u32*)thread->context.pc;
 
-    if (((uintptr_t)pc >= 0x80000020) && ((uintptr_t)pc <= 0x80400000)) {
+    if (((uintptr_t)pc >= 0x80000020) && ((uintptr_t)pc <= 0x80800000)) {
         Fault_DrawMemDumpContents("PC Trace", pc - 0x20, 0);
     }
 }
@@ -654,7 +654,7 @@ void Fault_DrawMemDumpPC(OSThread* thread) {
 void Fault_DrawMemDumpSP(OSThread* thread) {
     u32* sp = (u32*)(u32)thread->context.sp;
 
-    if (((uintptr_t)sp >= 0x80000020) && ((uintptr_t)sp <= 0x80400000)) {
+    if (((uintptr_t)sp >= 0x80000020) && ((uintptr_t)sp <= 0x80800000)) {
         Fault_DrawMemDumpContents("Stack Trace", sp, 0);
     }
 }
