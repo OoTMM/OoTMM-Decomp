@@ -121,9 +121,16 @@ importers:
       '@ootmm/logic':
         specifier: workspace:*
         version: link:../logic
+      lodash-es:
+        specifier: 'catalog:'
+        version: 4.18.1
       yaz0:
         specifier: ^4.0.2
         version: 4.0.2(supports-color@7.2.0)
+    devDependencies:
+      '@types/lodash-es':
+        specifier: 'catalog:'
+        version: 4.17.12
 
   packages/logic:
     dependencies:

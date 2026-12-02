@@ -13,7 +13,11 @@
     "@ootmm/data": "workspace:*",
     "@ootmm/game": "workspace:*",
     "@ootmm/logic": "workspace:*",
+    "lodash-es": "catalog:",
     "yaz0": "^4.0.2"
+  },
+  "devDependencies": {
+    "@types/lodash-es": "catalog:"
   },
   "nx": {
     "targets": {
