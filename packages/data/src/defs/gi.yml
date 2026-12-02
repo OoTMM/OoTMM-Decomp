@@ -63,21 +63,21 @@
 - { id: OOT_MAGIC_JAR_LARGE }
 - { id: OOT_WALLET2 }
 - { id: OOT_WEIRD_EGG }
-- { id: OOT_RECOVERY_HEART, draw: RECOVERY_HEART, object: GI_HEART }
+- { id: OOT_RECOVERY_HEART, draw: RECOVERY_HEART }
 - { id: OOT_ARROWS_5 }
 - { id: OOT_ARROWS_10 }
 - { id: OOT_ARROWS_30 }
-- { id: OOT_RUPEE_GREEN, object: GI_RUPY }
-- { id: OOT_RUPEE_BLUE, object: GI_RUPY }
-- { id: OOT_RUPEE_RED, object: GI_RUPY }
+- { id: OOT_RUPEE_GREEN, draw: RUPEE_GREEN }
+- { id: OOT_RUPEE_BLUE, draw: RUPEE_BLUE }
+- { id: OOT_RUPEE_RED, draw: RUPEE_RED }
 - { id: OOT_HEART_CONTAINER2 }
 - { id: OOT_MILK }
 - { id: OOT_MASK_GORON }
 - { id: OOT_MASK_ZORA }
 - { id: OOT_MASK_GERUDO }
 - { id: OOT_GORON_BRACELET }
-- { id: OOT_RUPEE_PURPLE, object: GI_RUPY }
-- { id: OOT_RUPEE_HUGE, object: GI_RUPY }
+- { id: OOT_RUPEE_PURPLE, draw: RUPEE_PURPLE }
+- { id: OOT_RUPEE_HUGE, draw: RUPEE_GOLD }
 - { id: OOT_SWORD_BIGGORON }
 - { id: OOT_ARROW_FIRE }
 - { id: OOT_ARROW_ICE }
@@ -98,24 +98,24 @@
 - { id: OOT_POE }
 - { id: OOT_BIG_POE }
 - { id: OOT_TC_SMALL_KEY }
-- { id: OOT_TC_RUPEE_GREEN, object: GI_RUPY }
-- { id: OOT_TC_RUPEE_BLUE, object: GI_RUPY }
-- { id: OOT_TC_RUPEE_RED, object: GI_RUPY }
-- { id: OOT_TC_RUPEE_PURPLE, object: GI_RUPY }
+- { id: OOT_TC_RUPEE_GREEN, draw: RUPEE_GREEN }
+- { id: OOT_TC_RUPEE_BLUE, draw: RUPEE_BLUE }
+- { id: OOT_TC_RUPEE_RED, draw: RUPEE_RED }
+- { id: OOT_TC_RUPEE_PURPLE, draw: RUPEE_PURPLE }
 - { id: OOT_TC_HEART_PIECE }
 - { id: OOT_STICK_UPGRADE }
 - { id: OOT_NUT_UPGRADE }
 - { id: OOT_TRAP_ICE }
-- { id: MM_RUPEE_GREEN, object: GI_RUPY }
-- { id: MM_RUPEE_BLUE, object: GI_RUPY }
-- { id: MM_RUPEE_RED_10, object: GI_RUPY }
-- { id: MM_RUPEE_RED, object: GI_RUPY }
-- { id: MM_RUPEE_PURPLE, object: GI_RUPY }
-- { id: MM_RUPEE_SILVER, object: GI_RUPY }
-- { id: MM_RUPEE_GOLD, object: GI_RUPY }
+- { id: MM_RUPEE_GREEN, draw: RUPEE_GREEN }
+- { id: MM_RUPEE_BLUE, draw: RUPEE_BLUE }
+- { id: MM_RUPEE_RED_10, draw: RUPEE_RED }
+- { id: MM_RUPEE_RED, draw: RUPEE_RED }
+- { id: MM_RUPEE_PURPLE, draw: RUPEE_PURPLE }
+- { id: MM_RUPEE_SILVER, draw: RUPEE_SILVER }
+- { id: MM_RUPEE_GOLD, draw: RUPEE_GOLD }
 - { id: MM_WALLET2 }
 - { id: MM_WALLET3 }
-- { id: MM_RECOVERY_HEART, draw: RECOVERY_HEART, object: GI_HEART }
+- { id: MM_RECOVERY_HEART, draw: RECOVERY_HEART }
 - { id: MM_HEART_PIECE }
 - { id: MM_HEART_CONTAINER }
 - { id: MM_STRAY_FAIRY }
@@ -167,7 +167,7 @@
 - { id: MM_BIG_POE }
 - { id: MM_BOTTLED_GOLD_DUST }
 - { id: MM_BOTTLE_CHATEAU }
-- { id: MM_MASK_DEKU }
+- { id: MM_MASK_DEKU, draw: MASK_DEKU }
 - { id: MM_MASK_GORON }
 - { id: MM_MASK_ZORA }
 - { id: MM_MASK_FIERCE_DEITY }

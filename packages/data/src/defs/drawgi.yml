@@ -1,1 +1,8 @@
-- { id: RECOVERY_HEART, func: RecoveryHeart, params: [gGiRecoveryHeartDL] }
+- { id: RECOVERY_HEART, func: RecoveryHeart,  object: GI_HEART,     params: [gGiRecoveryHeartDL] }
+- { id: RUPEE_GREEN,    func: SmallRupee,     object: GI_RUPY,      params: [gGiRupeeInnerDL, gGiGreenRupeeInnerColorDL, gGiRupeeOuterDL, gGiGreenRupeeOuterColorDL] }
+- { id: RUPEE_BLUE,     func: SmallRupee,     object: GI_RUPY,      params: [gGiRupeeInnerDL, gGiBlueRupeeInnerColorDL, gGiRupeeOuterDL, gGiBlueRupeeOuterColorDL] }
+- { id: RUPEE_RED,      func: SmallRupee,     object: GI_RUPY,      params: [gGiRupeeInnerDL, gGiRedRupeeInnerColorDL, gGiRupeeOuterDL, gGiRedRupeeOuterColorDL] }
+- { id: RUPEE_PURPLE,   func: Rupee,          object: GI_RUPY,      params: [gGiRupeeInnerDL, gGiPurpleRupeeInnerColorDL, gGiRupeeOuterDL, gGiPurpleRupeeOuterColorDL] }
+- { id: RUPEE_SILVER,   func: Rupee,          object: GI_RUPY,      params: [gGiRupeeInnerDL, gGiSilverRupeeInnerColorDL, gGiRupeeOuterDL, gGiSilverRupeeOuterColorDL] }
+- { id: RUPEE_GOLD,     func: Rupee,          object: GI_RUPY,      params: [gGiRupeeInnerDL, gGiGoldRupeeInnerColorDL, gGiRupeeOuterDL, gGiGoldRupeeOuterColorDL] }
+- { id: MASK_DEKU,      func: Opa0Xlu1,       object: GI_NUTSMASK,  params: [gGiDekuMaskEmptyDL, gGiDekuMaskDL] }

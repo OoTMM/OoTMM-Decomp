@@ -141,19 +141,7 @@ function buildGiHeader() {
 
 function buildGiSource() {
   const src: string[] = [];
-  src.push('#include <z64.h>');
   src.push('#include <combo/drawgi.h>')
-  src.push('');
-  src.push('const u16 kGetItemObjects[] = {');
-  for (const g of GI) {
-    let objTxt = '0';
-    const obj = g.object;
-    if (obj) {
-      objTxt = `OBJECT_${obj}`;
-    }
-    src.push(`${objTxt},`)
-  }
-  src.push('};')
   src.push('');
   src.push('const u8 kGetItemDrawID[] = {');
   for (const g of GI) {
@@ -184,15 +172,17 @@ function buildDrawGiSource() {
   const src: string[] = [];
   const uniqueParams: string[] = [...new Set((DrawGI as any[]).map(x => (x.params || [])).flat())].sort();
 
+  src.push('#include <z64.h>');
   src.push('#include <combo/drawgi.h>')
   src.push('');
   for (const p of uniqueParams) {
-    src.push(`extern u8 ${uniqueParams}[];`);
+    src.push(`extern u8 ${p}[];`);
   }
   src.push('');
   src.push('const DrawGiEntry kDrawGiEntries[] = {');
   for (const g of DrawGI) {
-    src.push(`GetItem_Draw${g.func}, { ${(g.params || []).join(', ')} },`);
+    const object = g.object ? `OBJECT_${g.object}` : '0';
+    src.push(`{ GetItem_Draw${g.func}, ${object}, { ${(g.params || []).join(', ')} } },`);
   }
   src.push('};')
   emitRaw('src/z64/drawgi_generated.c', src.join('\n'));

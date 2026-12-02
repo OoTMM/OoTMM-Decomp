@@ -10,6 +10,7 @@ typedef void (*DrawGiFunc)(PlayState*, s16);
 typedef struct DrawGiEntry
 {
     DrawGiFunc func;
+    u16        objectId;
     void*      dlists[8];
 }
 DrawGiEntry;

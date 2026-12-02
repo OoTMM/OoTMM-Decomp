@@ -18,7 +18,6 @@
 # define SEGMENTED_TO_VIRTUAL(addr) Lib_SegmentedToVirtual(addr)
 #endif
 
-extern const u16 kGetItemObjects[];
 extern const u8 kGetItemDrawID[];
 
 void GetItem_DrawGi(PlayState* play, s16 gi)
@@ -34,7 +33,7 @@ void GetItem_DrawGi(PlayState* play, s16 gi)
     if (drawId == DRAWGI_NONE)
         return;
 
-    objectId = kGetItemObjects[gi - 1];
+    objectId = kDrawGiEntries[drawId].objectId;
     if (!objectId)
         return;
 
