@@ -81,17 +81,17 @@ static const u16 sChestItems[0x80] = {
     /* 0x0B */ GI_MM_RECOVERY_HEART, // GI_0B
     /* 0x0C */ GI_MM_HEART_PIECE, // GI_HEART_PIECE
     /* 0x0D */ GI_MM_HEART_CONTAINER, // GI_HEART_CONTAINER
-    /* 0x0E */ GI_MM_MAGIC_JAR_SMALL, // GI_MAGIC_JAR_SMALL
-    /* 0x0F */ GI_MM_MAGIC_JAR_LARGE, // GI_MAGIC_JAR_BIG
+    /* 0x0E */ GI_NONE, // GI_MAGIC_JAR_SMALL
+    /* 0x0F */ GI_NONE, // GI_MAGIC_JAR_BIG
     /* 0x10 */ GI_MM_RECOVERY_HEART, // GI_10
     /* 0x11 */ GI_MM_STRAY_FAIRY, // GI_STRAY_FAIRY
     /* 0x12 */ GI_MM_RECOVERY_HEART, // GI_12
     /* 0x13 */ GI_MM_RECOVERY_HEART, // GI_13
     /* 0x14 */ GI_MM_BOMB, // GI_BOMBS_1
-    /* 0x15 */ GI_MM_BOMBS_5, // GI_BOMBS_5
+    /* 0x15 */ GI_NONE, // GI_BOMBS_5
     /* 0x16 */ GI_MM_BOMBS_10, // GI_BOMBS_10
-    /* 0x17 */ GI_MM_BOMBS_20, // GI_BOMBS_20
-    /* 0x18 */ GI_MM_BOMBS_30, // GI_BOMBS_30
+    /* 0x17 */ GI_NONE, // GI_BOMBS_20
+    /* 0x18 */ GI_NONE, // GI_BOMBS_30
     /* 0x19 */ GI_MM_STICK, // GI_DEKU_STICKS_1
     /* 0x1A */ GI_MM_BOMBCHU_10, // GI_BOMBCHUS_10
     /* 0x1B */ GI_MM_BOMB_BAG, // GI_BOMB_BAG_20
@@ -100,23 +100,23 @@ static const u16 sChestItems[0x80] = {
     /* 0x1E */ GI_MM_ARROWS_10, // GI_ARROWS_10
     /* 0x1F */ GI_MM_ARROWS_30, // GI_ARROWS_30
     /* 0x20 */ GI_MM_ARROWS_40, // GI_ARROWS_40
-    /* 0x21 */ GI_MM_UNK_21, // GI_ARROWS_50
+    /* 0x21 */ GI_NONE, // GI_ARROWS_50
     /* 0x22 */ GI_MM_BOW, // GI_QUIVER_30
-    /* 0x23 */ GI_MM_QUIVER2, // GI_QUIVER_40
-    /* 0x24 */ GI_MM_QUIVER3, // GI_QUIVER_50
+    /* 0x23 */ GI_NONE, // GI_QUIVER_40
+    /* 0x24 */ GI_NONE, // GI_QUIVER_50
     /* 0x25 */ GI_MM_ARROW_FIRE, // GI_ARROW_FIRE
     /* 0x26 */ GI_MM_ARROW_ICE, // GI_ARROW_ICE
     /* 0x27 */ GI_MM_ARROW_LIGHT, // GI_ARROW_LIGHT
     /* 0x28 */ GI_MM_NUT, // GI_DEKU_NUTS_1
     /* 0x29 */ GI_MM_NUTS_5, // GI_DEKU_NUTS_5
     /* 0x2A */ GI_MM_NUTS_10, // GI_DEKU_NUTS_10
-    /* 0x2B */ GI_MM_UNK_2B, // GI_2B
-    /* 0x2C */ GI_MM_UNK_2C, // GI_2C
-    /* 0x2D */ GI_MM_UNK_2D, // GI_2D
-    /* 0x2E */ GI_MM_BOMBCHU_20, // GI_BOMBCHUS_20
-    /* 0x2F */ GI_MM_UNK_2F, // GI_2F
-    /* 0x30 */ GI_MM_UNK_30, // GI_30
-    /* 0x31 */ GI_MM_UNK_31, // GI_31
+    /* 0x2B */ GI_NONE, // GI_2B
+    /* 0x2C */ GI_NONE, // GI_2C
+    /* 0x2D */ GI_NONE, // GI_2D
+    /* 0x2E */ GI_NONE, // GI_BOMBCHUS_20
+    /* 0x2F */ GI_NONE, // GI_2F
+    /* 0x30 */ GI_NONE, // GI_30
+    /* 0x31 */ GI_NONE, // GI_31
     /* 0x32 */ GI_MM_SHIELD_HERO, // GI_SHIELD_HERO
     /* 0x33 */ GI_MM_SHIELD_MIRROR, // GI_SHIELD_MIRROR
     /* 0x34 */ GI_MM_POWDER_KEG, // GI_POWDER_KEG
@@ -167,7 +167,7 @@ static const u16 sChestItems[0x80] = {
     /* 0x61 */ GI_NONE, // GI_MILK_HALF
     /* 0x62 */ GI_MM_FISH, // GI_FISH
     /* 0x63 */ GI_MM_BUGS, // GI_BUG
-    /* 0x64 */ GI_MM_BLUE_FIRE, // GI_BLUE_FIRE
+    /* 0x64 */ GI_NONE, // GI_BLUE_FIRE
     /* 0x65 */ GI_MM_POE, // GI_POE
     /* 0x66 */ GI_MM_BIG_POE, // GI_BIG_POE
     /* 0x67 */ GI_NONE, // GI_SPRING_WATER
