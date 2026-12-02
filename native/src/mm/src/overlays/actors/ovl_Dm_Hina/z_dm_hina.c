@@ -4,6 +4,7 @@
  * Description: Boss mask cutscene objects
  */
 
+#include <combo/drawgi.h>
 #include "z_dm_hina.h"
 #include "assets/objects/gameplay_keep/gameplay_keep.h"
 
@@ -170,19 +171,19 @@ void DmHina_Draw(Actor* thisx, PlayState* play) {
         Matrix_Scale(scale, scale, scale, MTXMODE_APPLY);
         switch (this->actor.params) {
             case 0:
-                GetItem_Draw(play, GID_REMAINS_ODOLWA);
+                GetItem_DrawGi(play, GI_MM_REMAINS_ODOLWA);
                 break;
 
             case 1:
-                GetItem_Draw(play, GID_REMAINS_GOHT);
+                GetItem_DrawGi(play, GI_MM_REMAINS_GOHT);
                 break;
 
             case 2:
-                GetItem_Draw(play, GID_REMAINS_GYORG);
+                GetItem_DrawGi(play, GI_MM_REMAINS_GYORG);
                 break;
 
             case 3:
-                GetItem_Draw(play, GID_REMAINS_TWINMOLD);
+                GetItem_DrawGi(play, GI_MM_REMAINS_TWINMOLD);
                 break;
 
             default:

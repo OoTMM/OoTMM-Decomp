@@ -4,6 +4,7 @@
  * Description: Deku Mask (cutscene)
  */
 
+#include <combo/drawgi.h>
 #include "z_dm_char03.h"
 #include "assets/objects/object_osn/object_osn.h"
 
@@ -189,7 +190,7 @@ void func_80AABA84(PlayState* play, DmChar03* this) {
         Matrix_Translate(this->offset.x, this->offset.y, this->offset.z, MTXMODE_NEW);
         Matrix_RotateZYX(0, (play->gameplayFrames * 0x3E8), 0, MTXMODE_APPLY);
         Matrix_Scale(0.2f, 0.2f, 0.2f, MTXMODE_APPLY);
-        GetItem_Draw(play, GID_MASK_DEKU);
+        GetItem_DrawGi(play, GI_MM_MASK_DEKU);
     }
     if (Object_IsLoaded(&play->objectCtx, this->objectSlot)) {
         this->actor.objectSlot = this->objectSlot;

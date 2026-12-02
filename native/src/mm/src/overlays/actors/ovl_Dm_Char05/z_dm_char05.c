@@ -4,6 +4,7 @@
  * Description: Cutscene mask objects
  */
 
+#include <combo/drawgi.h>
 #include "z_dm_char05.h"
 #include "assets/objects/object_dmask/object_dmask.h"
 
@@ -725,7 +726,7 @@ void func_80AADD9C(PlayState* play, DmChar05* this) {
         Matrix_Translate(this->unk_190.x, this->unk_190.y, this->unk_190.z, MTXMODE_NEW);
         Matrix_RotateZYX(0, play->gameplayFrames * 1000, 0, MTXMODE_APPLY);
         Matrix_Scale(0.2f, 0.2f, 0.2f, MTXMODE_APPLY);
-        GetItem_Draw(play, GID_MASK_GORON);
+        GetItem_DrawGi(play, GI_MM_MASK_GORON);
     }
 
     if (Object_IsLoaded(&play->objectCtx, this->objectSlot)) {
@@ -738,7 +739,7 @@ void func_80AADE78(PlayState* play, DmChar05* this) {
         Matrix_Translate(this->unk_190.x, this->unk_190.y, this->unk_190.z, MTXMODE_NEW);
         Matrix_RotateZYX(0, play->gameplayFrames * 1000, 0, MTXMODE_APPLY);
         Matrix_Scale(0.2f, 0.2f, 0.2f, MTXMODE_APPLY);
-        GetItem_Draw(play, GID_MASK_ZORA);
+        GetItem_DrawGi(play, GI_MM_MASK_ZORA);
     }
 
     if (Object_IsLoaded(&play->objectCtx, this->objectSlot)) {
@@ -751,7 +752,7 @@ void func_80AADF54(PlayState* play, DmChar05* this) {
         Matrix_Translate(this->unk_190.x, this->unk_190.y, this->unk_190.z, MTXMODE_NEW);
         Matrix_RotateZYX(0, play->gameplayFrames * 1000, 0, MTXMODE_APPLY);
         Matrix_Scale(0.2f, 0.2f, 0.2f, MTXMODE_APPLY);
-        GetItem_Draw(play, GID_MASK_GIBDO);
+        GetItem_DrawGi(play, GI_MM_MASK_GIBDO);
     }
 
     if (Object_IsLoaded(&play->objectCtx, this->objectSlot)) {
@@ -765,7 +766,7 @@ void func_80AAE030(PlayState* play, DmChar05* this) {
             Matrix_Translate(this->unk_190.x, this->unk_190.y, this->unk_190.z, MTXMODE_NEW);
             Matrix_RotateZYX(0, play->gameplayFrames * 1000, 0, MTXMODE_APPLY);
             Matrix_Scale(0.2f, 0.2f, 0.2f, MTXMODE_APPLY);
-            GetItem_Draw(play, GID_MASK_COUPLE);
+            GetItem_DrawGi(play, GI_MM_MASK_COUPLE);
         }
 
         if (Object_IsLoaded(&play->objectCtx, this->objectSlot)) {
@@ -776,9 +777,9 @@ void func_80AAE030(PlayState* play, DmChar05* this) {
 
 void func_80AAE114(PlayState* play, DmChar05* this) {
     s32 getItemDrawIndex;
-    s16 getItemDrawIds[] = {
-        GID_MASK_KAMARO,        GID_MASK_GREAT_FAIRY, GID_MASK_ROMANI, GID_MASK_BLAST,
-        GID_MASK_CIRCUS_LEADER, GID_MASK_BREMEN,      GID_MASK_BUNNY,  GID_MASK_POSTMAN,
+    s16 getItemGIs[] = {
+        GI_MM_MASK_KAMARO,        GI_MM_MASK_GREAT_FAIRY, GI_MM_MASK_ROMANI, GI_MM_MASK_BLAST,
+        GI_MM_MASK_TROUPE_LEADER, GI_MM_MASK_BREMEN,      GI_MM_MASK_BUNNY,  GI_MM_MASK_POSTMAN,
     };
 
     getItemDrawIndex = DMCHAR05_GET(&this->actor) - DMCHAR05_5;
@@ -786,7 +787,7 @@ void func_80AAE114(PlayState* play, DmChar05* this) {
         Matrix_Translate(this->actor.world.pos.x, this->actor.world.pos.y, this->actor.world.pos.z, MTXMODE_NEW);
         Matrix_RotateZYX(0, play->gameplayFrames * 1000, 0, MTXMODE_APPLY);
         Matrix_Scale(0.2f, 0.2f, 0.2f, MTXMODE_APPLY);
-        GetItem_Draw(play, getItemDrawIds[getItemDrawIndex]);
+        GetItem_DrawGi(play, getItemGIs[getItemDrawIndex]);
     }
 
     if (Object_IsLoaded(&play->objectCtx, this->objectSlot)) {

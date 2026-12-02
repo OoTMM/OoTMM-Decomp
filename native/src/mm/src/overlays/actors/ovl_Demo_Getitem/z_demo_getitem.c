@@ -4,6 +4,7 @@
  * Description: Cutscene objects for Great Fairy's Mask and Great Fairy's Sword
  */
 
+#include <combo/drawgi.h>
 #include "z_demo_getitem.h"
 
 #define FLAGS (ACTOR_FLAG_UPDATE_CULLING_DISABLED | ACTOR_FLAG_DRAW_CULLING_DISABLED)
@@ -30,7 +31,7 @@ ActorProfile Demo_Getitem_Profile = {
 
 static s16 sObjectIds[] = { OBJECT_GI_MASK14, OBJECT_GI_SWORD_4 };
 
-static s16 sGetItemDraws[] = { GID_MASK_GREAT_FAIRY, GID_SWORD_GREAT_FAIRY };
+static s16 sGetItemIDs[] = { GI_MM_MASK_GREAT_FAIRY, GI_MM_GREAT_FAIRY_SWORD };
 
 static u16 sCueTypes[] = { CS_CMD_ACTOR_CUE_110, CS_CMD_ACTOR_CUE_566 };
 
@@ -52,7 +53,7 @@ void DemoGetitem_Init(Actor* thisx, PlayState* play) {
 
     Actor_SetScale(&this->actor, 0.25f);
     this->actionFunc = DemoGetitem_Wait;
-    this->getItemDrawId = sGetItemDraws[itemIndex];
+    this->getItemDrawId = sGetItemIDs[itemIndex];
     this->cueType = sCueTypes[itemIndex];
 
     objectSlot = Object_GetSlot(&play->objectCtx, sObjectIds[itemIndex]);
@@ -121,5 +122,5 @@ void DemoGetitem_Draw(Actor* thisx, PlayState* play) {
 
     func_800B8050(&this->actor, play, 0);
     func_800B8118(&this->actor, play, 0);
-    GetItem_Draw(play, this->getItemDrawId);
+    GetItem_DrawGi(play, this->getItemDrawId);
 }
