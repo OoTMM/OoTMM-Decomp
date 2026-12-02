@@ -131,7 +131,7 @@ function buildGiHeader() {
   src.push('');
   for (let i in GI) {
     const gi = GI[i];
-    src.push(`#define GI_${gi.id} 0x${Number(i + 1).toString(16)}`);
+    src.push(`#define GI_${gi.id} 0x${(Number(i) + 1).toString(16)}`);
   }
   src.push(`#define GI_MAX 0x${(GI.length + 1).toString(16)}`)
   src.push('');

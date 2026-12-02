@@ -63,7 +63,7 @@
 - { id: OOT_MAGIC_JAR_LARGE }
 - { id: OOT_WALLET2 }
 - { id: OOT_WEIRD_EGG }
-- { id: OOT_RECOVERY_HEART, object: GI_HEART }
+- { id: OOT_RECOVERY_HEART, draw: RECOVERY_HEART, object: GI_HEART }
 - { id: OOT_ARROWS_5 }
 - { id: OOT_ARROWS_10 }
 - { id: OOT_ARROWS_30 }

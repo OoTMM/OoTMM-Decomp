@@ -47,7 +47,7 @@ void GetItem_DrawGi(PlayState* play, s16 gi)
     gSPSegment(POLY_XLU_DISP++, 0x06, object);
     CLOSE_DISPS(play->state.gfxCtx);
 
-    gSegments[6] = (u32)object;
+    gSegments[6] = (u32)object & 0xffffff;
     kDrawGiEntries[drawId].func(play, drawId);
 }
 
