@@ -101,6 +101,8 @@ def mm_game(tools: HostTools) -> Game:
     includes = [
         '-Iinclude', '-Iinclude/libc', f'-I{DATA_INCLUDE_DIR}',
         f'-I{SRC}/include', f'-I{SRC}/include/libc', f'-I{SRC}/src', f'-I{OUT}', f'-I{SRC}', f'-I{EXTRACTED}',
+        # Other games' assets, by explicit path: "oot/assets/..."
+        '-Iextracted',
     ]
     c_flags = ['-DNON_MATCHING', '-DAVOID_UB', *ARCH_FLAGS, '-mtune=vr4300', *includes, *WARNINGS, *C_DEFINES, '-mips3', *OPTIMIZATION]
     as_flags = ['-march=vr4300', '-32', '-G0', *includes]

@@ -12,7 +12,7 @@ from ..flags import DATA_FLAGS
 from ..spec import Segment
 from ..steps.link import binary_to_object
 from ..steps.tools import fado
-from ..util import exists, join
+from ..util import BUILD_DIR, exists, join
 from .types import GameContext, ObjectRef, ObjectRule
 
 
@@ -71,6 +71,12 @@ def find_asset_source(ctx: GameContext, rel: str) -> str:
     raise ValueError(f'{ctx.game.name}: no source for {rel}')
 
 
+def _other_game_object(game_out: str, path: str) -> bool:
+    """True for an object in another game's build dir (build/<game>/...)"""
+    parts = path.split('/')
+    return len(parts) > 2 and parts[0] == BUILD_DIR and join(parts[0], parts[1]) != game_out
+
+
 def configure_objects(ctx: GameContext, segments: list[Segment]) -> list[str]:
     """Emit the edges for every object of the spec. Returns all objects to link"""
     n, game = ctx.n, ctx.game
@@ -83,6 +89,10 @@ def configure_objects(ctx: GameContext, segments: list[Segment]) -> list[str]:
             objects.append(path)
             # Already built: shared object, or produced as a side output (e.g. MM archives)
             if n.has(path):
+                continue
+            # Another game's object (e.g. build/mm/assets/...): built by that game's own
+            # spec, linked here too. Only for self-contained files such as most objects
+            if _other_game_object(game.out, path):
                 continue
             if not path.startswith(game.out + '/'):
                 raise ValueError(f'{game.name} spec: object outside of the build dir: {path}')

@@ -2275,6 +2275,15 @@ beginseg
     number 6
 endseg
 
+// OoTMM: MM's object, shared with MM (built by MM's spec)
+beginseg
+    name "object_gi_nutsmask"
+    compress
+    romalign 0x1000
+    include "build/mm/assets/objects/object_gi_nutsmask/object_gi_nutsmask.o"
+    number 6
+endseg
+
 beginseg
     name "object_sa"
     compress

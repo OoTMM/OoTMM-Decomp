@@ -57,6 +57,8 @@ def oot_game(tools: HostTools) -> Game:
         f'-I{SRC}/include', f'-I{SRC}/include/libc',
         '-Iinclude', '-Iinclude/libc', f'-I{DATA_INCLUDE_DIR}',
         f'-I{SRC}/src', f'-I{OUT}', f'-I{SRC}', f'-I{EXTRACTED}',
+        # Other games' assets, by explicit path: "mm/assets/..."
+        '-Iextracted',
     ]
     c_flags = [*DEFINES, '-DF3DEX_GBI_2', *includes, *ARCH_FLAGS, *WARNING_FLAGS, '-mips3', '-Os', '-ffast-math', '-fno-unsafe-math-optimizations']
     as_flags = ['-march=vr4300', '-32', '-no-pad-sections', f'-I{SRC}/include', '-Iinclude', '-Iinclude/libc', f'-I{DATA_INCLUDE_DIR}', f'-I{EXTRACTED}']
