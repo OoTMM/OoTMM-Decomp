@@ -12,7 +12,8 @@ from .steps.link import partial_link
 from .util import BUILD_DIR, exists, join
 
 SRC = 'src/oot'
-EXTRACTED = join(SRC, 'extracted/ntsc-1.0')
+# Written by setup.py
+EXTRACTED = 'extracted/oot'
 OUT = join(BUILD_DIR, 'oot')
 
 DEFINES = [

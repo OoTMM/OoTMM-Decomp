@@ -23,8 +23,8 @@ DEFINES = ['-DOOT_VERSION=NTSC_1_0', '-DOOT_REGION=REGION_US', '-DPLATFORM_N64=1
 INCLUDES = ['-Iinclude', '-Iinclude/libc', '-Isrc', f'-I{SRC}/include']
 FLAGS = [*ARCH_FLAGS, '-mips3', '-O2', *DEFINES, *INCLUDES]
 
-# IPL3 comes from the extracted OoT ROM
-IPL3 = 'src/oot/extracted/ntsc-1.0/incbin/ipl3'
+# IPL3 comes from the extracted OoT ROM (setup.py)
+IPL3 = 'extracted/oot/incbin/ipl3'
 
 
 @dataclass(frozen=True)
@@ -65,7 +65,7 @@ def configure_loader(n: NinjaWriter) -> LoaderOutputs:
     # ROM header + IPL3. The header's entrypoint comes from the loader
     makerom_obj = join(OUT, 'makerom.o')
     makerom_elf = join(OUT, 'makerom.elf')
-    compile_asm(n, out=makerom_obj, src=join(SRC, 'makerom.S'), flags=[*FLAGS, '-Wa,-Isrc'], implicit=IPL3)
+    compile_asm(n, out=makerom_obj, src=join(SRC, 'makerom.S'), flags=FLAGS, implicit=IPL3)
     link(n, out=makerom_elf, map=join(OUT, 'makerom.map'), ldscript=join(SRC, 'raw.ld'), flags=['-T', symbols], inputs=makerom_obj, implicit=symbols)
     elf_to_binary(n, out=makerom, elf=makerom_elf, sections=['.text'])
 

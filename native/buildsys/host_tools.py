@@ -2,7 +2,7 @@
 Tools that run on the host, all built from tools/.
 
 Simple C tools are built by ninja; large ones (n64texconv, ZAPD) by their own
-Makefiles. The decomps keep their own copies, used by their extraction (`make setup`).
+Makefiles. Extraction tools are run by setup.py.
 """
 from __future__ import annotations
 
@@ -23,7 +23,8 @@ class HostTools:
     mkldscript: str
     bin2c: str
     n64texconv: str
-    zapd: str
+    # MM's ZAPD (textures, blobs). OoT's is only used for extraction, by setup.py
+    zapd_mm: str
     sampleconv: str
     sbc: str
     # The soundfont compiler is built once per game: MM's sample structure has an extra field
@@ -106,7 +107,7 @@ def configure_host_tools(n: NinjaWriter) -> HostTools:
         mkldscript=_program(n, name='mkldscript', src_dir='tools/mkldscript', sources=_all_c('tools/mkldscript'), flags=MKLDSCRIPT_FLAGS),
         bin2c=_program(n, name='bin2c', src_dir='tools/bin2c', sources=['bin2c.c'], flags=BIN2C_FLAGS),
         n64texconv=_makefile_tool(n, directory='tools/n64texconv', target='n64texconv', out='tools/n64texconv/n64texconv'),
-        zapd=_makefile_tool(n, directory='tools/ZAPD', target='ZAPD.out', out='tools/ZAPD/ZAPD.out'),
+        zapd_mm=_makefile_tool(n, directory='tools/mm/ZAPD', target='ZAPD.out', out='tools/mm/ZAPD/ZAPD.out'),
         sampleconv=_program(n, name='sampleconv', src_dir='tools/audio/sampleconv', sources=_all_c('tools/audio/sampleconv'), flags=SAMPLECONV_FLAGS, ldflags=['-lm']),
         # Same program/source split as the decomps' tools/audio Makefile
         sbc=audio('sbc', ['samplebank_compiler.c', 'samplebank.c', 'aifc.c', 'xml.c', 'util.c'], xml_libs),

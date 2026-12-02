@@ -16,7 +16,8 @@ from .steps.tools import makeyar, python_script
 from .util import BUILD_DIR, exists, join, walk
 
 SRC = 'src/mm'
-EXTRACTED = join(SRC, 'extracted/n64-us')
+# Written by setup.py, including the disassembly (asm/, data/)
+EXTRACTED = 'extracted/mm'
 OUT = join(BUILD_DIR, 'mm')
 
 C_DEFINES = ['-D__MM__', '-DF3DEX_GBI_2', '-DF3DEX_GBI_PL', '-DGBI_DOWHILE', '-D_LANGUAGE_C']
@@ -39,14 +40,14 @@ class _Assets:
         self.tools = tools
 
     def texture(self, n: NinjaWriter, *, src: str, out: str, format: str, u32: bool) -> list[str]:
-        zapd(n, tool=self.tools.zapd, mode='btex', out=out, src=src, args=f'-tt {format}')
+        zapd(n, tool=self.tools.zapd_mm, mode='btex', out=out, src=src, args=f'-tt {format}')
         return [out]
 
     def blob(self, n: NinjaWriter, *, src: str, out: str) -> None:
-        zapd(n, tool=self.tools.zapd, mode='bblb', out=out, src=src)
+        zapd(n, tool=self.tools.zapd_mm, mode='bblb', out=out, src=src)
 
     def jpeg(self, n: NinjaWriter, *, src: str, out: str) -> None:
-        zapd(n, tool=self.tools.zapd, mode='bren', out=out, src=src)
+        zapd(n, tool=self.tools.zapd_mm, mode='bren', out=out, src=src)
 
 
 def _object_flags(rel: str) -> list[str]:
@@ -78,6 +79,14 @@ def _build_archive(ctx: GameContext, obj: ObjectRef) -> None:
     binary_to_object(ctx.n, out=base + '.yar.o', src=base + '.yar.bin')
 
 
+def _asm_source(rel: str) -> str | None:
+    """An object's assembly source, if it has one: in the decomp, or disassembled"""
+    for root in (SRC, EXTRACTED):
+        if exists(join(root, rel + '.s')):
+            return join(root, rel + '.s')
+    return None
+
+
 def _generate_schedules(n: NinjaWriter) -> list[str]:
     """NPC schedules: .schl -> includable .schl.inc"""
     outputs = []
@@ -97,8 +106,10 @@ def mm_game(tools: HostTools) -> Game:
     as_flags = ['-march=vr4300', '-32', '-G0', *includes]
 
     def build_asm(ctx: GameContext, obj: ObjectRef) -> None:
-        """Hand-written and undecompiled assembly"""
-        preprocess_and_assemble(ctx.n, out=obj.path, src=join(SRC, obj.rel + '.s'), cppflags=[*CPP_FLAGS, *includes], asflags=as_flags, order_only=ctx.generated)
+        """Hand-written (decomp) and undecompiled (disassembled by setup.py) assembly"""
+        src = _asm_source(obj.rel)
+        assert src is not None
+        preprocess_and_assemble(ctx.n, out=obj.path, src=src, cppflags=[*CPP_FLAGS, *includes], asflags=as_flags, order_only=ctx.generated)
 
     return Game(
         name='mm',
@@ -121,7 +132,7 @@ def mm_game(tools: HostTools) -> Game:
             ObjectRule(match=lambda o: o.rel == 'src/code/z_game_over', build=lambda ctx, o: ctx.compile_data_to_rodata(o.path, join(SRC, o.rel + '.c'))),
             ObjectRule(match=lambda o: o.rel in SHIFTJIS_SOURCES, build=_build_shiftjis),
             ObjectRule(match=lambda o: re.match(r'assets/archives/.+\.(yar|symbols)$', o.rel) is not None, build=_build_archive),
-            ObjectRule(match=lambda o: re.match(r'(src|asm|data)/', o.rel) is not None and exists(join(SRC, o.rel + '.s')), build=build_asm),
+            ObjectRule(match=lambda o: re.match(r'(src|asm|data)/', o.rel) is not None and _asm_source(o.rel) is not None, build=build_asm),
         ],
         generate=_generate_schedules,
     )

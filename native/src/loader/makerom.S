@@ -12,4 +12,4 @@
 .byte 0,0,0,0,0,0,0,0
 .ascii "NEDEP"
 
-.incbin "oot/extracted/ntsc-1.0/incbin/ipl3"
+.incbin "extracted/oot/incbin/ipl3"

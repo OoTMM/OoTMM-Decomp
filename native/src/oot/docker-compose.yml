@@ -1,8 +1,0 @@
-services:
-  oot:
-    build:
-      dockerfile: Dockerfile
-    volumes:
-      - ./:/oot
-    tty: true
-    stdin_open: true
