@@ -7368,7 +7368,7 @@ s32 Player_ActionHandler_2(Player* this, PlayState* play) {
                 if (giEntry->itemId != ITEM_NONE) {
                     if (((Item_CheckObtainability(giEntry->itemId) == ITEM_NONE) && (giEntry->field & 0x40)) ||
                         ((Item_CheckObtainability(giEntry->itemId) != ITEM_NONE) && (giEntry->field & 0x20))) {
-                        this->getItemId = GI_OOT_RUPEE_BLUE;
+                        this->getItemId = -GI_OOT_RUPEE_BLUE;
                         giEntry = &sGetItemTable[GI_OOT_RUPEE_BLUE - 1];
                     }
                 }
