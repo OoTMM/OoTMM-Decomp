@@ -827,6 +827,9 @@ beginseg
     include "$(BUILD_DIR)/src/buffers/zbuffer.o"
     include "$(BUILD_DIR)/src/buffers/gfxbuffers.o"
     include "$(BUILD_DIR)/src/buffers/audio_heap.o"
+
+    // OoTMM shared buffers
+#include "z64_buffers.inc"
 endseg
 
 beginseg
