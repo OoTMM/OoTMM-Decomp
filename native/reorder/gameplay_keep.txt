@@ -1,0 +1,15 @@
+# Symbols moved to the top of gameplay_keep, in this order, in both games.
+# They get the same address in both as long as everything listed above them
+# also has the same size in both games.
+# After removing or reordering lines, run setup.py with --force.
+gEffUnknown9Tex
+gEffUnknown11Tex
+gEffUnknown4Tex
+gEffUnknown5Tex
+gEffUnknown6Tex
+gEffUnknown10Tex
+gEffUnknown14Tex
+gSpinAttack2Tex
+gSwordBeam1Tex
+gSwordBeam2Tex
+gEffIceFragmentTex

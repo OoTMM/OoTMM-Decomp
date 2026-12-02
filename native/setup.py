@@ -12,6 +12,8 @@ incbins, text, assets, audio, and for MM, archives and disassembly.
 The scripts run from the decomp directory (src/<game>/), where they read the
 game's data: baseroms/<version>/config.yml, assets/xml/, tools/ZAPDConfigs/...
 Nothing is written there.
+
+Last, the objects listed in reorder/ have some of their symbols moved to the top.
 """
 from __future__ import annotations
 
@@ -117,6 +119,11 @@ def setup_game(name: str, rom: Path, jobs: int, force: bool) -> None:
     for step in GAMES[name](game, rom.resolve(), jobs, force):
         print(f'[{name}] {step.description}', flush=True)
         run([sys.executable, str(game.tools / 'extract' / step.script), *step.args], cwd=game.src, env=env)
+
+    for symbols in sorted((ROOT / 'reorder').glob('*.txt')):
+        source = game.out / 'assets/objects' / symbols.stem / f'{symbols.stem}.c'
+        print(f'[{name}] Reordering {symbols.stem}', flush=True)
+        run([sys.executable, str(ROOT / 'tools/reorder_symbols.py'), str(symbols), str(source)], cwd=ROOT)
 
 
 def main() -> None:

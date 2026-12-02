@@ -895,7 +895,7 @@
         <DList Name="gEffFragments1DL" Offset="0x1A620" />
         <Texture Name="gWitheredLeafTex" OutName="withered_leaf" Format="rgba16" Width="16" Height="16" Offset="0x1A6B0" />
         <Texture Name="gameplay_keep_Tex_01A8B0" OutName="tex_01A8B0" Format="i8" Width="16" Height="32" Offset="0x1A8B0" />
-        <Texture Name="gameplay_keep_Tex_01AAB0" OutName="tex_01AAB0" Format="i8" Width="16" Height="32" Offset="0x1AAB0" />
+        <Texture Name="gEffUnknown14Tex" OutName="tex_01AAB0" Format="i8" Width="16" Height="32" Offset="0x1AAB0" />
         <DList Name="gameplay_keep_DL_01ACF0" Offset="0x1ACF0" />
 
         <!-- Human Elegy of Emptiness Shell -->
@@ -1030,8 +1030,8 @@
         <Texture Name="gameplay_keep_Tex_02CAB0" OutName="tex_02CAB0" Format="i4" Width="16" Height="16" Offset="0x2CAB0" />
         <Texture Name="gameplay_keep_Tex_02CB30" OutName="tex_02CB30" Format="i8" Width="16" Height="16" Offset="0x2CB30" />
         <Texture Name="gameplay_keep_Tex_02CC30" OutName="tex_02CC30" Format="rgba16" Width="32" Height="32" Offset="0x2CC30" />
-        <Texture Name="gameplay_keep_Tex_02D430" OutName="tex_02D430" Format="i8" Width="32" Height="64" Offset="0x2D430" />
-        <Texture Name="gameplay_keep_Tex_02DC30" OutName="tex_02DC30" Format="i8" Width="32" Height="64" Offset="0x2DC30" />
+        <Texture Name="gEffUnknown4Tex" OutName="tex_02D430" Format="i8" Width="32" Height="64" Offset="0x2D430" />
+        <Texture Name="gEffUnknown5Tex" OutName="tex_02DC30" Format="i8" Width="32" Height="64" Offset="0x2DC30" />
         <DList Name="gameplay_keep_DL_02E510" Offset="0x2E510" />
         <Animation Name="gameplay_keep_Anim_02E65C" Offset="0x2E65C" />
         <DList Name="gameplay_keep_DL_02E910" Offset="0x2E910" />
@@ -1090,7 +1090,7 @@
         <Texture Name="gEffHitmarkRed7Tex" OutName="eff_hitmark_red_7" Format="i4" Width="32" Height="24" Offset="0x35410" />
         <Texture Name="gEffHitmarkRed8Tex" OutName="eff_hitmark_red_8" Format="i4" Width="32" Height="24" Offset="0x35590" />
         <DList Name="gEffHitmarkDL" Offset="0x35710" />
-        <Texture Name="gameplay_keep_Tex_0357B0" OutName="tex_0357B0" Format="ia8" Width="32" Height="64" Offset="0x357B0" />
+        <Texture Name="gEffUnknown6Tex" OutName="tex_0357B0" Format="ia8" Width="32" Height="64" Offset="0x357B0" />
         <Texture Name="gameplay_keep_Tex_035FB0" OutName="tex_035FB0" Format="ia8" Width="32" Height="64" Offset="0x35FB0" />
         <Texture Name="gEffWaterRippleTex" OutName="eff_water_ripple" Format="i8" Width="64" Height="64" Offset="0x367B0" />
         <DList Name="gEffWaterRippleDL" Offset="0x377B0" />
@@ -1134,7 +1134,7 @@
         <Texture Name="gEffEnemyDeathFlame10Tex" OutName="eff_enemy_death_flame_10" Format="i8" Width="32" Height="64" Offset="0x43B00" />
         <DList Name="gEffEnemyDeathFlameDL" Offset="0x44300" />
         <Texture Name="gEffUnknown9Tex" OutName="tex_0443B0" Format="i8" Width="32" Height="32" Offset="0x443B0" />
-        <Texture Name="gameplay_keep_Tex_0447B0" OutName="tex_0447B0" Format="i8" Width="32" Height="32" Offset="0x447B0" />
+        <Texture Name="gEffUnknown10Tex" OutName="tex_0447B0" Format="i8" Width="32" Height="32" Offset="0x447B0" />
         <Texture Name="gEffUnknown11Tex" OutName="tex_044BB0" Format="i8" Width="32" Height="32" Offset="0x44BB0" />
         <Texture Name="gEffIceFragmentTex" OutName="eff_ice_fragment" Format="i8" Width="32" Height="32" Offset="0x44FB0" />
         <Texture Name="gameplay_keep_Tex_0453B0" OutName="tex_0453B0" Format="i8" Width="32" Height="32" Offset="0x453B0" />

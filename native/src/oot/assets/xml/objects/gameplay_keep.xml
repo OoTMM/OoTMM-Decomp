@@ -674,7 +674,7 @@
         <DList Name="gEffFlash2DL" Offset="0x10648"/>
         <Texture Name="gFlashTex" OutName="flash" Format="i8" Width="64" Height="64" Offset="0x106C8"/>
         <Texture Name="gTorchFlameTex" OutName="torch_flame" Format="i8" Width="64" Height="32" Offset="0x116D0"/>
-        <Texture Name="gEffUnknown1Tex" OutName="eff_unknown_1" Format="i8" Width="64" Height="32" Offset="0x11ED0"/>
+        <Texture Name="gSpinAttack2Tex" OutName="eff_unknown_1" Format="i8" Width="64" Height="32" Offset="0x11ED0"/>
         <DList Name="gSpinAttack1DL" Offset="0x12A10"/>
         <DList Name="gSpinAttack2DL" Offset="0x12B30"/>
         <DList Name="gSpinAttack3DL" Offset="0x12F90"/>
@@ -682,8 +682,8 @@
         <Texture Name="gFlameWall1Tex" OutName="flame_wall_1" Format="i8" Width="32" Height="32" Offset="0x131D0"/>
         <Texture Name="gFlameWall2Tex" OutName="flame_wall_2" Format="i8" Width="32" Height="32" Offset="0x135D0"/>
         <DList Name="gSpinAttackChargingDL" Offset="0x13AB0"/>
-        <Texture Name="gEffUnknown2Tex" OutName="eff_unknown_2" Format="i8" Width="32" Height="64" Offset="0x13BA0"/>
-        <Texture Name="gEffUnknown3Tex" OutName="eff_unknown_3" Format="i8" Width="32" Height="64" Offset="0x143A0"/>
+        <Texture Name="gSwordBeam1Tex" OutName="eff_unknown_2" Format="i8" Width="32" Height="64" Offset="0x13BA0"/>
+        <Texture Name="gSwordBeam2Tex" OutName="eff_unknown_3" Format="i8" Width="32" Height="64" Offset="0x143A0"/>
         <DList Name="gUnusedBeamBladeDL" Offset="0x14E60"/>
         <Animation Name="gFairyAnim" Offset="0x15044"/>
         <Texture Name="gFairyWingTex" OutName="fairy_wing" Format="i8" Width="32" Height="64" Offset="0x15060"/>
@@ -814,7 +814,7 @@
         <Texture Name="gEffUnknown9Tex" OutName="eff_unknown_9" Format="i8" Width="32" Height="32" Offset="0x32530"/>
         <Texture Name="gEffUnknown10Tex" OutName="eff_unknown_10" Format="i8" Width="32" Height="32" Offset="0x32930"/>
         <Texture Name="gEffUnknown11Tex" OutName="eff_unknown_11" Format="i8" Width="32" Height="32" Offset="0x32D30"/>
-        <Texture Name="gEffUnknown12Tex" OutName="eff_unknown_12" Format="i8" Width="32" Height="32" Offset="0x33130"/>
+        <Texture Name="gEffIceFragmentTex" OutName="eff_unknown_12" Format="i8" Width="32" Height="32" Offset="0x33130"/>
         <Texture Name="gUnknownWoodBoardTex" OutName="unknown_wood_board" Format="i8" Width="32" Height="32" Offset="0x33530"/>
         <DList Name="gEffIceFragment1DL" Offset="0x33BC0"/>
         <DList Name="gEffIceFragment2DL" Offset="0x33CB8"/>

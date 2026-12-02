@@ -740,7 +740,11 @@ bool ZFile::GetDeclarationArrayIndexedName(segptr_t segAddress, size_t elementSi
 	}
 
 	uint32_t address = Seg2Filespace(segAddress, baseAddress);
-	Declaration* decl = GetDeclarationRanged(address);
+	// OoTMM: exact match first. Display lists of external files have no size, so the ranged
+	// lookup never finds them
+	Declaration* decl = GetDeclaration(address);
+	if (decl == nullptr)
+		decl = GetDeclarationRanged(address);
 	if (GETSEGNUM(segAddress) != segment || decl == nullptr || !decl->isArray)
 	{
 		declName = StringHelper::Sprintf("0x%08X", segAddress);
