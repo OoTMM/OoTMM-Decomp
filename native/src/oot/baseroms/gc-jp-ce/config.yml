@@ -270,8 +270,8 @@ assets:
   xml_path: assets/xml/objects/object_gi_bottle.xml
 - name: objects/object_gi_bottle_letter
   xml_path: assets/xml/objects/object_gi_bottle_letter.xml
-- name: objects/object_gi_bow
-  xml_path: assets/xml/objects/object_gi_bow.xml
+- name: objects/object_gi_bow_oot
+  xml_path: assets/xml/objects/object_gi_bow_oot.xml
 - name: objects/object_gi_bracelet
   xml_path: assets/xml/objects/object_gi_bracelet.xml
 - name: objects/object_gi_brokensword
@@ -308,8 +308,8 @@ assets:
   xml_path: assets/xml/objects/object_gi_gloves.xml
 - name: objects/object_gi_goddess
   xml_path: assets/xml/objects/object_gi_goddess.xml
-- name: objects/object_gi_golonmask
-  xml_path: assets/xml/objects/object_gi_golonmask.xml
+- name: objects/object_gi_golonmask_oot
+  xml_path: assets/xml/objects/object_gi_golonmask_oot.xml
 - name: objects/object_gi_grass
   xml_path: assets/xml/objects/object_gi_grass.xml
 - name: objects/object_gi_hammer
@@ -318,8 +318,8 @@ assets:
   xml_path: assets/xml/objects/object_gi_heart.xml
 - name: objects/object_gi_hearts
   xml_path: assets/xml/objects/object_gi_hearts.xml
-- name: objects/object_gi_hookshot
-  xml_path: assets/xml/objects/object_gi_hookshot.xml
+- name: objects/object_gi_hookshot_oot
+  xml_path: assets/xml/objects/object_gi_hookshot_oot.xml
 - name: objects/object_gi_hoverboots
   xml_path: assets/xml/objects/object_gi_hoverboots.xml
 - name: objects/object_gi_insect
@@ -380,10 +380,10 @@ assets:
   xml_path: assets/xml/objects/object_gi_seed.xml
 - name: objects/object_gi_shield_1
   xml_path: assets/xml/objects/object_gi_shield_1.xml
-- name: objects/object_gi_shield_2
-  xml_path: assets/xml/objects/object_gi_shield_2.xml
-- name: objects/object_gi_shield_3
-  xml_path: assets/xml/objects/object_gi_shield_3.xml
+- name: objects/object_gi_shield_2_oot
+  xml_path: assets/xml/objects/object_gi_shield_2_oot.xml
+- name: objects/object_gi_shield_3_oot
+  xml_path: assets/xml/objects/object_gi_shield_3_oot.xml
 - name: objects/object_gi_skj_mask
   xml_path: assets/xml/objects/object_gi_skj_mask.xml
 - name: objects/object_gi_soldout
@@ -394,14 +394,14 @@ assets:
   xml_path: assets/xml/objects/object_gi_stick.xml
 - name: objects/object_gi_sutaru
   xml_path: assets/xml/objects/object_gi_sutaru.xml
-- name: objects/object_gi_sword_1
-  xml_path: assets/xml/objects/object_gi_sword_1.xml
+- name: objects/object_gi_sword_1_oot
+  xml_path: assets/xml/objects/object_gi_sword_1_oot.xml
 - name: objects/object_gi_ticketstone
   xml_path: assets/xml/objects/object_gi_ticketstone.xml
 - name: objects/object_gi_truth_mask
   xml_path: assets/xml/objects/object_gi_truth_mask.xml
-- name: objects/object_gi_zoramask
-  xml_path: assets/xml/objects/object_gi_zoramask.xml
+- name: objects/object_gi_zoramask_oot
+  xml_path: assets/xml/objects/object_gi_zoramask_oot.xml
 - name: objects/object_gj
   xml_path: assets/xml/objects/object_gj.xml
 - name: objects/object_gjyo_objects

@@ -1,6 +1,6 @@
 ﻿<Root>
     <!-- Get Item Draw: Bow -->
-    <File Name="object_gi_bow" Segment="6">
+    <File Name="object_gi_bow_mm" Segment="6">
 
         <!-- Bow Display Lists -->
         <DList Name="gGiBowHandleDL" Offset="0xC80" />

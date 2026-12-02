@@ -1,0 +1,6 @@
+<Root>
+    <File Name="object_gi_hookshot_oot" Segment="6">
+        <DList Name="gGiHookshotOotDL" Offset="0x0750"/>
+        <DList Name="gGiLongshotDL" Offset="0x1240"/>
+    </File>
+</Root>

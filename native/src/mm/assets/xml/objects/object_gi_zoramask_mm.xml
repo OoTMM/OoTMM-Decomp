@@ -1,9 +1,9 @@
 ﻿<Root>
     <!-- Get Item Draw: Zora Mask -->
-    <File Name="object_gi_zoramask" Segment="6">
+    <File Name="object_gi_zoramask_mm" Segment="6">
 
         <!-- Zora Mask Display Lists -->
-        <DList Name="gGiZoraMaskDL" Offset="0x7D0" />
+        <DList Name="gGiZoraMaskMmDL" Offset="0x7D0" />
         <DList Name="gGiZoraMaskEmptyDL" Offset="0xC10" />
 
         <!-- Zora Mask Textures -->

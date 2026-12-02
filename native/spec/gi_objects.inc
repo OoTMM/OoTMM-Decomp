@@ -901,3 +901,115 @@ beginseg
     include "build/mm/assets/objects/object_gi_rupy/object_gi_rupy.o"
     number 6
 endseg
+
+beginseg
+    name "object_gi_bow_oot"
+    compress
+    romalign 0x1000
+    include "build/oot/assets/objects/object_gi_bow_oot/object_gi_bow_oot.o"
+    number 6
+endseg
+
+beginseg
+    name "object_gi_bow_mm"
+    compress
+    romalign 0x1000
+    include "build/mm/assets/objects/object_gi_bow_mm/object_gi_bow_mm.o"
+    number 6
+endseg
+
+beginseg
+    name "object_gi_golonmask_oot"
+    compress
+    romalign 0x1000
+    include "build/oot/assets/objects/object_gi_golonmask_oot/object_gi_golonmask_oot.o"
+    number 6
+endseg
+
+beginseg
+    name "object_gi_golonmask_mm"
+    compress
+    romalign 0x1000
+    include "build/mm/assets/objects/object_gi_golonmask_mm/object_gi_golonmask_mm.o"
+    number 6
+endseg
+
+beginseg
+    name "object_gi_hookshot_oot"
+    compress
+    romalign 0x1000
+    include "build/oot/assets/objects/object_gi_hookshot_oot/object_gi_hookshot_oot.o"
+    number 6
+endseg
+
+beginseg
+    name "object_gi_hookshot_mm"
+    compress
+    romalign 0x1000
+    include "build/mm/assets/objects/object_gi_hookshot_mm/object_gi_hookshot_mm.o"
+    number 6
+endseg
+
+beginseg
+    name "object_gi_shield_2_oot"
+    compress
+    romalign 0x1000
+    include "build/oot/assets/objects/object_gi_shield_2_oot/object_gi_shield_2_oot.o"
+    number 6
+endseg
+
+beginseg
+    name "object_gi_shield_2_mm"
+    compress
+    romalign 0x1000
+    include "build/mm/assets/objects/object_gi_shield_2_mm/object_gi_shield_2_mm.o"
+    number 6
+endseg
+
+beginseg
+    name "object_gi_shield_3_oot"
+    compress
+    romalign 0x1000
+    include "build/oot/assets/objects/object_gi_shield_3_oot/object_gi_shield_3_oot.o"
+    number 6
+endseg
+
+beginseg
+    name "object_gi_shield_3_mm"
+    compress
+    romalign 0x1000
+    include "build/mm/assets/objects/object_gi_shield_3_mm/object_gi_shield_3_mm.o"
+    number 6
+endseg
+
+beginseg
+    name "object_gi_sword_1_oot"
+    compress
+    romalign 0x1000
+    include "build/oot/assets/objects/object_gi_sword_1_oot/object_gi_sword_1_oot.o"
+    number 6
+endseg
+
+beginseg
+    name "object_gi_sword_1_mm"
+    compress
+    romalign 0x1000
+    include "build/mm/assets/objects/object_gi_sword_1_mm/object_gi_sword_1_mm.o"
+    number 6
+endseg
+
+beginseg
+    name "object_gi_zoramask_oot"
+    compress
+    romalign 0x1000
+    include "build/oot/assets/objects/object_gi_zoramask_oot/object_gi_zoramask_oot.o"
+    number 6
+endseg
+
+beginseg
+    name "object_gi_zoramask_mm"
+    compress
+    romalign 0x1000
+    include "build/mm/assets/objects/object_gi_zoramask_mm/object_gi_zoramask_mm.o"
+    number 6
+endseg

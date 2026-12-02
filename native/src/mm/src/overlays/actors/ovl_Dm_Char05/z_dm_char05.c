@@ -176,7 +176,7 @@ void DmChar05_Destroy(Actor* thisx, PlayState* play) {
 }
 
 void func_80AAC990(DmChar05* this, PlayState* play) {
-    s32 objectSlot = Object_GetSlot(&play->objectCtx, OBJECT_GI_GOLONMASK);
+    s32 objectSlot = Object_GetSlot(&play->objectCtx, OBJECT_GI_GOLONMASK_MM);
 
     if (objectSlot > OBJECT_SLOT_NONE) {
         this->objectSlot = objectSlot;
@@ -276,7 +276,7 @@ void func_80AACD0C(DmChar05* this, PlayState* play) {
 }
 
 void func_80AACD1C(DmChar05* this, PlayState* play) {
-    s32 objectSlot = Object_GetSlot(&play->objectCtx, OBJECT_GI_ZORAMASK);
+    s32 objectSlot = Object_GetSlot(&play->objectCtx, OBJECT_GI_ZORAMASK_MM);
 
     if (objectSlot > OBJECT_SLOT_NONE) {
         this->objectSlot = objectSlot;

@@ -200,7 +200,7 @@ static ShopItemEntry sShopItemEntries[] = {
     { OBJECT_GI_LONGSWORD, GID_SWORD_BIGGORON, func_8002EBCC, 1000, 1, 0x00A8, 0x0091, GI_OOT_SWORD_KNIFE,
       EnGirlA_CanBuy_Longsword, EnGirlA_ItemGive_Longsword, EnGirlA_BuyEvent_ShieldDiscount },
     /* SI_HYLIAN_SHIELD */
-    { OBJECT_GI_SHIELD_2, GID_SHIELD_HYLIAN, func_8002EBCC, 80, 1, 0x00A9, 0x0092, GI_OOT_SHIELD_HYLIAN,
+    { OBJECT_GI_SHIELD_2_OOT, GID_SHIELD_HYLIAN, func_8002EBCC, 80, 1, 0x00A9, 0x0092, GI_OOT_SHIELD_HYLIAN,
       EnGirlA_CanBuy_HylianShield, EnGirlA_ItemGive_HylianShield, EnGirlA_BuyEvent_ShieldDiscount },
     /* SI_DEKU_SHIELD */
     { OBJECT_GI_SHIELD_1, GID_SHIELD_DEKU, func_8002EBCC, 40, 1, 0x009F, 0x0089, GI_OOT_SHIELD_DEKU,
@@ -269,10 +269,10 @@ static ShopItemEntry sShopItemEntries[] = {
     { OBJECT_GI_TRUTH_MASK, GID_MASK_TRUTH, func_80A3C498, 0, 1, 0x70AF, 0x70C3, GI_OOT_MASK_TRUTH,
       EnGirlA_CanBuy_DekuSeeds, EnGirlA_ItemGive_DekuSeeds, EnGirlA_BuyEvent_ShieldDiscount },
     /* SI_ZORA_MASK */
-    { OBJECT_GI_ZORAMASK, GID_MASK_ZORA, NULL, 0, 1, 0x70B9, 0x70C1, GI_OOT_MASK_ZORA, EnGirlA_CanBuy_DekuSeeds,
+    { OBJECT_GI_ZORAMASK_OOT, GID_MASK_ZORA, NULL, 0, 1, 0x70B9, 0x70C1, GI_OOT_MASK_ZORA, EnGirlA_CanBuy_DekuSeeds,
       EnGirlA_ItemGive_DekuSeeds, EnGirlA_BuyEvent_ShieldDiscount },
     /* SI_GORON_MASK */
-    { OBJECT_GI_GOLONMASK, GID_MASK_GORON, NULL, 0, 1, 0x70B8, 0x70C0, GI_OOT_MASK_GORON, EnGirlA_CanBuy_DekuSeeds,
+    { OBJECT_GI_GOLONMASK_OOT, GID_MASK_GORON, NULL, 0, 1, 0x70B8, 0x70C0, GI_OOT_MASK_GORON, EnGirlA_CanBuy_DekuSeeds,
       EnGirlA_ItemGive_DekuSeeds, EnGirlA_BuyEvent_ShieldDiscount },
     /* SI_GERUDO_MASK */
     { OBJECT_GI_GERUDOMASK, GID_MASK_GERUDO, NULL, 0, 1, 0x70BA, 0x70C2, GI_OOT_MASK_GERUDO, EnGirlA_CanBuy_DekuSeeds,

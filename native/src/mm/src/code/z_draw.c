@@ -19,7 +19,7 @@
 #include "assets/objects/object_gi_bottle_22/object_gi_bottle_22.h"
 #include "assets/objects/object_gi_bottle_red/object_gi_bottle_red.h"
 #include "assets/objects/object_gi_bottle/object_gi_bottle.h"
-#include "assets/objects/object_gi_bow/object_gi_bow.h"
+#include "assets/objects/object_gi_bow_mm/object_gi_bow_mm.h"
 #include "assets/objects/object_gi_camera/object_gi_camera.h"
 #include "assets/objects/object_gi_compass/object_gi_compass.h"
 #include "assets/objects/object_gi_fieldmap/object_gi_fieldmap.h"
@@ -27,10 +27,10 @@
 #include "assets/objects/object_gi_ghost/object_gi_ghost.h"
 #include "assets/objects/object_gi_glasses/object_gi_glasses.h"
 #include "assets/objects/object_gi_gold_dust/object_gi_gold_dust.h"
-#include "assets/objects/object_gi_golonmask/object_gi_golonmask.h"
+#include "assets/objects/object_gi_golonmask_mm/object_gi_golonmask_mm.h"
 #include "assets/objects/object_gi_heart/object_gi_heart.h"
 #include "assets/objects/object_gi_hearts/object_gi_hearts.h"
-#include "assets/objects/object_gi_hookshot/object_gi_hookshot.h"
+#include "assets/objects/object_gi_hookshot_mm/object_gi_hookshot_mm.h"
 #include "assets/objects/object_gi_insect/object_gi_insect.h"
 #include "assets/objects/object_gi_key/object_gi_key.h"
 #include "assets/objects/object_gi_ki_tan_mask/object_gi_ki_tan_mask.h"
@@ -75,19 +75,19 @@
 #include "assets/objects/object_gi_rupy/object_gi_rupy.h"
 #include "assets/objects/object_gi_schedule/object_gi_schedule.h"
 #include "assets/objects/object_gi_seahorse/object_gi_seahorse.h"
-#include "assets/objects/object_gi_shield_2/object_gi_shield_2.h"
-#include "assets/objects/object_gi_shield_3/object_gi_shield_3.h"
+#include "assets/objects/object_gi_shield_2_mm/object_gi_shield_2_mm.h"
+#include "assets/objects/object_gi_shield_3_mm/object_gi_shield_3_mm.h"
 #include "assets/objects/object_gi_soldout/object_gi_soldout.h"
 #include "assets/objects/object_gi_soul/object_gi_soul.h"
 #include "assets/objects/object_gi_stick/object_gi_stick.h"
 #include "assets/objects/object_gi_stonemask/object_gi_stonemask.h"
 #include "assets/objects/object_gi_sutaru/object_gi_sutaru.h"
-#include "assets/objects/object_gi_sword_1/object_gi_sword_1.h"
+#include "assets/objects/object_gi_sword_1_mm/object_gi_sword_1_mm.h"
 #include "assets/objects/object_gi_sword_2/object_gi_sword_2.h"
 #include "assets/objects/object_gi_sword_3/object_gi_sword_3.h"
 #include "assets/objects/object_gi_sword_4/object_gi_sword_4.h"
 #include "assets/objects/object_gi_truth_mask/object_gi_truth_mask.h"
-#include "assets/objects/object_gi_zoramask/object_gi_zoramask.h"
+#include "assets/objects/object_gi_zoramask_mm/object_gi_zoramask_mm.h"
 #include "assets/objects/object_bsmask/object_bsmask.h"
 #include "assets/objects/object_st/object_st.h"
 
@@ -179,12 +179,12 @@ DrawItemTableEntry sDrawItemTable[] = {
     { GetItem_DrawOpa0, { gGiArrowLargeDL } },
     // GID_BOMBCHU, OBJECT_GI_BOMB_2
     { GetItem_DrawBombchu, { gGiBombchuDL } },
-    // GID_SHIELD_HERO, OBJECT_GI_SHIELD_2
+    // GID_SHIELD_HERO, OBJECT_GI_SHIELD_2_MM
     { GetItem_DrawOpa0Xlu1, { gGiHerosShieldEmblemDL, gGiHerosShieldDL } },
-    // GID_HOOKSHOT, OBJECT_GI_HOOKSHOT
-    { GetItem_DrawOpa01, { gGiHookshotEmptyDL, gGiHookshotDL } },
-    // GID_29, OBJECT_GI_HOOKSHOT
-    { GetItem_DrawOpa01, { gGiHookshotEmptyDL, gGiHookshotDL } },
+    // GID_HOOKSHOT, OBJECT_GI_HOOKSHOT_MM
+    { GetItem_DrawOpa01, { gGiHookshotEmptyDL, gGiHookshotMmDL } },
+    // GID_29, OBJECT_GI_HOOKSHOT_MM
+    { GetItem_DrawOpa01, { gGiHookshotEmptyDL, gGiHookshotMmDL } },
     // GID_OCARINA, OBJECT_GI_OCARINA
     { GetItem_DrawOpa0Xlu1, { gGiOcarinaOfTimeDL, gGiOcarinaOfTimeHolesDL } },
     // GID_MILK, OBJECT_GI_MILK
@@ -193,7 +193,7 @@ DrawItemTableEntry sDrawItemTable[] = {
     { GetItem_DrawOpa0Xlu1, { gGiKeatonMaskDL, gGiKeatonMaskEyesDL } },
     // GID_TINGLE_MAP, OBJECT_GI_FIELDMAP
     { GetItem_DrawOpa01, { gGiTingleMapDL, gGiTingleMapEmptyDL } },
-    // GID_BOW, OBJECT_GI_BOW
+    // GID_BOW, OBJECT_GI_BOW_MM
     { GetItem_DrawOpa01, { gGiBowHandleDL, gGiBowStringDL } },
     // GID_LENS, OBJECT_GI_GLASSES
     { GetItem_DrawOpa0Xlu1, { gGiLensDL, gGiLensGlassDL } },
@@ -209,8 +209,8 @@ DrawItemTableEntry sDrawItemTable[] = {
     { GetItem_DrawPotion,
       { gGiPotionContainerPotDL, gGiPotionContainerBluePotColorDL, gGiPotionContainerBlueLiquidColorDL,
         gGiPotionContainerLiquidDL, gGiPotionContainerBluePatternColorDL, gGiPotionContainerPatternDL } },
-    // GID_SHIELD_MIRROR, OBJECT_GI_SHIELD_3
-    { GetItem_DrawOpa0Xlu1, { gGiMirrorShieldEmptyDL, gGiMirrorShieldDL } },
+    // GID_SHIELD_MIRROR, OBJECT_GI_SHIELD_3_MM
+    { GetItem_DrawOpa0Xlu1, { gGiMirrorShieldEmptyDL, gGiMirrorShieldMmDL } },
     // GID_MAGIC_BEANS, OBJECT_GI_BEAN
     { GetItem_DrawOpa0, { gGiBeanDL } },
     // GID_FISH, OBJECT_GI_FISH
@@ -244,10 +244,10 @@ DrawItemTableEntry sDrawItemTable[] = {
     { GetItem_DrawRupee, { gGiRupeeInnerDL, gGiGoldRupeeInnerColorDL, gGiRupeeOuterDL, gGiGoldRupeeOuterColorDL } },
     // GID_DEED_OCEAN, OBJECT_GI_RESERVE01
     { GetItem_DrawOpa01, { gGiTitleDeedEmptyDL, gGiTitleDeedOceanColorDL } },
-    // GID_MASK_GORON, OBJECT_GI_GOLONMASK
-    { GetItem_DrawOpa0Xlu1, { gGiGoronMaskEmptyDL, gGiGoronMaskDL } },
-    // GID_MASK_ZORA, OBJECT_GI_ZORAMASK
-    { GetItem_DrawOpa01, { gGiZoraMaskEmptyDL, gGiZoraMaskDL } },
+    // GID_MASK_GORON, OBJECT_GI_GOLONMASK_MM
+    { GetItem_DrawOpa0Xlu1, { gGiGoronMaskEmptyDL, gGiGoronMaskMmDL } },
+    // GID_MASK_ZORA, OBJECT_GI_ZORAMASK_MM
+    { GetItem_DrawOpa01, { gGiZoraMaskEmptyDL, gGiZoraMaskMmDL } },
     // GID_46
     { GetItem_DrawBombchu, { NULL } },
     // GID_ARROW_FIRE, OBJECT_GI_M_ARROW
@@ -282,7 +282,7 @@ DrawItemTableEntry sDrawItemTable[] = {
     { GetItem_DrawRupee, { gGiRupeeInnerDL, gGiPurpleRupeeInnerColorDL, gGiRupeeOuterDL, gGiPurpleRupeeOuterColorDL } },
     // GID_RUPEE_SILVER, OBJECT_GI_RUPY
     { GetItem_DrawRupee, { gGiRupeeInnerDL, gGiSilverRupeeInnerColorDL, gGiRupeeOuterDL, gGiSilverRupeeOuterColorDL } },
-    // GID_SWORD_KOKIRI, OBJECT_GI_SWORD_1
+    // GID_SWORD_KOKIRI, OBJECT_GI_SWORD_1_MM
     { GetItem_DrawOpa01, { gGiKokiriSwordBladeHiltDL, gGiKokiriSwordGuardDL } },
     // GID_SKULL_TOKEN_2, OBJECT_ST
     { GetItem_DrawSkullToken, { gSkulltulaTokenDL, gSkulltulaTokenFlameDL } },

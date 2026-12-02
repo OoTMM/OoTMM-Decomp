@@ -5717,22 +5717,6 @@ beginseg
 endseg
 
 beginseg
-    name "object_gi_shield_2"
-    compress
-    romalign 0x1000
-    number 6
-    include "$(BUILD_DIR)/assets/objects/object_gi_shield_2/object_gi_shield_2.o"
-endseg
-
-beginseg
-    name "object_gi_hookshot"
-    compress
-    romalign 0x1000
-    number 6
-    include "$(BUILD_DIR)/assets/objects/object_gi_hookshot/object_gi_hookshot.o"
-endseg
-
-beginseg
     name "object_ma1"
     compress
     romalign 0x1000
@@ -5757,27 +5741,11 @@ beginseg
 endseg
 
 beginseg
-    name "object_gi_bow"
-    compress
-    romalign 0x1000
-    number 6
-    include "$(BUILD_DIR)/assets/objects/object_gi_bow/object_gi_bow.o"
-endseg
-
-beginseg
     name "object_ani"
     compress
     romalign 0x1000
     number 6
     include "$(BUILD_DIR)/assets/objects/object_ani/object_ani.o"
-endseg
-
-beginseg
-    name "object_gi_shield_3"
-    compress
-    romalign 0x1000
-    number 6
-    include "$(BUILD_DIR)/assets/objects/object_gi_shield_3/object_gi_shield_3.o"
 endseg
 
 beginseg
@@ -6085,22 +6053,6 @@ beginseg
 endseg
 
 beginseg
-    name "object_gi_golonmask"
-    compress
-    romalign 0x1000
-    number 6
-    include "$(BUILD_DIR)/assets/objects/object_gi_golonmask/object_gi_golonmask.o"
-endseg
-
-beginseg
-    name "object_gi_zoramask"
-    compress
-    romalign 0x1000
-    number 6
-    include "$(BUILD_DIR)/assets/objects/object_gi_zoramask/object_gi_zoramask.o"
-endseg
-
-beginseg
     name "object_ka"
     compress
     romalign 0x1000
@@ -6306,14 +6258,6 @@ beginseg
     romalign 0x1000
     number 6
     include "$(BUILD_DIR)/assets/objects/object_cow/object_cow.o"
-endseg
-
-beginseg
-    name "object_gi_sword_1"
-    compress
-    romalign 0x1000
-    number 6
-    include "$(BUILD_DIR)/assets/objects/object_gi_sword_1/object_gi_sword_1.o"
 endseg
 
 beginseg

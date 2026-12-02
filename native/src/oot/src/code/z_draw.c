@@ -28,16 +28,16 @@
 #include "assets/objects/object_gi_bomb_2/object_gi_bomb_2.h"
 #include "assets/objects/object_gi_egg/object_gi_egg.h"
 #include "assets/objects/object_gi_scale/object_gi_scale.h"
-#include "assets/objects/object_gi_shield_2/object_gi_shield_2.h"
-#include "assets/objects/object_gi_hookshot/object_gi_hookshot.h"
+#include "assets/objects/object_gi_shield_2_oot/object_gi_shield_2_oot.h"
+#include "assets/objects/object_gi_hookshot_oot/object_gi_hookshot_oot.h"
 #include "assets/objects/object_gi_ocarina/object_gi_ocarina.h"
 #include "assets/objects/object_gi_milk/object_gi_milk.h"
 #include "assets/objects/object_gi_pachinko/object_gi_pachinko.h"
 #include "assets/objects/object_gi_boomerang/object_gi_boomerang.h"
-#include "assets/objects/object_gi_bow/object_gi_bow.h"
+#include "assets/objects/object_gi_bow_oot/object_gi_bow_oot.h"
 #include "assets/objects/object_gi_glasses/object_gi_glasses.h"
 #include "assets/objects/object_gi_liquid/object_gi_liquid.h"
-#include "assets/objects/object_gi_shield_3/object_gi_shield_3.h"
+#include "assets/objects/object_gi_shield_3_oot/object_gi_shield_3_oot.h"
 #include "assets/objects/object_gi_letter/object_gi_letter.h"
 #include "assets/objects/object_gi_clothes/object_gi_clothes.h"
 #include "assets/objects/object_gi_bean/object_gi_bean.h"
@@ -67,8 +67,8 @@
 #include "assets/objects/object_gi_bracelet/object_gi_bracelet.h"
 #include "assets/objects/object_gi_soldout/object_gi_soldout.h"
 #include "assets/objects/object_gi_frog/object_gi_frog.h"
-#include "assets/objects/object_gi_golonmask/object_gi_golonmask.h"
-#include "assets/objects/object_gi_zoramask/object_gi_zoramask.h"
+#include "assets/objects/object_gi_golonmask_oot/object_gi_golonmask_oot.h"
+#include "assets/objects/object_gi_zoramask_oot/object_gi_zoramask_oot.h"
 #include "assets/objects/object_gi_gerudomask/object_gi_gerudomask.h"
 #include "assets/objects/object_gi_hoverboots/object_gi_hoverboots.h"
 #include "assets/objects/object_gi_m_arrow/object_gi_m_arrow.h"
@@ -81,7 +81,7 @@
 #include "assets/objects/object_gi_soul/object_gi_soul.h"
 #include "assets/objects/object_gi_dekupouch/object_gi_dekupouch.h"
 #include "assets/objects/object_gi_rupy/object_gi_rupy.h"
-#include "assets/objects/object_gi_sword_1/object_gi_sword_1.h"
+#include "assets/objects/object_gi_sword_1_oot/object_gi_sword_1_oot.h"
 #include "assets/objects/object_st/object_st.h"
 
 // "Get Item" Model Draw Functions
@@ -182,11 +182,11 @@ DrawItemTableEntry sDrawItemTable[] = {
     { GetItem_DrawScale, { gGiScaleWaterDL, gGiSilverScaleWaterColorDL, gGiSilverScaleColorDL, gGiScaleDL } },
     // gold scale, OBJECT_GI_SCALE
     { GetItem_DrawScale, { gGiScaleWaterDL, gGiGoldenScaleWaterColorDL, gGiGoldenScaleColorDL, gGiScaleDL } },
-    // hylian shield, OBJECT_GI_SHIELD_2
+    // hylian shield, OBJECT_GI_SHIELD_2_OOT
     { GetItem_DrawOpa0, { gGiHylianShieldDL } },
-    // hookshot, OBJECT_GI_HOOKSHOT
-    { GetItem_DrawOpa0, { gGiHookshotDL } },
-    // longshot, OBJECT_GI_HOOKSHOT
+    // hookshot, OBJECT_GI_HOOKSHOT_OOT
+    { GetItem_DrawOpa0, { gGiHookshotOotDL } },
+    // longshot, OBJECT_GI_HOOKSHOT_OOT
     { GetItem_DrawOpa0, { gGiLongshotDL } },
     // ocarina of time, OBJECT_GI_OCARINA
     { GetItem_DrawOpa0Xlu1, { gGiOcarinaOfTimeDL, gGiOcarinaOfTimeHolesDL } },
@@ -200,7 +200,7 @@ DrawItemTableEntry sDrawItemTable[] = {
     { GetItem_DrawOpa0, { gGiSlingshotDL } },
     // boomerang, OBJECT_GI_BOOMERANG
     { GetItem_DrawOpa0, { gGiBoomerangDL } },
-    // bow, OBJECT_GI_BOW
+    // bow, OBJECT_GI_BOW_OOT
     { GetItem_DrawOpa0, { gGiBowDL } },
     // lens, OBJECT_GI_GLASSES
     { GetItem_DrawOpa0Xlu1, { gGiLensDL, gGiLensGlassDL } },
@@ -216,8 +216,8 @@ DrawItemTableEntry sDrawItemTable[] = {
     { GetItem_DrawPotion,
       { gGiPotionContainerPotDL, gGiPotionContainerBluePotColorDL, gGiPotionContainerBlueLiquidColorDL, gGiPotionContainerLiquidDL, gGiPotionContainerBluePatternColorDL,
         gGiPotionContainerPatternDL } },
-    // mirror shield, OBJECT_GI_SHIELD_3
-    { GetItem_DrawMirrorShield, { gGiMirrorShieldDL, gGiMirrorShieldSymbolDL } },
+    // mirror shield, OBJECT_GI_SHIELD_3_OOT
+    { GetItem_DrawMirrorShield, { gGiMirrorShieldOotDL, gGiMirrorShieldSymbolDL } },
     // zelda's letter, OBJECT_GI_LETTER
     { GetItem_DrawOpa0Xlu1, { gGiLetterDL, gGiLetterWritingDL } },
     // goron tunic, OBJECT_GI_CLOTHES
@@ -284,10 +284,10 @@ DrawItemTableEntry sDrawItemTable[] = {
     { GetItem_DrawSoldOut, { gGiSoldOutDL } },
     // frog, OBJECT_GI_FROG
     { GetItem_DrawOpa0Xlu1, { gGiFrogDL, gGiFrogEyesDL } },
-    // goron mask, OBJECT_GI_GOLONMASK
-    { GetItem_DrawMaskOrBombchu, { gGiGoronMaskDL } },
-    // zora mask, OBJECT_GI_ZORAMASK
-    { GetItem_DrawMaskOrBombchu, { gGiZoraMaskDL } },
+    // goron mask, OBJECT_GI_GOLONMASK_OOT
+    { GetItem_DrawMaskOrBombchu, { gGiGoronMaskOotDL } },
+    // zora mask, OBJECT_GI_ZORAMASK_OOT
+    { GetItem_DrawMaskOrBombchu, { gGiZoraMaskOotDL } },
     // gerudo mask, OBJECT_GI_GERUDOMASK
     { GetItem_DrawMaskOrBombchu, { gGiGerudoMaskDL } },
     // cojiro, OBJECT_GI_NIWATORI
@@ -343,7 +343,7 @@ DrawItemTableEntry sDrawItemTable[] = {
     { GetItem_DrawBulletBag,
       { gGiBulletBagDL, gGiBulletBag50ColorDL, gGiBulletBagStringDL, gGiBulletBag50StringColorDL,
         gGiBulletBagWritingDL } },
-    // kokiri sword, OBJECT_GI_SWORD_1
+    // kokiri sword, OBJECT_GI_SWORD_1_OOT
     { GetItem_DrawOpa0, { gGiKokiriSwordDL } },
     // gold skulltula token, OBJECT_ST
     { GetItem_DrawSkullToken, { gSkulltulaTokenDL, gSkulltulaTokenFlameDL } },

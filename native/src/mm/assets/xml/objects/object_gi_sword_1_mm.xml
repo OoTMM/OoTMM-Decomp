@@ -1,6 +1,6 @@
 ﻿<Root>
     <!-- Get Item Draw: Kokiri Sword -->
-    <File Name="object_gi_sword_1" Segment="6">
+    <File Name="object_gi_sword_1_mm" Segment="6">
 
         <!-- Kokiri Sword Display Lists -->
         <DList Name="gGiKokiriSwordGuardDL" Offset="0x850" />

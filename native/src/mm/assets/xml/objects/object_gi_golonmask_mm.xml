@@ -1,9 +1,9 @@
 ﻿<Root>
     <!-- Get Item Draw: Goron Mask -->
-    <File Name="object_gi_golonmask" Segment="6">
+    <File Name="object_gi_golonmask_mm" Segment="6">
 
         <!-- Goron Mask Display Lists -->
-        <DList Name="gGiGoronMaskDL" Offset="0xBA0" />
+        <DList Name="gGiGoronMaskMmDL" Offset="0xBA0" />
         <DList Name="gGiGoronMaskEmptyDL" Offset="0x10D0" />
 
         <!-- Goron Mask Textures -->

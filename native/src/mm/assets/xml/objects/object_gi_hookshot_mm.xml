@@ -1,9 +1,9 @@
 ﻿<Root>
     <!-- Get Item Draw: Hookshot -->
-    <File Name="object_gi_hookshot" Segment="6">
+    <File Name="object_gi_hookshot_mm" Segment="6">
 
         <!-- Hookshot Display Lists -->
-        <DList Name="gGiHookshotDL" Offset="0xA10" />
+        <DList Name="gGiHookshotMmDL" Offset="0xA10" />
         <DList Name="gGiHookshotEmptyDL" Offset="0xE48" />
 
         <!-- Hookshot Textures -->

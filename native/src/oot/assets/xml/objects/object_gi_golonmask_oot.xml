@@ -1,0 +1,5 @@
+<Root>
+    <File Name="object_gi_golonmask_oot" Segment="6">
+        <DList Name="gGiGoronMaskOotDL" Offset="0x14F8"/>
+    </File>
+</Root>

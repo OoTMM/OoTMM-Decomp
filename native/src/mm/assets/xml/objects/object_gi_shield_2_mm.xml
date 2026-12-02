@@ -1,6 +1,6 @@
 ﻿<Root>
     <!-- Get Item Draw: Hero's Shield -->
-    <File Name="object_gi_shield_2" Segment="6">
+    <File Name="object_gi_shield_2_mm" Segment="6">
 
         <!-- Hero's Shield Display Lists -->
         <DList Name="gGiHerosShieldDL" Offset="0x9F0" />

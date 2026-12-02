@@ -1,0 +1,5 @@
+<Root>
+    <File Name="object_gi_zoramask_oot" Segment="6">
+        <DList Name="gGiZoraMaskOotDL" Offset="0x1398"/>
+    </File>
+</Root>

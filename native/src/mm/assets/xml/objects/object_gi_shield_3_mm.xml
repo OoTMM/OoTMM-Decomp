@@ -1,9 +1,9 @@
 ﻿<Root>
     <!-- Get Item Draw: Mirror Shield -->
-    <File Name="object_gi_shield_3" Segment="6">
+    <File Name="object_gi_shield_3_mm" Segment="6">
 
         <!-- Mirror Shield Display Lists -->
-        <DList Name="gGiMirrorShieldDL" Offset="0x770" />
+        <DList Name="gGiMirrorShieldMmDL" Offset="0x770" />
         <DList Name="gGiMirrorShieldEmptyDL" Offset="0xBF8" />
 
         <!-- Mirror Shield Textures -->

@@ -1,0 +1,6 @@
+<Root>
+    <File Name="object_gi_shield_3_oot" Segment="6">
+        <DList Name="gGiMirrorShieldOotDL" Offset="0x0FB0"/>
+        <DList Name="gGiMirrorShieldSymbolDL" Offset="0x11C8"/>
+    </File>
+</Root>
