@@ -66,6 +66,137 @@ ActorProfile En_Box_Profile = {
     /**/ EnBox_Draw,
 };
 
+static const u16 sChestItems[0x80] = {
+    /* 0x00 */ GI_NONE,
+    /* 0x01 */ GI_MM_RUPEE_GREEN, // GI_RUPEE_GREEN
+    /* 0x02 */ GI_MM_RUPEE_BLUE, // GI_RUPEE_BLUE
+    /* 0x03 */ GI_MM_RUPEE_RED_10, // GI_RUPEE_10
+    /* 0x04 */ GI_MM_RUPEE_RED, // GI_RUPEE_RED
+    /* 0x05 */ GI_MM_RUPEE_PURPLE, // GI_RUPEE_PURPLE
+    /* 0x06 */ GI_MM_RUPEE_SILVER, // GI_RUPEE_SILVER
+    /* 0x07 */ GI_MM_RUPEE_GOLD, // GI_RUPEE_HUGE
+    /* 0x08 */ GI_MM_WALLET2, // GI_WALLET_ADULT
+    /* 0x09 */ GI_MM_WALLET3, // GI_WALLET_GIANT
+    /* 0x0A */ GI_MM_RECOVERY_HEART, // GI_RECOVERY_HEART
+    /* 0x0B */ GI_MM_RECOVERY_HEART, // GI_0B
+    /* 0x0C */ GI_MM_HEART_PIECE, // GI_HEART_PIECE
+    /* 0x0D */ GI_MM_HEART_CONTAINER, // GI_HEART_CONTAINER
+    /* 0x0E */ GI_MM_MAGIC_JAR_SMALL, // GI_MAGIC_JAR_SMALL
+    /* 0x0F */ GI_MM_MAGIC_JAR_LARGE, // GI_MAGIC_JAR_BIG
+    /* 0x10 */ GI_MM_RECOVERY_HEART, // GI_10
+    /* 0x11 */ GI_MM_STRAY_FAIRY, // GI_STRAY_FAIRY
+    /* 0x12 */ GI_MM_RECOVERY_HEART, // GI_12
+    /* 0x13 */ GI_MM_RECOVERY_HEART, // GI_13
+    /* 0x14 */ GI_MM_BOMB, // GI_BOMBS_1
+    /* 0x15 */ GI_MM_BOMBS_5, // GI_BOMBS_5
+    /* 0x16 */ GI_MM_BOMBS_10, // GI_BOMBS_10
+    /* 0x17 */ GI_MM_BOMBS_20, // GI_BOMBS_20
+    /* 0x18 */ GI_MM_BOMBS_30, // GI_BOMBS_30
+    /* 0x19 */ GI_MM_STICK, // GI_DEKU_STICKS_1
+    /* 0x1A */ GI_MM_BOMBCHU_10, // GI_BOMBCHUS_10
+    /* 0x1B */ GI_MM_BOMB_BAG, // GI_BOMB_BAG_20
+    /* 0x1C */ GI_MM_BOMB_BAG2, // GI_BOMB_BAG_30
+    /* 0x1D */ GI_MM_BOMB_BAG3, // GI_BOMB_BAG_40
+    /* 0x1E */ GI_MM_ARROWS_10, // GI_ARROWS_10
+    /* 0x1F */ GI_MM_ARROWS_30, // GI_ARROWS_30
+    /* 0x20 */ GI_MM_ARROWS_40, // GI_ARROWS_40
+    /* 0x21 */ GI_MM_UNK_21, // GI_ARROWS_50
+    /* 0x22 */ GI_MM_BOW, // GI_QUIVER_30
+    /* 0x23 */ GI_MM_QUIVER2, // GI_QUIVER_40
+    /* 0x24 */ GI_MM_QUIVER3, // GI_QUIVER_50
+    /* 0x25 */ GI_MM_ARROW_FIRE, // GI_ARROW_FIRE
+    /* 0x26 */ GI_MM_ARROW_ICE, // GI_ARROW_ICE
+    /* 0x27 */ GI_MM_ARROW_LIGHT, // GI_ARROW_LIGHT
+    /* 0x28 */ GI_MM_NUT, // GI_DEKU_NUTS_1
+    /* 0x29 */ GI_MM_NUTS_5, // GI_DEKU_NUTS_5
+    /* 0x2A */ GI_MM_NUTS_10, // GI_DEKU_NUTS_10
+    /* 0x2B */ GI_MM_UNK_2B, // GI_2B
+    /* 0x2C */ GI_MM_UNK_2C, // GI_2C
+    /* 0x2D */ GI_MM_UNK_2D, // GI_2D
+    /* 0x2E */ GI_MM_BOMBCHU_20, // GI_BOMBCHUS_20
+    /* 0x2F */ GI_MM_UNK_2F, // GI_2F
+    /* 0x30 */ GI_MM_UNK_30, // GI_30
+    /* 0x31 */ GI_MM_UNK_31, // GI_31
+    /* 0x32 */ GI_MM_SHIELD_HERO, // GI_SHIELD_HERO
+    /* 0x33 */ GI_MM_SHIELD_MIRROR, // GI_SHIELD_MIRROR
+    /* 0x34 */ GI_MM_POWDER_KEG, // GI_POWDER_KEG
+    /* 0x35 */ GI_MM_MAGIC_BEAN, // GI_MAGIC_BEANS
+    /* 0x36 */ GI_MM_BOMBCHU, // GI_BOMBCHUS_1
+    /* 0x37 */ GI_MM_SWORD_KOKIRI, // GI_SWORD_KOKIRI
+    /* 0x38 */ GI_MM_SWORD_RAZOR, // GI_SWORD_RAZOR
+    /* 0x39 */ GI_MM_SWORD_GILDED, // GI_SWORD_GILDED
+    /* 0x3A */ GI_MM_BOMBCHU_5, // GI_BOMBCHUS_5
+    /* 0x3B */ GI_MM_GREAT_FAIRY_SWORD, // GI_SWORD_GREAT_FAIRY
+    /* 0x3C */ GI_MM_SMALL_KEY, // GI_KEY_SMALL
+    /* 0x3D */ GI_MM_BOSS_KEY, // GI_KEY_BOSS
+    /* 0x3E */ GI_MM_MAP, // GI_MAP
+    /* 0x3F */ GI_MM_COMPASS, // GI_COMPASS
+    /* 0x40 */ GI_NONE, // GI_40
+    /* 0x41 */ GI_MM_HOOKSHOT, // GI_HOOKSHOT
+    /* 0x42 */ GI_MM_LENS, // GI_LENS_OF_TRUTH
+    /* 0x43 */ GI_MM_PICTOGRAPH_BOX, // GI_PICTOGRAPH_BOX
+    /* 0x44 */ GI_MM_PICTOGRAPH_BOX, // GI_44
+    /* 0x45 */ GI_MM_RECOVERY_HEART, // GI_45
+    /* 0x46 */ GI_NONE, // GI_46
+    /* 0x47 */ GI_NONE, // GI_47
+    /* 0x48 */ GI_NONE, // GI_48
+    /* 0x49 */ GI_NONE, // GI_49
+    /* 0x4A */ GI_NONE, // GI_4A
+    /* 0x4B */ GI_NONE, // GI_4B
+    /* 0x4C */ GI_MM_OCARINA_OF_TIME, // GI_OCARINA_OF_TIME
+    /* 0x4D */ GI_NONE, // GI_4D
+    /* 0x4E */ GI_NONE, // GI_4E
+    /* 0x4F */ GI_NONE, // GI_4F
+    /* 0x50 */ GI_MM_BOMBER_NOTEBOOK, // GI_BOMBERS_NOTEBOOK
+    /* 0x51 */ GI_NONE, // GI_51
+    /* 0x52 */ GI_NONE, // GI_SKULL_TOKEN
+    /* 0x53 */ GI_NONE, // GI_53
+    /* 0x54 */ GI_NONE, // GI_54
+    /* 0x55 */ GI_MM_REMAINS_ODOLWA, // GI_REMAINS_ODOLWA
+    /* 0x56 */ GI_MM_REMAINS_GOHT, // GI_REMAINS_GOHT
+    /* 0x57 */ GI_MM_REMAINS_GYORG, // GI_REMAINS_GYORG
+    /* 0x58 */ GI_MM_REMAINS_TWINMOLD, // GI_REMAINS_TWINMOLD
+    /* 0x59 */ GI_MM_BOTTLE_POTION_RED, // GI_POTION_RED_BOTTLE
+    /* 0x5A */ GI_MM_BOTTLE_EMPTY, // GI_BOTTLE
+    /* 0x5B */ GI_MM_POTION_RED, // GI_POTION_RED
+    /* 0x5C */ GI_MM_POTION_GREEN, // GI_POTION_GREEN
+    /* 0x5D */ GI_MM_POTION_BLUE, // GI_POTION_BLUE
+    /* 0x5E */ GI_MM_FAIRY, // GI_FAIRY
+    /* 0x5F */ GI_NONE, // GI_DEKU_PRINCESS
+    /* 0x60 */ GI_MM_BOTTLE_MILK, // GI_MILK_BOTTLE
+    /* 0x61 */ GI_NONE, // GI_MILK_HALF
+    /* 0x62 */ GI_MM_FISH, // GI_FISH
+    /* 0x63 */ GI_MM_BUGS, // GI_BUG
+    /* 0x64 */ GI_MM_BLUE_FIRE, // GI_BLUE_FIRE
+    /* 0x65 */ GI_MM_POE, // GI_POE
+    /* 0x66 */ GI_MM_BIG_POE, // GI_BIG_POE
+    /* 0x67 */ GI_NONE, // GI_SPRING_WATER
+    /* 0x68 */ GI_NONE, // GI_HOT_SPRING_WATER
+    /* 0x69 */ GI_NONE, // GI_ZORA_EGG
+    /* 0x6A */ GI_MM_BOTTLED_GOLD_DUST, // GI_GOLD_DUST
+    /* 0x6B */ GI_NONE, // GI_MUSHROOM
+    /* 0x6C */ GI_NONE, // GI_6C
+    /* 0x6D */ GI_MM_BOTTLE_EMPTY, // GI_6D
+    /* 0x6E */ GI_MM_SEAHORSE2, // GI_SEAHORSE
+    /* 0x6F */ GI_MM_BOTTLE_CHATEAU, // GI_CHATEAU_BOTTLE
+    /* 0x70 */ GI_NONE, // GI_HYLIAN_LOACH
+    /* 0x71 */ GI_NONE, // GI_71
+    /* 0x72 */ GI_NONE, // GI_72
+    /* 0x73 */ GI_NONE, // GI_73
+    /* 0x74 */ GI_NONE, // GI_74
+    /* 0x75 */ GI_NONE, // GI_75
+    /* 0x76 */ GI_OOT_TRAP_ICE, // GI_ICE_TRAP
+    /* 0x77 */ GI_NONE, // GI_77
+    /* 0x78 */ GI_MM_MASK_DEKU, // GI_MASK_DEKU
+    /* 0x79 */ GI_MM_MASK_GORON, // GI_MASK_GORON
+    /* 0x7A */ GI_MM_MASK_ZORA, // GI_MASK_ZORA
+    /* 0x7B */ GI_MM_MASK_FIERCE_DEITY, // GI_MASK_FIERCE_DEITY
+    /* 0x7C */ GI_MM_MASK_CAPTAIN, // GI_MASK_CAPTAIN
+    /* 0x7D */ GI_MM_MASK_GIANT, // GI_MASK_GIANT
+    /* 0x7E */ GI_MM_MASK_ALL_NIGHT, // GI_MASK_ALL_NIGHT
+    /* 0x7F */ GI_MM_MASK_BUNNY, // GI_MASK_BUNNY
+};
+
 static InitChainEntry sInitChain[] = {
     ICHAIN_U8(attentionRangeType, ATTENTION_RANGE_0, ICHAIN_STOP),
 };
@@ -207,7 +338,7 @@ void EnBox_Init(Actor* thisx, PlayState* play) {
         this->dyna.actor.world.rot.x = 0;
     }
     thisx->shape.rot.x = this->dyna.actor.world.rot.x;
-    this->getItemId = ENBOX_GET_ITEM(thisx);
+    this->getItemId = sChestItems[ENBOX_GET_ITEM(thisx)];
 
     if (Flags_GetTreasure(play, ENBOX_GET_CHEST_FLAG(&this->dyna.actor)) || this->getItemId == GI_NONE) {
         this->alpha = 255;

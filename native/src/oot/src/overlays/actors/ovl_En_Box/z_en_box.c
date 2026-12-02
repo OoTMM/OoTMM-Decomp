@@ -84,6 +84,137 @@ ActorProfile En_Box_Profile = {
 static AnimationHeader* sAnimations[4] = { &gTreasureChestAnim_00024C, &gTreasureChestAnim_000128,
                                            &gTreasureChestAnim_00043C, &gTreasureChestAnim_00043C };
 
+static const u16 sChestItems[0x80] = {
+    /* 0x00 */ GI_NONE,
+    /* 0x01 */ GI_OOT_BOMBS_5, // GI_BOMBS_5
+    /* 0x02 */ GI_OOT_NUTS_5, // GI_DEKU_NUTS_5
+    /* 0x03 */ GI_OOT_BOMBCHU_10, // GI_BOMBCHUS_10
+    /* 0x04 */ GI_OOT_BOW, // GI_BOW
+    /* 0x05 */ GI_OOT_SLINGSHOT, // GI_SLINGSHOT
+    /* 0x06 */ GI_OOT_BOOMERANG, // GI_BOOMERANG
+    /* 0x07 */ GI_OOT_STICK, // GI_DEKU_STICKS_1
+    /* 0x08 */ GI_OOT_HOOKSHOT, // GI_HOOKSHOT
+    /* 0x09 */ GI_OOT_LONGSHOT, // GI_LONGSHOT
+    /* 0x0A */ GI_OOT_LENS, // GI_LENS_OF_TRUTH
+    /* 0x0B */ GI_OOT_ZELDA_LETTER, // GI_ZELDAS_LETTER
+    /* 0x0C */ GI_OOT_OCARINA_TIME, // GI_OCARINA_OF_TIME
+    /* 0x0D */ GI_OOT_HAMMER, // GI_HAMMER
+    /* 0x0E */ GI_OOT_COJIRO, // GI_COJIRO
+    /* 0x0F */ GI_OOT_BOTTLE_EMPTY, // GI_BOTTLE_EMPTY
+    /* 0x10 */ GI_OOT_POTION_RED, // GI_BOTTLE_POTION_RED
+    /* 0x11 */ GI_OOT_POTION_GREEN, // GI_BOTTLE_POTION_GREEN
+    /* 0x12 */ GI_OOT_POTION_BLUE, // GI_BOTTLE_POTION_BLUE
+    /* 0x13 */ GI_OOT_FAIRY, // GI_BOTTLE_FAIRY
+    /* 0x14 */ GI_OOT_BOTTLE_MILK, // GI_BOTTLE_MILK_FULL
+    /* 0x15 */ GI_OOT_BOTTLE_RUTO_LETTER, // GI_BOTTLE_RUTOS_LETTER
+    /* 0x16 */ GI_OOT_MAGIC_BEAN, // GI_MAGIC_BEAN
+    /* 0x17 */ GI_OOT_MASK_SKULL, // GI_MASK_SKULL
+    /* 0x18 */ GI_OOT_MASK_SPOOKY, // GI_MASK_SPOOKY
+    /* 0x19 */ GI_OOT_CHICKEN, // GI_CHICKEN
+    /* 0x1A */ GI_OOT_MASK_KEATON, // GI_MASK_KEATON
+    /* 0x1B */ GI_OOT_MASK_BUNNY, // GI_MASK_BUNNY_HOOD
+    /* 0x1C */ GI_OOT_MASK_TRUTH, // GI_MASK_TRUTH
+    /* 0x1D */ GI_OOT_POCKET_EGG, // GI_POCKET_EGG
+    /* 0x1E */ GI_OOT_POCKET_CUCCO, // GI_POCKET_CUCCO
+    /* 0x1F */ GI_OOT_ODD_MUSHROOM, // GI_ODD_MUSHROOM
+    /* 0x20 */ GI_OOT_ODD_POTION, // GI_ODD_POTION
+    /* 0x21 */ GI_OOT_POACHER_SAW, // GI_POACHERS_SAW
+    /* 0x22 */ GI_OOT_BROKEN_GORON_SWORD, // GI_BROKEN_GORONS_SWORD
+    /* 0x23 */ GI_OOT_PRESCRIPTION, // GI_PRESCRIPTION
+    /* 0x24 */ GI_OOT_EYEBALL_FROG, // GI_EYEBALL_FROG
+    /* 0x25 */ GI_OOT_EYE_DROPS, // GI_EYE_DROPS
+    /* 0x26 */ GI_OOT_CLAIM_CHECK, // GI_CLAIM_CHECK
+    /* 0x27 */ GI_OOT_SWORD_KOKIRI, // GI_SWORD_KOKIRI
+    /* 0x28 */ GI_OOT_SWORD_KNIFE, // GI_SWORD_KNIFE
+    /* 0x29 */ GI_OOT_SHIELD_DEKU, // GI_SHIELD_DEKU
+    /* 0x2A */ GI_OOT_SHIELD_HYLIAN, // GI_SHIELD_HYLIAN
+    /* 0x2B */ GI_OOT_SHIELD_MIRROR, // GI_SHIELD_MIRROR
+    /* 0x2C */ GI_OOT_TUNIC_GORON, // GI_TUNIC_GORON
+    /* 0x2D */ GI_OOT_TUNIC_ZORA, // GI_TUNIC_ZORA
+    /* 0x2E */ GI_OOT_BOOTS_IRON, // GI_BOOTS_IRON
+    /* 0x2F */ GI_OOT_BOOTS_HOVER, // GI_BOOTS_HOVER
+    /* 0x30 */ GI_OOT_QUIVER2, // GI_QUIVER_40
+    /* 0x31 */ GI_OOT_QUIVER3, // GI_QUIVER_50
+    /* 0x32 */ GI_OOT_BOMB_BAG, // GI_BOMB_BAG_20
+    /* 0x33 */ GI_OOT_BOMB_BAG2, // GI_BOMB_BAG_30
+    /* 0x34 */ GI_OOT_BOMB_BAG3, // GI_BOMB_BAG_40
+    /* 0x35 */ GI_OOT_SILVER_GAUNTLETS, // GI_SILVER_GAUNTLETS
+    /* 0x36 */ GI_OOT_GOLDEN_GAUNTLETS, // GI_GOLD_GAUNTLETS
+    /* 0x37 */ GI_OOT_SCALE_SILVER, // GI_SCALE_SILVER
+    /* 0x38 */ GI_OOT_SCALE_GOLDEN, // GI_SCALE_GOLDEN
+    /* 0x39 */ GI_OOT_STONE_OF_AGONY, // GI_STONE_OF_AGONY
+    /* 0x3A */ GI_OOT_GERUDO_CARD, // GI_GERUDOS_CARD
+    /* 0x3B */ GI_OOT_OCARINA_FAIRY, // GI_OCARINA_FAIRY
+    /* 0x3C */ GI_OOT_DEKU_SEEDS_5, // GI_DEKU_SEEDS_5
+    /* 0x3D */ GI_OOT_HEART_CONTAINER, // GI_HEART_CONTAINER
+    /* 0x3E */ GI_OOT_HEART_PIECE, // GI_HEART_PIECE
+    /* 0x3F */ GI_OOT_BOSS_KEY, // GI_BOSS_KEY
+    /* 0x40 */ GI_OOT_COMPASS, // GI_COMPASS
+    /* 0x41 */ GI_OOT_MAP, // GI_DUNGEON_MAP
+    /* 0x42 */ GI_OOT_SMALL_KEY, // GI_SMALL_KEY
+    /* 0x43 */ GI_OOT_MAGIC_JAR_SMALL, // GI_MAGIC_JAR_SMALL
+    /* 0x44 */ GI_OOT_MAGIC_JAR_LARGE, // GI_MAGIC_JAR_LARGE
+    /* 0x45 */ GI_OOT_WALLET2, // GI_WALLET_ADULT
+    /* 0x46 */ GI_OOT_WALLET3, // GI_WALLET_GIANT
+    /* 0x47 */ GI_OOT_WEIRD_EGG, // GI_WEIRD_EGG
+    /* 0x48 */ GI_OOT_RECOVERY_HEART, // GI_RECOVERY_HEART
+    /* 0x49 */ GI_OOT_ARROWS_5, // GI_ARROWS_5
+    /* 0x4A */ GI_OOT_ARROWS_10, // GI_ARROWS_10
+    /* 0x4B */ GI_OOT_ARROWS_30, // GI_ARROWS_30
+    /* 0x4C */ GI_OOT_RUPEE_GREEN, // GI_RUPEE_GREEN
+    /* 0x4D */ GI_OOT_RUPEE_BLUE, // GI_RUPEE_BLUE
+    /* 0x4E */ GI_OOT_RUPEE_RED, // GI_RUPEE_RED
+    /* 0x4F */ GI_OOT_HEART_CONTAINER2, // GI_HEART_CONTAINER_2
+    /* 0x50 */ GI_OOT_MILK, // GI_MILK
+    /* 0x51 */ GI_OOT_MASK_GORON, // GI_MASK_GORON
+    /* 0x52 */ GI_OOT_MASK_ZORA, // GI_MASK_ZORA
+    /* 0x53 */ GI_OOT_MASK_GERUDO, // GI_MASK_GERUDO
+    /* 0x54 */ GI_OOT_GORON_BRACELET, // GI_GORONS_BRACELET
+    /* 0x55 */ GI_OOT_RUPEE_PURPLE, // GI_RUPEE_PURPLE
+    /* 0x56 */ GI_OOT_RUPEE_HUGE, // GI_RUPEE_GOLD
+    /* 0x57 */ GI_OOT_SWORD_BIGGORON, // GI_SWORD_BIGGORON
+    /* 0x58 */ GI_OOT_ARROW_FIRE, // GI_ARROW_FIRE
+    /* 0x59 */ GI_OOT_ARROW_ICE, // GI_ARROW_ICE
+    /* 0x5A */ GI_OOT_ARROW_LIGHT, // GI_ARROW_LIGHT
+    /* 0x5B */ GI_OOT_GS_TOKEN, // GI_SKULL_TOKEN
+    /* 0x5C */ GI_OOT_SPELL_FIRE, // GI_DINS_FIRE
+    /* 0x5D */ GI_OOT_SPELL_WIND, // GI_FARORES_WIND
+    /* 0x5E */ GI_OOT_SPELL_LOVE, // GI_NAYRUS_LOVE
+    /* 0x5F */ GI_OOT_BULLET_BAG, // GI_BULLET_BAG_30
+    /* 0x60 */ GI_OOT_BULLET_BAG2, // GI_BULLET_BAG_40
+    /* 0x61 */ GI_OOT_STICKS_5, // GI_DEKU_STICKS_5
+    /* 0x62 */ GI_OOT_STICKS_10, // GI_DEKU_STICKS_10
+    /* 0x63 */ GI_OOT_NUTS_5_ALT, // GI_DEKU_NUTS_5_2
+    /* 0x64 */ GI_OOT_NUTS_10, // GI_DEKU_NUTS_10
+    /* 0x65 */ GI_OOT_BOMB, // GI_BOMBS_1
+    /* 0x66 */ GI_OOT_BOMBS_10, // GI_BOMBS_10
+    /* 0x67 */ GI_OOT_BOMBS_20, // GI_BOMBS_20
+    /* 0x68 */ GI_OOT_BOMBS_30, // GI_BOMBS_30
+    /* 0x69 */ GI_OOT_DEKU_SEEDS_30, // GI_DEKU_SEEDS_30
+    /* 0x6A */ GI_OOT_BOMBCHU_5, // GI_BOMBCHUS_5
+    /* 0x6B */ GI_OOT_BOMBCHU_20, // GI_BOMBCHUS_20
+    /* 0x6C */ GI_OOT_FISH, // GI_BOTTLE_FISH
+    /* 0x6D */ GI_OOT_BUGS, // GI_BOTTLE_BUGS
+    /* 0x6E */ GI_OOT_BLUE_FIRE, // GI_BOTTLE_BLUE_FIRE
+    /* 0x6F */ GI_OOT_POE, // GI_BOTTLE_POE
+    /* 0x70 */ GI_OOT_BIG_POE, // GI_BOTTLE_BIG_POE
+    /* 0x71 */ GI_OOT_TC_SMALL_KEY, // GI_DOOR_KEY
+    /* 0x72 */ GI_OOT_TC_RUPEE_GREEN, // GI_RUPEE_GREEN_LOSE
+    /* 0x73 */ GI_OOT_TC_RUPEE_BLUE, // GI_RUPEE_BLUE_LOSE
+    /* 0x74 */ GI_OOT_TC_RUPEE_RED, // GI_RUPEE_RED_LOSE
+    /* 0x75 */ GI_OOT_TC_RUPEE_PURPLE, // GI_RUPEE_PURPLE_LOSE
+    /* 0x76 */ GI_OOT_TC_HEART_PIECE, // GI_HEART_PIECE_WIN
+    /* 0x77 */ GI_OOT_STICK_UPGRADE2, // GI_DEKU_STICK_UPGRADE_20
+    /* 0x78 */ GI_OOT_STICK_UPGRADE3, // GI_DEKU_STICK_UPGRADE_30
+    /* 0x79 */ GI_OOT_NUT_UPGRADE2, // GI_DEKU_NUT_UPGRADE_30
+    /* 0x7A */ GI_OOT_NUT_UPGRADE3, // GI_DEKU_NUT_UPGRADE_40
+    /* 0x7B */ GI_OOT_BULLET_BAG3, // GI_BULLET_BAG_50
+    /* 0x7C */ GI_OOT_TRAP_ICE, // GI_ICE_TRAP
+    /* 0x7D */ GI_OOT_UNK_7D, // GI_TEXT_0
+    /* 0x7E */ GI_NONE,
+    /* 0x7F */ GI_NONE,
+};
+
 static InitChainEntry sInitChain[] = {
     ICHAIN_U8(attentionRangeType, ATTENTION_RANGE_0, ICHAIN_STOP),
 };
@@ -445,7 +576,7 @@ void EnBox_WaitOpen(EnBox* this, PlayState* play) {
         Actor_WorldToActorCoords(&this->dyna.actor, &sp4C, &player->actor.world.pos);
         if (sp4C.z > -50.0f && sp4C.z < 0.0f && fabsf(sp4C.y) < 10.0f && fabsf(sp4C.x) < 20.0f &&
             Player_IsFacingActor(&this->dyna.actor, 0x3000, play)) {
-            Actor_OfferGetItemNearby(&this->dyna.actor, play, -PARAMS_GET_U(this->dyna.actor.params, 5, 7));
+            Actor_OfferGetItemNearby(&this->dyna.actor, play, -sChestItems[PARAMS_GET_U(this->dyna.actor.params, 5, 7)]);
         }
         if (Flags_GetTreasure(play, PARAMS_GET_U(this->dyna.actor.params, 0, 5))) {
             EnBox_SetupAction(this, EnBox_Open);
@@ -558,7 +689,7 @@ void EnBox_Update(Actor* thisx, PlayState* play) {
             Actor_SetFocus(&this->dyna.actor, 40.0f);
     }
 
-    if (PARAMS_GET_U(this->dyna.actor.params, 5, 7) == GI_OOT_TRAP_ICE && this->actionFunc == EnBox_Open &&
+    if (sChestItems[PARAMS_GET_U(this->dyna.actor.params, 5, 7)] == GI_OOT_TRAP_ICE && this->actionFunc == EnBox_Open &&
         this->skelanime.curFrame > 45 && this->iceSmokeTimer < 100) {
         EnBox_SpawnIceSmoke(this, play);
     }
