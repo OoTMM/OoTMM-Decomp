@@ -5637,14 +5637,6 @@ beginseg
 endseg
 
 beginseg
-    name "object_gi_key"
-    compress
-    romalign 0x1000
-    number 6
-    include "$(BUILD_DIR)/assets/objects/object_gi_key/object_gi_key.o"
-endseg
-
-beginseg
     name "object_mir_ray"
     compress
     romalign 0x1000
@@ -5677,38 +5669,6 @@ beginseg
 endseg
 
 beginseg
-    name "object_gi_nuts"
-    compress
-    romalign 0x1000
-    number 6
-    include "$(BUILD_DIR)/assets/objects/object_gi_nuts/object_gi_nuts.o"
-endseg
-
-beginseg
-    name "object_gi_hearts"
-    compress
-    romalign 0x1000
-    number 6
-    include "$(BUILD_DIR)/assets/objects/object_gi_hearts/object_gi_hearts.o"
-endseg
-
-beginseg
-    name "object_gi_arrowcase"
-    compress
-    romalign 0x1000
-    number 6
-    include "$(BUILD_DIR)/assets/objects/object_gi_arrowcase/object_gi_arrowcase.o"
-endseg
-
-beginseg
-    name "object_gi_bombpouch"
-    compress
-    romalign 0x1000
-    number 6
-    include "$(BUILD_DIR)/assets/objects/object_gi_bombpouch/object_gi_bombpouch.o"
-endseg
-
-beginseg
     name "object_in"
     compress
     romalign 0x1000
@@ -5722,30 +5682,6 @@ beginseg
     romalign 0x1000
     number 6
     include "$(BUILD_DIR)/assets/objects/object_os_anime/object_os_anime.o"
-endseg
-
-beginseg
-    name "object_gi_bottle"
-    compress
-    romalign 0x1000
-    number 6
-    include "$(BUILD_DIR)/assets/objects/object_gi_bottle/object_gi_bottle.o"
-endseg
-
-beginseg
-    name "object_gi_stick"
-    compress
-    romalign 0x1000
-    number 6
-    include "$(BUILD_DIR)/assets/objects/object_gi_stick/object_gi_stick.o"
-endseg
-
-beginseg
-    name "object_gi_map"
-    compress
-    romalign 0x1000
-    number 6
-    include "$(BUILD_DIR)/assets/objects/object_gi_map/object_gi_map.o"
 endseg
 
 beginseg
@@ -5765,22 +5701,6 @@ beginseg
 endseg
 
 beginseg
-    name "object_gi_magicpot"
-    compress
-    romalign 0x1000
-    number 6
-    include "$(BUILD_DIR)/assets/objects/object_gi_magicpot/object_gi_magicpot.o"
-endseg
-
-beginseg
-    name "object_gi_bomb_1"
-    compress
-    romalign 0x1000
-    number 6
-    include "$(BUILD_DIR)/assets/objects/object_gi_bomb_1/object_gi_bomb_1.o"
-endseg
-
-beginseg
     name "object_ma2"
     compress
     romalign 0x1000
@@ -5789,35 +5709,11 @@ beginseg
 endseg
 
 beginseg
-    name "object_gi_purse"
-    compress
-    romalign 0x1000
-    number 6
-    include "$(BUILD_DIR)/assets/objects/object_gi_purse/object_gi_purse.o"
-endseg
-
-beginseg
     name "object_rr"
     compress
     romalign 0x1000
     number 6
     include "$(BUILD_DIR)/assets/objects/object_rr/object_rr.o"
-endseg
-
-beginseg
-    name "object_gi_arrow"
-    compress
-    romalign 0x1000
-    number 6
-    include "$(BUILD_DIR)/assets/objects/object_gi_arrow/object_gi_arrow.o"
-endseg
-
-beginseg
-    name "object_gi_bomb_2"
-    compress
-    romalign 0x1000
-    number 6
-    include "$(BUILD_DIR)/assets/objects/object_gi_bomb_2/object_gi_bomb_2.o"
 endseg
 
 beginseg
@@ -5834,22 +5730,6 @@ beginseg
     romalign 0x1000
     number 6
     include "$(BUILD_DIR)/assets/objects/object_gi_hookshot/object_gi_hookshot.o"
-endseg
-
-beginseg
-    name "object_gi_ocarina"
-    compress
-    romalign 0x1000
-    number 6
-    include "$(BUILD_DIR)/assets/objects/object_gi_ocarina/object_gi_ocarina.o"
-endseg
-
-beginseg
-    name "object_gi_milk"
-    compress
-    romalign 0x1000
-    number 6
-    include "$(BUILD_DIR)/assets/objects/object_gi_milk/object_gi_milk.o"
 endseg
 
 beginseg
@@ -5885,22 +5765,6 @@ beginseg
 endseg
 
 beginseg
-    name "object_gi_glasses"
-    compress
-    romalign 0x1000
-    number 6
-    include "$(BUILD_DIR)/assets/objects/object_gi_glasses/object_gi_glasses.o"
-endseg
-
-beginseg
-    name "object_gi_liquid"
-    compress
-    romalign 0x1000
-    number 6
-    include "$(BUILD_DIR)/assets/objects/object_gi_liquid/object_gi_liquid.o"
-endseg
-
-beginseg
     name "object_ani"
     compress
     romalign 0x1000
@@ -5914,30 +5778,6 @@ beginseg
     romalign 0x1000
     number 6
     include "$(BUILD_DIR)/assets/objects/object_gi_shield_3/object_gi_shield_3.o"
-endseg
-
-beginseg
-    name "object_gi_bean"
-    compress
-    romalign 0x1000
-    number 6
-    include "$(BUILD_DIR)/assets/objects/object_gi_bean/object_gi_bean.o"
-endseg
-
-beginseg
-    name "object_gi_fish"
-    compress
-    romalign 0x1000
-    number 6
-    include "$(BUILD_DIR)/assets/objects/object_gi_fish/object_gi_fish.o"
-endseg
-
-beginseg
-    name "object_gi_longsword"
-    compress
-    romalign 0x1000
-    number 6
-    include "$(BUILD_DIR)/assets/objects/object_gi_longsword/object_gi_longsword.o"
 endseg
 
 beginseg
@@ -6205,35 +6045,11 @@ beginseg
 endseg
 
 beginseg
-    name "object_gi_ki_tan_mask"
-    compress
-    romalign 0x1000
-    number 6
-    include "$(BUILD_DIR)/assets/objects/object_gi_ki_tan_mask/object_gi_ki_tan_mask.o"
-endseg
-
-beginseg
     name "object_gi_mask18"
     compress
     romalign 0x1000
     number 6
     include "$(BUILD_DIR)/assets/objects/object_gi_mask18/object_gi_mask18.o"
-endseg
-
-beginseg
-    name "object_gi_rabit_mask"
-    compress
-    romalign 0x1000
-    number 6
-    include "$(BUILD_DIR)/assets/objects/object_gi_rabit_mask/object_gi_rabit_mask.o"
-endseg
-
-beginseg
-    name "object_gi_truth_mask"
-    compress
-    romalign 0x1000
-    number 6
-    include "$(BUILD_DIR)/assets/objects/object_gi_truth_mask/object_gi_truth_mask.o"
 endseg
 
 beginseg
@@ -6266,14 +6082,6 @@ beginseg
     romalign 0x1000
     number 6
     include "$(BUILD_DIR)/assets/objects/object_cs/object_cs.o"
-endseg
-
-beginseg
-    name "object_gi_soldout"
-    compress
-    romalign 0x1000
-    number 6
-    include "$(BUILD_DIR)/assets/objects/object_gi_soldout/object_gi_soldout.o"
 endseg
 
 beginseg
@@ -6317,14 +6125,6 @@ beginseg
 endseg
 
 beginseg
-    name "object_gi_m_arrow"
-    compress
-    romalign 0x1000
-    number 6
-    include "$(BUILD_DIR)/assets/objects/object_gi_m_arrow/object_gi_m_arrow.o"
-endseg
-
-beginseg
     name "object_ds2"
     compress
     romalign 0x1000
@@ -6338,14 +6138,6 @@ beginseg
     romalign 0x1000
     number 6
     include "$(BUILD_DIR)/assets/objects/object_fish/object_fish.o"
-endseg
-
-beginseg
-    name "object_gi_sutaru"
-    compress
-    romalign 0x1000
-    number 6
-    include "$(BUILD_DIR)/assets/objects/object_gi_sutaru/object_gi_sutaru.o"
 endseg
 
 beginseg
@@ -6442,30 +6234,6 @@ beginseg
     romalign 0x1000
     number 6
     include "$(BUILD_DIR)/assets/objects/object_dnk/object_dnk.o"
-endseg
-
-beginseg
-    name "object_gi_insect"
-    compress
-    romalign 0x1000
-    number 6
-    include "$(BUILD_DIR)/assets/objects/object_gi_insect/object_gi_insect.o"
-endseg
-
-beginseg
-    name "object_gi_ghost"
-    compress
-    romalign 0x1000
-    number 6
-    include "$(BUILD_DIR)/assets/objects/object_gi_ghost/object_gi_ghost.o"
-endseg
-
-beginseg
-    name "object_gi_soul"
-    compress
-    romalign 0x1000
-    number 6
-    include "$(BUILD_DIR)/assets/objects/object_gi_soul/object_gi_soul.o"
 endseg
 
 beginseg

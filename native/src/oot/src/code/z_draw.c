@@ -93,7 +93,7 @@ typedef struct DrawItemTableEntry {
 
 DrawItemTableEntry sDrawItemTable[] = {
     // bottle, OBJECT_GI_BOTTLE
-    { GetItem_DrawOpa0Xlu1, { gGiBottleStopperDL, gGiBottleDL } },
+    { GetItem_DrawOpa0Xlu1, { gGiEmptyBottleCorkDL, gGiEmptyBottleGlassDL } },
     // small key, OBJECT_GI_KEY
     { GetItem_DrawOpa0, { gGiSmallKeyDL } },
     // minuet of forest, OBJECT_GI_MELODY
@@ -189,9 +189,9 @@ DrawItemTableEntry sDrawItemTable[] = {
     // longshot, OBJECT_GI_HOOKSHOT
     { GetItem_DrawOpa0, { gGiLongshotDL } },
     // ocarina of time, OBJECT_GI_OCARINA
-    { GetItem_DrawOpa0Xlu1, { gGiOcarinaTimeDL, gGiOcarinaTimeHolesDL } },
+    { GetItem_DrawOpa0Xlu1, { gGiOcarinaOfTimeDL, gGiOcarinaOfTimeHolesDL } },
     // milk, OBJECT_GI_MILK
-    { GetItem_DrawOpa0Xlu1, { gGiMilkBottleContentsDL, gGiMilkBottleDL } },
+    { GetItem_DrawOpa0Xlu1, { gGiMilkBottleContentsDL, gGiMilkBottleGlassDL } },
     // keaton mask, OBJECT_GI_KI_TAN_MASK
     { GetItem_DrawOpa0Xlu1, { gGiKeatonMaskDL, gGiKeatonMaskEyesDL } },
     // spooky mask, OBJECT_GI_REDEAD_MASK
@@ -206,16 +206,16 @@ DrawItemTableEntry sDrawItemTable[] = {
     { GetItem_DrawOpa0Xlu1, { gGiLensDL, gGiLensGlassDL } },
     // green potion, OBJECT_GI_LIQUID
     { GetItem_DrawPotion,
-      { gGiPotionPotDL, gGiGreenPotColorDL, gGiGreenLiquidColorDL, gGiPotionLiquidDL, gGiGreenPatternColorDL,
-        gGiPotionPatternDL } },
+      { gGiPotionContainerPotDL, gGiPotionContainerGreenPotColorDL, gGiPotionContainerGreenLiquidColorDL, gGiPotionContainerLiquidDL, gGiPotionContainerGreenPatternColorDL,
+        gGiPotionContainerPatternDL } },
     // red potion, OBJECT_GI_LIQUID
     { GetItem_DrawPotion,
-      { gGiPotionPotDL, gGiRedPotColorDL, gGiRedLiquidColorDL, gGiPotionLiquidDL, gGiRedPatternColorDL,
-        gGiPotionPatternDL } },
+      { gGiPotionContainerPotDL, gGiPotionContainerRedPotColorDL, gGiPotionContainerRedLiquidColorDL, gGiPotionContainerLiquidDL, gGiPotionContainerRedPatternColorDL,
+        gGiPotionContainerPatternDL } },
     // blue potion, OBJECT_GI_LIQUID
     { GetItem_DrawPotion,
-      { gGiPotionPotDL, gGiBluePotColorDL, gGiBlueLiquidColorDL, gGiPotionLiquidDL, gGiBluePatternColorDL,
-        gGiPotionPatternDL } },
+      { gGiPotionContainerPotDL, gGiPotionContainerBluePotColorDL, gGiPotionContainerBlueLiquidColorDL, gGiPotionContainerLiquidDL, gGiPotionContainerBluePatternColorDL,
+        gGiPotionContainerPatternDL } },
     // mirror shield, OBJECT_GI_SHIELD_3
     { GetItem_DrawMirrorShield, { gGiMirrorShieldDL, gGiMirrorShieldSymbolDL } },
     // zelda's letter, OBJECT_GI_LETTER
@@ -227,7 +227,7 @@ DrawItemTableEntry sDrawItemTable[] = {
     // beans, OBJECT_GI_BEAN
     { GetItem_DrawOpa0, { gGiBeanDL } },
     // fish, OBJECT_GI_FISH
-    { GetItem_DrawFish, { gGiFishDL } },
+    { GetItem_DrawFish, { gGiFishContainerDL } },
     // saw, OBJECT_GI_SAW
     { GetItem_DrawOpa0, { gGiSawDL } },
     // hammer, OBJECT_GI_HAMMER
@@ -295,11 +295,11 @@ DrawItemTableEntry sDrawItemTable[] = {
     // hover boots, OBJECT_GI_HOVERBOOTS
     { GetItem_DrawOpa0, { gGiHoverBootsDL } },
     // fire arrows, OBJECT_GI_M_ARROW
-    { GetItem_DrawMagicArrow, { gGiMagicArrowDL, gGiFireArrowColorDL, gGiArrowMagicDL } },
+    { GetItem_DrawMagicArrow, { gGiMagicArrowAmmoDL, gGiMagicArrowFireColorDL, gGiMagicArrowGlowDL } },
     // ice arrows, OBJECT_GI_M_ARROW
-    { GetItem_DrawMagicArrow, { gGiMagicArrowDL, gGiIceArrowColorDL, gGiArrowMagicDL } },
+    { GetItem_DrawMagicArrow, { gGiMagicArrowAmmoDL, gGiMagicArrowIceColorDL, gGiMagicArrowGlowDL } },
     // light arrows, OBJECT_GI_M_ARROW
-    { GetItem_DrawMagicArrow, { gGiMagicArrowDL, gGiLightArrowColorDL, gGiArrowMagicDL } },
+    { GetItem_DrawMagicArrow, { gGiMagicArrowAmmoDL, gGiMagicArrowLightColorDL, gGiMagicArrowGlowDL } },
     // skulltula token, OBJECT_GI_SUTARU
     { GetItem_DrawSkullToken, { gGiSkulltulaTokenDL, gGiSkulltulaTokenFlameDL } },
     // din's fire, OBJECT_GI_GODDESS
@@ -311,12 +311,12 @@ DrawItemTableEntry sDrawItemTable[] = {
     // blue fire, OBJECT_GI_FIRE
     { GetItem_DrawBlueFire, { gGiBlueFireChamberstickDL, gGiBlueFireFlameDL } },
     // bugs, OBJECT_GI_INSECT
-    { GetItem_DrawOpa0Xlu1, { gGiBugsContainerDL, gGiBugsGlassDL } },
+    { GetItem_DrawOpa0Xlu1, { gGiBugContainerContentsDL, gGiBugContainerGlassDL } },
     // butterfly, OBJECT_GI_BUTTERFLY
     { GetItem_DrawOpa0Xlu1, { gGiButterflyContainerDL, gGiButterflyGlassDL } },
     // poe, OBJECT_GI_GHOST
     { GetItem_DrawPoes,
-      { gGiGhostContainerLidDL, gGiGhostContainerGlassDL, gGiGhostContainerContentsDL, gGiPoeColorDL } },
+      { gGiPoeContainerLidDL, gGiPoeContainerGlassDL, gGiPoeContainerContentsDL, gGiPoeContainerPoeColorDL } },
     // fairy, OBJECT_GI_SOUL
     { GetItem_DrawFairy, { gGiFairyContainerBaseCapDL, gGiFairyContainerGlassDL, gGiFairyContainerContentsDL } },
     // bullet bag 40, OBJECT_GI_DEKUPOUCH
@@ -332,7 +332,7 @@ DrawItemTableEntry sDrawItemTable[] = {
     { GetItem_DrawSmallRupee, { gGiRupeeInnerDL, gGiRedRupeeInnerColorDL, gGiRupeeOuterDL, gGiRedRupeeOuterColorDL } },
     // big poe, OBJECT_GI_GHOST
     { GetItem_DrawPoes,
-      { gGiGhostContainerLidDL, gGiGhostContainerGlassDL, gGiGhostContainerContentsDL, gGiBigPoeColorDL } },
+      { gGiPoeContainerLidDL, gGiPoeContainerGlassDL, gGiPoeContainerContentsDL, gGiPoeContainerBigPoeColorDL } },
     // purple rupee, OBJECT_GI_RUPY
     { GetItem_DrawOpa10Xlu32,
       { gGiRupeeInnerDL, gGiPurpleRupeeInnerColorDL, gGiRupeeOuterDL, gGiPurpleRupeeOuterColorDL } },
