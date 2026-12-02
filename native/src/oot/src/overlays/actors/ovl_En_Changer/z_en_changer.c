@@ -57,6 +57,16 @@ static s32 sLoserGetItemIds[] = {
     GI_NONE, GI_OOT_TC_RUPEE_GREEN, GI_OOT_TC_RUPEE_GREEN, GI_OOT_TC_RUPEE_BLUE, GI_OOT_TC_RUPEE_BLUE, GI_OOT_TC_RUPEE_RED,
 };
 
+// Same items as sLoserGetItemIds. Original GI numbers, as expected in chest params (see sChestItems in z_en_box.c)
+static s32 sLoserChestItems[] = {
+    0x00, // None
+    0x72, // Green Rupee
+    0x72, // Green Rupee
+    0x73, // Blue Rupee
+    0x73, // Blue Rupee
+    0x74, // Red Rupee
+};
+
 static s32 sItemEtcTypes[] = {
     0,
     ITEM_ETC_RUPEE_GREEN_CHEST_GAME,
@@ -128,7 +138,7 @@ void EnChanger_Init(Actor* thisx, PlayState* play2) {
     }
 
     // Set up items in chests, swap them round with probability 1/2
-    leftChestParams = (sLoserGetItemIds[play->roomCtx.curRoom.num] << 5) | 0x4000;
+    leftChestParams = (sLoserChestItems[play->roomCtx.curRoom.num] << 5) | 0x4000;
     this->leftChestNum = minigameRoomNum;
     this->leftChestGetItemId = sLoserGetItemIds[play->roomCtx.curRoom.num];
     leftChestItem = sItemEtcTypes[play->roomCtx.curRoom.num];
@@ -139,7 +149,7 @@ void EnChanger_Init(Actor* thisx, PlayState* play2) {
     rightChestItem = ITEM_ETC_KEY_SMALL_CHEST_GAME;
 
     if (Rand_ZeroFloat(1.99f) < 1.0f) {
-        rightChestParams = (sLoserGetItemIds[play->roomCtx.curRoom.num] << 5) | 0x4000;
+        rightChestParams = (sLoserChestItems[play->roomCtx.curRoom.num] << 5) | 0x4000;
         this->rightChestNum = minigameRoomNum;
         this->rightChestGetItemId = sLoserGetItemIds[play->roomCtx.curRoom.num];
         rightChestItem = sItemEtcTypes[play->roomCtx.curRoom.num];
@@ -259,7 +269,7 @@ void EnChanger_OpenChests(EnChanger* this, PlayState* play) {
                 yPos = left->dyna.actor.world.pos.y;
                 zPos = left->dyna.actor.world.pos.z;
 
-                if (this->leftChestGetItemId == GI_OOT_SMALL_KEY) {
+                if (this->leftChestGetItemId == GI_OOT_TC_SMALL_KEY) {
                     Actor_Spawn(&play->actorCtx, play, ACTOR_EN_EX_ITEM, xPos, yPos, zPos, 0, 0, 0,
                                 EXITEM_SMALL_KEY_CHEST);
                     Flags_SetSwitch(play, 0x32);

@@ -952,7 +952,7 @@ void func_80B98348(EnZot* this, PlayState* play) {
 void func_80B9849C(EnZot* this, PlayState* play) {
     func_80B98348(this, play);
     if (Actor_TalkOfferAccepted(&this->actor, &play->state)) {
-        if (this->unk_2D4 == 2) {
+        if (this->unk_2D4 == GI_MM_RUPEE_BLUE) {
             Message_StartTextbox(play, 0x12AD, &this->actor);
         } else {
             Message_StartTextbox(play, 0x12B0, &this->actor);
@@ -1067,14 +1067,14 @@ void func_80B98728(EnZot* this, PlayState* play) {
 
                     case 0x12AC:
                         Message_CloseTextbox(play);
-                        this->unk_2D4 = 2;
+                        this->unk_2D4 = GI_MM_RUPEE_BLUE;
                         this->actionFunc = func_80B9854C;
                         func_80B9854C(this, play);
                         break;
 
                     case 0x12AF:
                         Message_CloseTextbox(play);
-                        this->unk_2D4 = 4;
+                        this->unk_2D4 = GI_MM_RUPEE_RED;
                         this->actionFunc = func_80B9854C;
                         func_80B9854C(this, play);
                         break;

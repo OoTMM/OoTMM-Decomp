@@ -72,12 +72,13 @@ u16 D_80ADFB2C[PLAYER_FORM_MAX] = {
     0x76D, // PLAYER_FORM_HUMAN
 };
 
+// Original GI numbers, as expected in chest params (see sChestItems in z_en_box.c)
 u8 D_80ADFB38[PLAYER_FORM_MAX][2] = {
-    { GI_MM_RUPEE_PURPLE, GI_MM_RUPEE_PURPLE }, // PLAYER_FORM_FIERCE_DEITY
-    { GI_MM_HEART_PIECE, GI_MM_RUPEE_PURPLE },  // PLAYER_FORM_GORON
-    { GI_MM_RUPEE_RED, GI_MM_RUPEE_RED },       // PLAYER_FORM_ZORA
-    { GI_MM_NUTS_10, GI_MM_NUTS_5 },  // PLAYER_FORM_DEKU
-    { GI_MM_RUPEE_PURPLE, GI_MM_RUPEE_PURPLE }, // PLAYER_FORM_HUMAN
+    { 0x05, 0x05 }, // PLAYER_FORM_FIERCE_DEITY: Purple Rupee, Purple Rupee
+    { 0x0C, 0x05 }, // PLAYER_FORM_GORON: Piece of Heart, Purple Rupee
+    { 0x04, 0x04 }, // PLAYER_FORM_ZORA: Red Rupee, Red Rupee
+    { 0x2A, 0x29 }, // PLAYER_FORM_DEKU: 10 Deku Nuts, 5 Deku Nuts
+    { 0x05, 0x05 }, // PLAYER_FORM_HUMAN: Purple Rupee, Purple Rupee
 };
 
 u16 D_80ADFB44[PLAYER_FORM_MAX] = {

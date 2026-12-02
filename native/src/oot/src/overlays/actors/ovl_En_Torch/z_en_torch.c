@@ -26,8 +26,16 @@ ActorProfile En_Torch_Profile = {
     /**/ NULL,
 };
 
+// Original GI numbers, as expected in chest params (see sChestItems in z_en_box.c)
 static u8 sChestContents[] = {
-   GI_OOT_RUPEE_BLUE, GI_OOT_RUPEE_RED, GI_OOT_RUPEE_HUGE, GI_OOT_BOMBS_20, GI_OOT_BOMB, GI_OOT_BOMB, GI_OOT_BOMB, GI_OOT_BOMB,
+    0x4D, // Blue Rupee
+    0x4E, // Red Rupee
+    0x56, // Huge Rupee
+    0x67, // 20 Bombs
+    0x65, // Bomb
+    0x65, // Bomb
+    0x65, // Bomb
+    0x65, // Bomb
 };
 
 void EnTorch_Init(Actor* thisx, PlayState* play) {
