@@ -12,6 +12,7 @@
 #include "z64player.h"
 #include "z64save.h"
 #include "z64skin_matrix.h"
+#include <combo/drawgi.h>
 
 #include "assets/objects/gameplay_keep/gameplay_keep.h"
 #include "assets/objects/object_link_boy/object_link_boy.h"
@@ -1520,31 +1521,15 @@ void func_800906D4(PlayState* play, Player* this, Vec3f* newTipPos) {
     }
 }
 
-void Player_DrawGetItemImpl(PlayState* play, Player* this, Vec3f* refPos, s32 drawIdPlusOne) {
+void Player_DrawGetItem(PlayState* play, Player* this) {
     f32 height = (this->exchangeItemId != EXCH_ITEM_NONE) ? 6.0f : 14.0f;
 
-    OPEN_DISPS(play->state.gfxCtx, "../z_player_lib.c", 2401);
-
-    gSegments[6] = VIRTUAL_TO_PHYSICAL(this->giObjectSegment);
-
-    gSPSegment(POLY_OPA_DISP++, 0x06, this->giObjectSegment);
-    gSPSegment(POLY_XLU_DISP++, 0x06, this->giObjectSegment);
-
-    Matrix_Translate(refPos->x + (3.3f * Math_SinS(this->actor.shape.rot.y)), refPos->y + height,
-                     refPos->z + ((3.3f + (IREG(90) / 10.0f)) * Math_CosS(this->actor.shape.rot.y)), MTXMODE_NEW);
+    Matrix_Translate(sGetItemRefPos.x + (3.3f * Math_SinS(this->actor.shape.rot.y)), sGetItemRefPos.y + height,
+                     sGetItemRefPos.z + ((3.3f + (IREG(90) / 10.0f)) * Math_CosS(this->actor.shape.rot.y)), MTXMODE_NEW);
     Matrix_RotateZYX(0, play->gameplayFrames * 1000, 0, MTXMODE_APPLY);
     Matrix_Scale(0.2f, 0.2f, 0.2f, MTXMODE_APPLY);
 
-    GetItem_Draw(play, drawIdPlusOne - 1);
-
-    CLOSE_DISPS(play->state.gfxCtx, "../z_player_lib.c", 2421);
-}
-
-void Player_DrawGetItem(PlayState* play, Player* this) {
-    if (!this->giObjectLoading || osRecvMesg(&this->giObjectLoadQueue, NULL, OS_MESG_NOBLOCK) == 0) {
-        this->giObjectLoading = false;
-        Player_DrawGetItemImpl(play, this, &sGetItemRefPos, this->unk_862);
-    }
+    GetItem_DrawGi(play, this->drawGetItem);
 }
 
 void func_80090A28(Player* this, Vec3f* vecs) {
@@ -1810,8 +1795,8 @@ void Player_PostLimbDrawGameplay(PlayState* play, s32 limbIndex, Gfx** dList, Ve
                 }
             }
 
-            if ((this->unk_862 != 0) || ((func_8002DD6C(this) == 0) && (heldActor != NULL))) {
-                if (!(this->stateFlags1 & PLAYER_STATE1_10) && (this->unk_862 != 0) &&
+            if ((this->drawGetItem != GI_NONE) || ((func_8002DD6C(this) == 0) && (heldActor != NULL))) {
+                if (!(this->stateFlags1 & PLAYER_STATE1_10) && (this->drawGetItem != GI_NONE) &&
                     (this->exchangeItemId != EXCH_ITEM_NONE)) {
                     Math_Vec3f_Copy(&sGetItemRefPos, &this->leftHandPos);
                 } else {
@@ -1820,7 +1805,7 @@ void Player_PostLimbDrawGameplay(PlayState* play, s32 limbIndex, Gfx** dList, Ve
                     sGetItemRefPos.z = (this->bodyPartsPos[PLAYER_BODYPART_R_HAND].z + this->leftHandPos.z) * 0.5f;
                 }
 
-                if (this->unk_862 == 0) {
+                if (this->drawGetItem == GI_NONE) {
                     Math_Vec3f_Copy(&heldActor->world.pos, &sGetItemRefPos);
                 }
             }

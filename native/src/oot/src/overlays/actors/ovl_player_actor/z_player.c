@@ -2231,8 +2231,7 @@ s32 func_808332E4(Player* this) {
 }
 
 void func_808332F4(Player* this, PlayState* play) {
-    GetItemEntry* giEntry = &sGetItemTable[this->getItemId - 1];
-    this->unk_862 = giEntry->gid;
+    this->drawGetItem = this->getItemId;
 }
 
 /**
@@ -12324,7 +12323,7 @@ void Player_Draw(Actor* thisx, PlayState* play2) {
             gSPDisplayList(POLY_XLU_DISP++, gEffIceFragment3DL);
         }
 
-        if (this->unk_862 > 0) {
+        if (this->drawGetItem != GI_NONE) {
             Player_DrawGetItem(play, this);
         }
     }
@@ -13655,7 +13654,7 @@ void Player_Action_8084DC48(Player* this, PlayState* play) {
 }
 
 void func_8084DF6C(PlayState* play, Player* this) {
-    this->unk_862 = 0;
+    this->drawGetItem = GI_NONE;
     this->stateFlags1 &= ~(PLAYER_STATE1_10 | PLAYER_STATE1_CARRYING_ACTOR);
     this->getItemId =GI_NONE;
     Camera_SetFinishedFlag(Play_GetCamera(play, CAM_ID_MAIN));
@@ -14179,7 +14178,7 @@ void Player_Action_ExchangeItem(Player* this, PlayState* play) {
         } else if (this->exchangeItemId == EXCH_ITEM_NONE) {
             Actor* talkActor = this->talkActor;
 
-            this->unk_862 = 0;
+            this->drawGetItem = GI_NONE;
             if (talkActor->textId != 0xFFFF) {
                 this->actor.flags |= ACTOR_FLAG_TALK;
             }
@@ -14189,7 +14188,7 @@ void Player_Action_ExchangeItem(Player* this, PlayState* play) {
             GetItemEntry* giEntry = &sGetItemTable[D_80854528[this->exchangeItemId - 1] - 1];
 
             if (this->itemAction >= PLAYER_IA_ZELDAS_LETTER) {
-                this->unk_862 = ABS(giEntry->gid);
+                this->drawGetItem = D_80854528[this->exchangeItemId - 1];
             }
 
             if (this->av2.actionVar2 == 0) {
@@ -14204,7 +14203,7 @@ void Player_Action_ExchangeItem(Player* this, PlayState* play) {
                 this->av2.actionVar2 = 1;
             } else if (Message_GetState(&play->msgCtx) == TEXT_STATE_CLOSING) {
                 this->actor.flags &= ~ACTOR_FLAG_TALK;
-                this->unk_862 = 0;
+                this->drawGetItem = GI_NONE;
 
                 if (this->av1.actionVar1 == 1) {
                     Player_AnimPlayOnce(play, this, &gPlayerAnim_link_bottle_read_end);
