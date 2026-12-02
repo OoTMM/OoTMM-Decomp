@@ -1,5 +1,6 @@
-import type { Game } from '../../../data-old/src';
+import type { Game } from '@ootmm/data';
 import { MM_AGE_REQ_ITEMS } from '../mm-age-requirements';
+
 function hasGame(x: any, g: Game) {
   return x.games === g || x.games === 'ootmm';
 }

@@ -1,4 +1,5 @@
 import { parseChecks } from './checks';
+import { emitGiCode } from './codegen-gi';
 import { parseDrawGi, parseEntrances, parseGi, parseHints, parseLinkAnimations, parseNpcs, parseRegions, parseScenes } from './common';
 import { parseFiles } from './files';
 import { parseGossips } from './gossips';
@@ -63,6 +64,7 @@ async function run() {
     emitJson('manifests/locations.json', manifestLocations),
     emitJson('manifests/entrances.json', manifestEntrances),
     emit('include/combo/data/xflags.h', `#define XFLAGS_COUNT ${xflagsCount}\n#define XFLAGS_COUNT_IDS ${xflagsCountIds}\n`),
+    emitGiCode(gi, drawGi),
   ]);
 }
 

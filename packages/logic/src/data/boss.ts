@@ -1,4 +1,4 @@
-import type { Entrance } from '../../../data-old/src';
+import type { Entrance } from '@ootmm/data';
 
 type BossMetadata = {
   readonly name: string;

@@ -1,10 +1,10 @@
-import type { Game } from '../../../data-old/src';
+import type { Game } from '@ootmm/data';
 import type { Settings, SongEventSongs } from '@ootmm/core';
 import type { World, WorldArea, ExprMap, ExprParsers } from './types';
 import type { Expr } from '../expr';
 
 import { cloneDeep, mapValues } from 'lodash-es';
-import { gameId, MACROS, WORLD, REGIONS, CHECKS, GAMES, GOSSIPS_BY_LOCATION } from '../../../data-old/src';
+import { gameId, MACROS, WORLD, REGIONS, CHECKS, GAMES, GOSSIPS_BY_LOCATION } from '@ootmm/data';
 import { Monitor, Random, SONG_EVENT_SONG_IDS } from '@ootmm/core';
 import { itemByID, ItemHelpers } from '../items';
 import { ExprParser, exprTrue, MM_TIME_SLICES } from '../expr';

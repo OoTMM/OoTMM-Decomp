@@ -1,9 +1,9 @@
-import type { Game } from '../../../data-old/src';
+import type { Game } from '@ootmm/data';
 import type { Settings } from '@ootmm/core';
 import type { Expr } from './types';
 import type { ResolvedWorldFlags } from '../world';
 
-import { gameId } from '../../../data-old/src';
+import { gameId } from '@ootmm/data';
 import { itemByID } from '../items';
 
 import {

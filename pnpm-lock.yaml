@@ -101,12 +101,6 @@ importers:
         specifier: 'catalog:'
         version: 2.9.1
 
-  packages/data-old:
-    devDependencies:
-      csv:
-        specifier: ^6.3.10
-        version: 6.6.4
-
   packages/game:
     devDependencies:
       '@ootmm/data':
@@ -115,12 +109,18 @@ importers:
 
   packages/generator:
     dependencies:
+      '@ootmm/core':
+        specifier: workspace:*
+        version: link:../core
       '@ootmm/data':
         specifier: workspace:*
         version: link:../data
       '@ootmm/game':
         specifier: workspace:*
         version: link:../game
+      '@ootmm/logic':
+        specifier: workspace:*
+        version: link:../logic
       yaz0:
         specifier: ^4.0.2
         version: 4.0.2(supports-color@7.2.0)

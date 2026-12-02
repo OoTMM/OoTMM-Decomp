@@ -9,8 +9,10 @@
   "author": "Nax",
   "license": "MIT",
   "dependencies": {
+    "@ootmm/core": "workspace:*",
     "@ootmm/data": "workspace:*",
     "@ootmm/game": "workspace:*",
+    "@ootmm/logic": "workspace:*",
     "yaz0": "^4.0.2"
   },
   "nx": {

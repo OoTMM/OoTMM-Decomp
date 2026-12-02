@@ -1,4 +1,4 @@
-import type { Entrance, Game } from '../../../data-old/src';
+import type { Entrance, Game } from '@ootmm/data';
 import type { Region } from '@ootmm/core';
 import type { Item } from '../items';
 import type { ResolvedWorldFlags } from './flags';
