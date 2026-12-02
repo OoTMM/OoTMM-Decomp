@@ -6,7 +6,7 @@
   "main": "src/index.ts",
   "scripts": {
     "setup": "cd ../../native && python3 -m venv .venv && .venv/bin/pip install -q -r requirements.txt",
-    "build": "cd ../../native && node configure.ts --data ../packages/data/dist --dist ../packages/game/dist && ninja"
+    "build": "cd ../../native && .venv/bin/python3 configure.py --data-include ../packages/data/dist/include --dist ../packages/game/dist && ninja"
   },
   "devDependencies": {
     "@ootmm/data": "workspace:*"

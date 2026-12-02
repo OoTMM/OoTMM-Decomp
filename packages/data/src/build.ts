@@ -1,12 +1,14 @@
-import { readFileSync, writeFileSync, mkdirSync } from 'fs';
+import { readFileSync } from 'fs';
 import { join } from 'path';
 import { parse as parseYaml } from 'yaml';
 import * as CSV from 'csv/sync';
 
+import { DIST_DIR, writeIfChanged } from './output';
+import { emitHeaders } from './headers';
+
+/* JSON data, in dist/data/ */
 function emit(filename: string, data: any) {
-  const dir = join(__dirname, '..', 'dist');
-  mkdirSync(dir, { recursive: true });
-  writeFileSync(join(dir, `${filename}.json`), JSON.stringify(data));
+  writeIfChanged(join(DIST_DIR, 'data', `${filename}.json`), JSON.stringify(data));
 }
 
 function loadYaml(name: string): any {
@@ -108,9 +110,13 @@ emit('data-npc', loadYaml('defs/npc.yml'));
 emit('data-regions', loadYaml('defs/regions.yml'));
 emit('data-hints', loadYaml('defs/hints.yml'));
 emit('data-entrances', loadYaml('defs/entrances.yml'));
-emit('data-gi', loadYaml('defs/gi.yml'));
+const GI = loadYaml('defs/gi.yml');
+emit('data-gi', GI);
 emit('data-drawgi', loadYaml('defs/drawgi.yml'));
 emit('data-files', DATA_FILES);
 emit('data-macros', MACROS);
 emit('data-pool', POOL);
 emit('data-hints-raw', HINTS_DATA);
+
+/* C headers, in dist/include/ */
+emitHeaders({ gi: GI });

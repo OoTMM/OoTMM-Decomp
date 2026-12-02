@@ -1,37 +1,25 @@
-import { Game } from './config';
+import type { BaseGame, BaseManifest } from '@ootmm/game';
 
 export type RandoFileSystemMetadata = {
-  loaderOffsets: {
-    file: number;
-    configs: number;
-  };
-  games: { [k in Game]: { bootproc: number, ram: number } };
-}
+  /* Where the packer patches the `loader` file */
+  loader: BaseManifest['loader'];
+  /* In the loader's GameConfig order */
+  games: BaseGame[];
+};
 
 export type RandoFile = {
   id: number;
   name: string;
-  data?: Uint8Array;
+  data: Uint8Array;
   compressed: boolean;
-  dma: { [k in Game]?: { start: number, size: number } };
-}
+};
 
 export class RandoFileSystem {
-  public files: RandoFile[];
+  public files: RandoFile[] = [];
   public meta: RandoFileSystemMetadata;
 
-  constructor() {
-    this.files = [];
-    this.meta = {
-      loaderOffsets: {
-        file: 0,
-        configs: 0,
-      },
-      games: {
-        oot: { bootproc: 0, ram: 0 },
-        mm: { bootproc: 0, ram: 0 },
-      }
-    }
+  constructor(meta: RandoFileSystemMetadata) {
+    this.meta = meta;
   }
 
   addFile(file: RandoFile) {

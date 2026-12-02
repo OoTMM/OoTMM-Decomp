@@ -1,5 +1,4 @@
 import { compressFile } from './compress';
-import { Game, GAMES } from './config';
 import { toU32Buffer } from './util';
 import { bufReadU32BE, bufWriteU32BE } from './buffer';
 import { RandoFile, RandoFileSystem } from './file-system';
@@ -79,7 +78,7 @@ class RomBuilder {
     }
 
     /* Inject the file */
-    let data = file.data!;
+    let data = file.data;
     if (file.compressed) {
       data = await compressFile(data);
       this.compressed.set(file, data);
@@ -96,20 +95,18 @@ class RomBuilder {
     const loaderOffset = this.offsets.get(loaderFile)!;
 
     const data = [];
-    for (const game of GAMES) {
-      const bootFile = this.resolveFile(`${game}/boot`);
-      const ram = this.fileSystem.meta.games[game].ram;
+    for (const game of this.fileSystem.meta.games) {
+      const bootFile = this.resolveFile(game.boot);
       const rom = this.offsets.get(bootFile)!;
-      const size = bootFile.data!.length;
-      const entrypoint = this.fileSystem.meta.games[game].bootproc;
-      data.push(ram, rom, size, entrypoint);
+      const size = bootFile.data.length;
+      data.push(game.ram, rom, size, game.entrypoint);
 
-      if (ram & 0xf || size & 0xf || rom & 0xf) {
-        throw new Error(`Game DMA: ${game} Invalid alignment`);
+      if (game.ram & 0xf || size & 0xf || rom & 0xf) {
+        throw new Error(`Game DMA: ${game.name} Invalid alignment`);
       }
     }
     const configBlock = toU32Buffer(data);
-    this.rom.set(configBlock, loaderOffset + this.fileSystem.meta.loaderOffsets.configs);
+    this.rom.set(configBlock, loaderOffset + this.fileSystem.meta.loader.gameConfigsOffset);
   }
 
   private injectFileTable() {
@@ -119,7 +116,7 @@ class RomBuilder {
     for (let i = 0; i < filesSorted.length; ++i) {
       const f = filesSorted[i];
       let flags = 0;
-      let data = f.data!;
+      let data = f.data;
       if (f.compressed) {
         flags |= 1;
         data = this.compressed.get(f)!;
@@ -139,36 +136,11 @@ class RomBuilder {
     /* Patch the loader */
     const loaderFile = this.resolveFile('loader');
     const loaderOffset = this.offsets.get(loaderFile)!;
-    bufWriteU32BE(this.rom, loaderOffset + this.fileSystem.meta.loaderOffsets.file, fileTableOffset);
-    bufWriteU32BE(this.rom, loaderOffset + this.fileSystem.meta.loaderOffsets.file + 4, filesSorted.length);
-  }
-
-  private makeDmaTable(game: Game, id: number) {
-    const files = Array.from(this.fileSystem.files.filter((f) => f.dma[game])).sort((a, b) => a.dma[game]!.start - b.dma[game]!.start);
-    const dmaTable = new Uint8Array(files.length * 4 * 3 + 4);
-
-    bufWriteU32BE(dmaTable, 0, files.length);
-    for (let i = 0; i < files.length; ++i) {
-      const f = files[i];
-      const dma = f.dma[game]!;
-      bufWriteU32BE(dmaTable, i * 12 + 4, dma.start);
-      bufWriteU32BE(dmaTable, i * 12 + 8, dma.size);
-      bufWriteU32BE(dmaTable, i * 12 + 12, f.id);
-    }
-
-    /* Inject the DMA table in the files */
-    this.fileSystem.addFile({ id, name: `${game}/dmadata`, data: dmaTable, dma: {}, compressed: false });
-  }
-
-  private makeDmaTables() {
-    this.makeDmaTable('oot', 2);
-    this.makeDmaTable('mm', 3);
+    bufWriteU32BE(this.rom, loaderOffset + this.fileSystem.meta.loader.fileConfigOffset, fileTableOffset);
+    bufWriteU32BE(this.rom, loaderOffset + this.fileSystem.meta.loader.fileConfigOffset + 4, filesSorted.length);
   }
 
   async build() {
-    /* Build the DMA tables */
-    this.makeDmaTables();
-
     /* We need to inject the makerom and loader first */
     await this.inject('makerom');
     await this.inject('loader');
