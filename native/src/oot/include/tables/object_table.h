@@ -189,10 +189,6 @@
 /* 0x00B3 */ DEFINE_OBJECT(object_nb, OBJECT_NB)
 /* 0x00B4 */ DEFINE_OBJECT(object_mo, OBJECT_MO)
 /* 0x00B5 */ DEFINE_OBJECT(object_sb, OBJECT_SB)
-/* 0x00B6 */ DEFINE_OBJECT(object_gi_melody, OBJECT_GI_MELODY)
-/* 0x00B7 */ DEFINE_OBJECT(object_gi_heart, OBJECT_GI_HEART)
-/* 0x00B8 */ DEFINE_OBJECT(object_gi_compass, OBJECT_GI_COMPASS)
-/* 0x00B9 */ DEFINE_OBJECT(object_gi_bosskey, OBJECT_GI_BOSSKEY)
 /* 0x00BA */ DEFINE_OBJECT(object_gi_medal, OBJECT_GI_MEDAL)
 /* 0x00BB */ DEFINE_OBJECT(object_gi_nuts, OBJECT_GI_NUTS)
 /* 0x00BC */ DEFINE_OBJECT(object_sa, OBJECT_SA)
@@ -409,4 +405,5 @@
 /* 0x018F */ DEFINE_OBJECT(object_ouke_haka, OBJECT_OUKE_HAKA)
 /* 0x0190 */ DEFINE_OBJECT(object_timeblock, OBJECT_TIMEBLOCK)
 /* 0x0191 */ DEFINE_OBJECT(object_zl4, OBJECT_ZL4)
-DEFINE_OBJECT(object_gi_nutsmask, OBJECT_GI_NUTSMASK)
+
+#include "combo/object_table.h"

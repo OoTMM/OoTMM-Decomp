@@ -5679,38 +5679,6 @@ beginseg
 endseg
 
 beginseg
-    name "object_gi_melody"
-    compress
-    romalign 0x1000
-    number 6
-    include "$(BUILD_DIR)/assets/objects/object_gi_melody/object_gi_melody.o"
-endseg
-
-beginseg
-    name "object_gi_heart"
-    compress
-    romalign 0x1000
-    number 6
-    include "$(BUILD_DIR)/assets/objects/object_gi_heart/object_gi_heart.o"
-endseg
-
-beginseg
-    name "object_gi_compass"
-    compress
-    romalign 0x1000
-    number 6
-    include "$(BUILD_DIR)/assets/objects/object_gi_compass/object_gi_compass.o"
-endseg
-
-beginseg
-    name "object_gi_bosskey"
-    compress
-    romalign 0x1000
-    number 6
-    include "$(BUILD_DIR)/assets/objects/object_gi_bosskey/object_gi_bosskey.o"
-endseg
-
-beginseg
     name "object_gi_nuts"
     compress
     romalign 0x1000
@@ -7374,13 +7342,7 @@ beginseg
     include "$(BUILD_DIR)/assets/objects/object_meganeana_obj/object_meganeana_obj.o"
 endseg
 
-beginseg
-    name "object_gi_nutsmask"
-    compress
-    romalign 0x1000
-    number 6
-    include "$(BUILD_DIR)/assets/objects/object_gi_nutsmask/object_gi_nutsmask.o"
-endseg
+#include "gi_objects.inc"
 
 beginseg
     name "object_stk2"

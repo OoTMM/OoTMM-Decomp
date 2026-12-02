@@ -3,7 +3,7 @@
 Prepares what the native build needs from the original ROMs. Run once (and
 again when the extraction changes), before configure.py.
 
-    setup.py --oot-rom <z64> --mm-rom <z64> [--game oot|mm] [--jobs N]
+    setup.py --oot-rom <z64> --mm-rom <z64> [--game oot|mm] [--jobs N] [--force]
 
 For each game, builds its ZAPD then runs its extraction scripts
 (tools/<game>/extract/) into extracted/<game>/: decompressed ROM, ROM files,
@@ -47,7 +47,7 @@ class GameSetup:
         return self.tools / 'ZAPD/ZAPD.out'
 
 
-def oot_steps(game: GameSetup, rom: Path, jobs: int) -> list[Step]:
+def oot_steps(game: GameSetup, rom: Path, jobs: int, force: bool) -> list[Step]:
     version = 'ntsc-1.0'
     out = game.out
     return [
@@ -55,12 +55,12 @@ def oot_steps(game: GameSetup, rom: Path, jobs: int) -> list[Step]:
         Step('Extracting the ROM files', 'extract_baserom.py', [f'{out}/baserom-decompressed.z64', f'{out}/baserom', '-v', version]),
         Step('Extracting incbins', 'extract_incbins.py', [f'{out}/baserom', f'{out}/incbin', '-v', version]),
         Step('Extracting text', 'extract_text.py', [f'{out}/baserom', f'{out}/text', '-v', version]),
-        Step('Extracting assets', 'extract_assets.py', [f'{out}/baserom', f'{out}/assets', '-v', version, f'-j{jobs}', '--zapd', str(game.zapd)]),
+        Step('Extracting assets', 'extract_assets.py', [f'{out}/baserom', f'{out}/assets', '-v', version, f'-j{jobs}', '--zapd', str(game.zapd), *FORCE[force]]),
         Step('Extracting audio', 'extract_audio.py', ['-b', f'{out}/baserom', '-o', str(out), '-v', version, '--read-xml']),
     ]
 
 
-def mm_steps(game: GameSetup, rom: Path, jobs: int) -> list[Step]:
+def mm_steps(game: GameSetup, rom: Path, jobs: int, force: bool) -> list[Step]:
     version = 'n64-us'
     out = game.out
     return [
@@ -68,13 +68,16 @@ def mm_steps(game: GameSetup, rom: Path, jobs: int) -> list[Step]:
         Step('Extracting the ROM files', 'extract_baserom.py', [f'{out}/baserom-decompressed.z64', f'{out}/baserom', '-v', version]),
         Step('Extracting incbins', 'extract_incbins.py', [f'{out}/baserom', f'{out}/incbin', '-v', version]),
         Step('Extracting archives', 'extract_yars.py', [f'{out}/baserom', '-v', version]),
-        Step('Extracting assets', 'extract_assets.py', [f'{out}/baserom', f'{out}/assets', f'-j{jobs}', '-Z', 'Wno-hardcoded-pointer', '-v', version, '--zapd', str(game.zapd)]),
+        Step('Extracting assets', 'extract_assets.py', [f'{out}/baserom', f'{out}/assets', f'-j{jobs}', '-Z', 'Wno-hardcoded-pointer', '-v', version, '--zapd', str(game.zapd), *FORCE[force]]),
         Step('Extracting text', 'extract_text.py', [f'{out}/baserom', f'{out}/text', '-v', version]),
         Step('Extracting audio', 'extract_audio.py', ['-o', str(out), '-v', version, '--read-xml']),
         # Code and data that aren't decompiled yet
         Step('Disassembling', 'disasm/disasm.py', [f'{out}/baserom', '-j', str(jobs), '--reg-names=o32', '--asm-out', f'{out}/asm', '--data-out', f'{out}/data']),
     ]
 
+
+# The asset extraction only re-extracts XMLs that changed, unless forced
+FORCE = {False: [], True: ['-f']}
 
 GAMES = {
     'oot': oot_steps,
@@ -101,7 +104,7 @@ def build_sampleconv() -> None:
     run(['cc', '-Wall', '-Wextra', '-O3', *sources, '-lm', '-o', str(SAMPLECONV)], cwd=ROOT)
 
 
-def setup_game(name: str, rom: Path, jobs: int) -> None:
+def setup_game(name: str, rom: Path, jobs: int, force: bool) -> None:
     game = GameSetup(name=name, src=ROOT / 'src' / name, tools=ROOT / 'tools' / name, out=ROOT / 'extracted' / name)
     if not rom.is_file():
         raise SystemExit(f'{name}: ROM not found: {rom}')
@@ -111,7 +114,7 @@ def setup_game(name: str, rom: Path, jobs: int) -> None:
 
     game.out.mkdir(parents=True, exist_ok=True)
     env = {**os.environ, 'SAMPLECONV': str(SAMPLECONV)}
-    for step in GAMES[name](game, rom.resolve(), jobs):
+    for step in GAMES[name](game, rom.resolve(), jobs, force):
         print(f'[{name}] {step.description}', flush=True)
         run([sys.executable, str(game.tools / 'extract' / step.script), *step.args], cwd=game.src, env=env)
 
@@ -122,12 +125,14 @@ def main() -> None:
     parser.add_argument('--mm-rom', type=Path, required=True, help="Majora's Mask (N64, US)")
     parser.add_argument('--game', choices=GAMES.keys(), action='append', help='Only set up these games (default: all)')
     parser.add_argument('-j', '--jobs', type=int, default=os.cpu_count() or 1)
+    parser.add_argument('-f', '--force', action='store_true',
+                        help='Re-extract every asset, not just the ones whose XML changed (e.g. after renaming a symbol other files reference)')
     args = parser.parse_args()
 
     roms = {'oot': args.oot_rom, 'mm': args.mm_rom}
     build_sampleconv()
     for name in args.game or GAMES.keys():
-        setup_game(name, roms[name], args.jobs)
+        setup_game(name, roms[name], args.jobs, args.force)
     print('Setup done')
 
 

@@ -6,10 +6,10 @@
  *    - Argument 1: Enum value for this object
  *
  * DEFINE_OBJECT_UNSET and DEFINE_OBJECT_EMPTY are needed to define empty entries from the original game
- * 
+ *
  * DEFINE_OBJECT_UNSET is used to declare a placeholder enum value which maps to an entry with zeroes in `gObjectTable`
  *    - Argument 0: Enum value for this object
- * 
+ *
  * DEFINE_OBJECT_EMPTY is used to declare a placeholder enum value which maps to a zero-size entry in `gObjectTable`, with no corresponding segment in the rom.
  *    - Argument 0: Name of the object segment in spec
  *    - Argument 1: Enum value for this object
@@ -157,10 +157,6 @@
 /* 0x08C */ DEFINE_OBJECT_UNSET(OBJECT_UNSET_8C)
 /* 0x08D */ DEFINE_OBJECT_UNSET(OBJECT_UNSET_8D)
 /* 0x08E */ DEFINE_OBJECT(object_sb, OBJECT_SB)
-/* 0x08F */ DEFINE_OBJECT(object_gi_melody, OBJECT_GI_MELODY)
-/* 0x090 */ DEFINE_OBJECT(object_gi_heart, OBJECT_GI_HEART)
-/* 0x091 */ DEFINE_OBJECT(object_gi_compass, OBJECT_GI_COMPASS)
-/* 0x092 */ DEFINE_OBJECT(object_gi_bosskey, OBJECT_GI_BOSSKEY)
 /* 0x093 */ DEFINE_OBJECT_UNSET(OBJECT_UNSET_93)
 /* 0x094 */ DEFINE_OBJECT(object_gi_nuts, OBJECT_GI_NUTS)
 /* 0x095 */ DEFINE_OBJECT_UNSET(OBJECT_UNSET_95)
@@ -459,7 +455,6 @@
 /* 0x1BA */ DEFINE_OBJECT(object_hana, OBJECT_HANA)
 /* 0x1BB */ DEFINE_OBJECT(object_boss_hakugin, OBJECT_BOSS_HAKUGIN)
 /* 0x1BC */ DEFINE_OBJECT(object_meganeana_obj, OBJECT_MEGANEANA_OBJ)
-/* 0x1BD */ DEFINE_OBJECT(object_gi_nutsmask, OBJECT_GI_NUTSMASK)
 /* 0x1BE */ DEFINE_OBJECT(object_stk2, OBJECT_STK2)
 /* 0x1BF */ DEFINE_OBJECT(object_spot11_obj, OBJECT_SPOT11_OBJ)
 /* 0x1C0 */ DEFINE_OBJECT(object_danpei_object, OBJECT_DANPEI_OBJECT)
@@ -657,3 +652,5 @@
 /* 0x280 */ DEFINE_OBJECT(object_fusen, OBJECT_FUSEN)
 /* 0x281 */ DEFINE_OBJECT(object_ending_obj, OBJECT_ENDING_OBJ)
 /* 0x282 */ DEFINE_OBJECT(object_gi_mask13, OBJECT_GI_MASK13)
+
+#include "combo/object_table.h"

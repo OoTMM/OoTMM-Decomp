@@ -26,7 +26,8 @@ class SpecOutputs:
 def configure_spec(n: NinjaWriter, game: Game, tools: HostTools) -> SpecOutputs:
     # Preprocessed now rather than at build time: configure needs the object
     # list to generate the build edges.
-    text = run_cpp([*game.flags.cpp, f'-I{game.src}', join(game.src, 'spec/spec')]).replace('$(BUILD_DIR)', game.out)
+    # -Ispec: fragments shared by both games (native/spec)
+    text = run_cpp([*game.flags.cpp, f'-I{game.src}', '-Ispec', join(game.src, 'spec/spec')]).replace('$(BUILD_DIR)', game.out)
     segments = _adapt_segments(game, parse_spec(text))
 
     spec = join(game.out, 'spec')
@@ -46,7 +47,7 @@ def configure_spec(n: NinjaWriter, game: Game, tools: HostTools) -> SpecOutputs:
         spec=spec,
         ldscript=ldscript,
         extra_ldscripts=extra_ldscripts,
-        regen_deps=walk(join(game.src, 'spec'), lambda _: True),
+        regen_deps=[*walk(join(game.src, 'spec'), lambda _: True), *walk('spec', lambda _: True)],
     )
 
 
