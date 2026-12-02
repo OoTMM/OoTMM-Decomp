@@ -1202,7 +1202,7 @@ void EnTest3_PostLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList1, Gfx** dL
     } else if (limbIndex == KAFEI_LIMB_TORSO) {
         if (D_80A41D60 || CHECK_WEEKEVENTREG(WEEKEVENTREG_RECEIVED_PENDANT_OF_MEMORIES) ||
             (INV_CONTENT(ITEM_PENDANT_OF_MEMORIES) == ITEM_PENDANT_OF_MEMORIES) ||
-            (this->player.getItemDrawIdPlusOne - 1 == GID_PENDANT_OF_MEMORIES)) {
+            (this->player.drawGetItem == GI_MM_PENDANT_OF_MEMORIES)) {
             D_80A41D60 = true;
         } else {
             OPEN_DISPS(play->state.gfxCtx);
@@ -1285,7 +1285,7 @@ void EnTest3_Draw(Actor* thisx, PlayState* play2) {
     if (this->player.invincibilityTimer > 0) {
         POLY_OPA_DISP = Play_SetFog(play, POLY_OPA_DISP);
     }
-    if ((this->player.getItemDrawIdPlusOne - 1) != GID_NONE) {
+    if (this->player.drawGetItem != GI_NONE) {
         Player_DrawGetItem(play, &this->player);
     }
     CLOSE_DISPS(play->state.gfxCtx);

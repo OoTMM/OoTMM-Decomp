@@ -2563,8 +2563,7 @@ GetItemEntry sGetItemTable[GI_MAX - 1] = {
 
 // Player_UpdateCurrentGetItemDrawId?
 void func_8082ECE0(Player* this) {
-    GetItemEntry* giEntry = &sGetItemTable[this->getItemId - 1];
-    this->getItemDrawIdPlusOne = giEntry->gid;
+    this->drawGetItem = this->getItemId;
 }
 
 typedef enum FidgetType {
@@ -13213,7 +13212,7 @@ void Player_Draw(Actor* thisx, PlayState* play) {
             gSPDisplayList(POLY_XLU_DISP++, gEffIceFragment3DL);
         }
 
-        if (this->getItemDrawIdPlusOne > GID_NONE + 1) {
+        if (this->drawGetItem != GI_NONE) {
             Player_DrawGetItem(play, this);
         }
 
@@ -13601,7 +13600,7 @@ void func_808481CC(PlayState* play, Player* this, f32 arg2) {
 }
 
 void func_80848250(PlayState* play, Player* this) {
-    this->getItemDrawIdPlusOne = GID_NONE + 1;
+    this->drawGetItem = GI_NONE;
     this->stateFlags1 &= ~(PLAYER_STATE1_400 | PLAYER_STATE1_CARRYING_ACTOR);
     this->getItemId = GI_NONE;
     Camera_SetFinishedFlag(Play_GetCamera(play, CAM_ID_MAIN));
@@ -17536,10 +17535,10 @@ void Player_Action_65(Player* this, PlayState* play) {
             if (Player_GetItem(play, this) && (this->av2.actionVar2 == 1)) {
                 Player_SetModels(this, Player_ActionToModelGroup(this, this->itemAction));
 
-                if ((this->getItemDrawIdPlusOne == GID_REMAINS_ODOLWA + 1) ||
-                    (this->getItemDrawIdPlusOne == GID_REMAINS_GOHT + 1) ||
-                    (this->getItemDrawIdPlusOne == GID_REMAINS_GYORG + 1) ||
-                    (this->getItemDrawIdPlusOne == GID_REMAINS_TWINMOLD + 1)) {
+                if ((this->drawGetItem == GI_MM_REMAINS_ODOLWA) ||
+                    (this->drawGetItem == GI_MM_REMAINS_GOHT) ||
+                    (this->drawGetItem == GI_MM_REMAINS_GYORG) ||
+                    (this->drawGetItem == GI_MM_REMAINS_TWINMOLD)) {
                     Player_StopCutscene(this);
                     func_80848250(play, this);
                     this->stateFlags1 &= ~PLAYER_STATE1_20000000;
@@ -17954,7 +17953,7 @@ void Player_Action_ExchangeItem(Player* this, PlayState* play) {
             Actor* talkActor = this->talkActor;
 
             Player_StopCutscene(this);
-            this->getItemDrawIdPlusOne = GID_NONE + 1;
+            this->drawGetItem = GI_NONE;
 
             if ((talkActor->textId != 0) && (talkActor->textId != 0xFFFF)) {
                 this->actor.flags |= ACTOR_FLAG_TALK;
@@ -17964,7 +17963,7 @@ void Player_Action_ExchangeItem(Player* this, PlayState* play) {
             GetItemEntry* giEntry = &sGetItemTable[D_8085D1A4[this->exchangeItemAction] - 1];
 
             if (Player_BottleFromIA(this, this->itemAction) <= PLAYER_BOTTLE_NONE) {
-                this->getItemDrawIdPlusOne = ABS_ALT(giEntry->gid);
+                this->drawGetItem = D_8085D1A4[this->exchangeItemAction];
             }
 
             if (this->av2.actionVar2 == 0) {
@@ -17975,7 +17974,7 @@ void Player_Action_ExchangeItem(Player* this, PlayState* play) {
                 this->av2.actionVar2 = 1;
             } else if (Message_GetState(&play->msgCtx) == TEXT_STATE_CLOSING) {
                 Player_StopCutscene(this);
-                this->getItemDrawIdPlusOne = GID_NONE + 1;
+                this->drawGetItem = GI_NONE;
                 this->actor.flags &= ~ACTOR_FLAG_TALK;
                 func_80839E74(this, play);
                 this->textboxBtnCooldownTimer = 10;
@@ -20416,7 +20415,7 @@ void Player_CsAction_3(PlayState* play, Player* this, CsCmdActorCue* cue) {
 void Player_CsAction_4(PlayState* play, Player* this, CsCmdActorCue* cue) {
     PlayerAnimation_Update(play, &this->skelAnime);
     if ((this->actor.id == ACTOR_EN_TEST3) && Animation_OnFrame(&this->skelAnime, 20.0f)) {
-        this->getItemDrawIdPlusOne = GID_MASK_SUN + 1;
+        this->drawGetItem = GI_NONE;
         Message_BombersNotebookQueueEvent(play, BOMBERS_NOTEBOOK_EVENT_ESCAPED_SAKONS_HIDEOUT);
         Audio_PlayFanfare(NA_BGM_GET_NEW_MASK);
     }
@@ -20785,10 +20784,10 @@ void Player_CsAction_41(PlayState* play, Player* this, CsCmdActorCue* cue) {
         if (this->av2.actionVar2 == 0) {
             if ((Message_GetState(&play->msgCtx) == TEXT_STATE_CLOSING) ||
                 (Message_GetState(&play->msgCtx) == TEXT_STATE_NONE)) {
-                this->getItemDrawIdPlusOne = GID_NONE + 1;
+                this->drawGetItem = GI_NONE;
                 this->av2.actionVar2 = -1;
             } else {
-                this->getItemDrawIdPlusOne = GID_PENDANT_OF_MEMORIES + 1;
+                this->drawGetItem = GI_MM_PENDANT_OF_MEMORIES;
             }
         } else if (this->av2.actionVar2 < 0) {
             if (Actor_HasParent(&this->actor, play)) {
@@ -21211,7 +21210,7 @@ PlayerItemAction func_8085B854(PlayState* play, Player* this, ItemId itemId) {
     this->itemAction = itemAction;
     Player_Anim_PlayOnce(play, this, &gPlayerAnim_link_normal_give_other);
     this->stateFlags1 |= (PLAYER_STATE1_TALKING | PLAYER_STATE1_20000000);
-    this->getItemDrawIdPlusOne = GID_NONE + 1;
+    this->drawGetItem = GI_NONE;
     this->exchangeItemAction = itemAction;
 
     return itemAction;

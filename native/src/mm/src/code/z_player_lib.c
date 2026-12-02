@@ -43,6 +43,8 @@
 // Assets for other actors
 #include "overlays/actors/ovl_En_Arrow/z_en_arrow.h"
 
+#include <combo/drawgi.h>
+
 typedef struct {
     /* 0x00 */ Vec3f unk_00;
     /* 0x0C */ Vec3f unk_0C;
@@ -2790,8 +2792,28 @@ void func_8012669C(PlayState* play, Player* player, Vec3f* arg2, Vec3f* arg3) {
     }
 }
 
-void Player_DrawGetItemImpl(PlayState* play, Player* player, Vec3f* refPos, s32 drawIdPlusOne) {
+void Player_DrawGetItem(PlayState* play, Player* player) {
+    Vec3f refPos;
     f32 sp34;
+
+    if ((player->actor.id == ACTOR_EN_TEST3) ||
+        ((player->transformation == PLAYER_FORM_DEKU) && (player->stateFlags1 & PLAYER_STATE1_400))) {
+        refPos.x = player->actor.world.pos.x;
+        refPos.z = player->actor.world.pos.z;
+        if (player->actor.id == ACTOR_EN_TEST3) {
+            if (player->stateFlags1 & PLAYER_STATE1_400) {
+                refPos.y = player->actor.world.pos.y + 30.0f;
+            } else {
+                refPos.x = player->bodyPartsPos[PLAYER_BODYPART_LEFT_HAND].x;
+                refPos.y = player->bodyPartsPos[PLAYER_BODYPART_LEFT_HAND].y - 6.0f;
+                refPos.z = player->bodyPartsPos[PLAYER_BODYPART_LEFT_HAND].z;
+            }
+        } else {
+            refPos.y = player->actor.world.pos.y + 28.0f;
+        }
+    } else {
+        Math_Vec3f_Copy(&refPos, &sPlayerGetItemRefPos);
+    }
 
     if (player->stateFlags3 & PLAYER_STATE3_4000000) {
         sp34 = 6.0f;
@@ -2799,50 +2821,11 @@ void Player_DrawGetItemImpl(PlayState* play, Player* player, Vec3f* refPos, s32 
         sp34 = 14.0f;
     }
 
-    OPEN_DISPS(play->state.gfxCtx);
-
-    gSegments[0x06] = OS_K0_TO_PHYSICAL(player->giObjectSegment);
-
-    gSPSegment(POLY_OPA_DISP++, 0x06, player->giObjectSegment);
-    gSPSegment(POLY_XLU_DISP++, 0x06, player->giObjectSegment);
-
-    Matrix_Translate((Math_SinS(player->actor.shape.rot.y) * 3.3f) + refPos->x, refPos->y + sp34,
-                     (Math_CosS(player->actor.shape.rot.y) * 3.3f) + refPos->z, MTXMODE_NEW);
+    Matrix_Translate((Math_SinS(player->actor.shape.rot.y) * 3.3f) + refPos.x, refPos.y + sp34,
+                     (Math_CosS(player->actor.shape.rot.y) * 3.3f) + refPos.z, MTXMODE_NEW);
     Matrix_RotateZYX(0, (play->gameplayFrames * 1000), 0, MTXMODE_APPLY);
     Matrix_Scale(0.2f, 0.2f, 0.2f, MTXMODE_APPLY);
-    GetItem_Draw(play, drawIdPlusOne - 1);
-
-    CLOSE_DISPS(play->state.gfxCtx);
-}
-
-void Player_DrawGetItem(PlayState* play, Player* player) {
-    if (!player->giObjectLoading || (osRecvMesg(&player->giObjectLoadQueue, NULL, OS_MESG_NOBLOCK) == 0)) {
-        Vec3f refPos;
-        s32 drawIdPlusOne;
-
-        player->giObjectLoading = false;
-        if ((player->actor.id == ACTOR_EN_TEST3) ||
-            ((player->transformation == PLAYER_FORM_DEKU) && (player->stateFlags1 & PLAYER_STATE1_400))) {
-            refPos.x = player->actor.world.pos.x;
-            refPos.z = player->actor.world.pos.z;
-            if (player->actor.id == ACTOR_EN_TEST3) {
-                if (player->stateFlags1 & PLAYER_STATE1_400) {
-                    refPos.y = player->actor.world.pos.y + 30.0f;
-                } else {
-                    refPos.x = player->bodyPartsPos[PLAYER_BODYPART_LEFT_HAND].x;
-                    refPos.y = player->bodyPartsPos[PLAYER_BODYPART_LEFT_HAND].y - 6.0f;
-                    refPos.z = player->bodyPartsPos[PLAYER_BODYPART_LEFT_HAND].z;
-                }
-            } else {
-                refPos.y = player->actor.world.pos.y + 28.0f;
-            }
-        } else {
-            Math_Vec3f_Copy(&refPos, &sPlayerGetItemRefPos);
-        }
-
-        drawIdPlusOne = ABS_ALT(player->getItemDrawIdPlusOne);
-        Player_DrawGetItemImpl(play, player, &refPos, drawIdPlusOne);
-    }
+    GetItem_DrawGi(play, player->drawGetItem);
 }
 
 void func_80126AB4(Player* player, Vec3f** arg1) {
@@ -3739,9 +3722,9 @@ void Player_PostLimbDrawGameplay(PlayState* play, s32 limbIndex, Gfx** dList1, G
                     func_80126B8C(play, player);
                 }
             }
-            if ((player->getItemDrawIdPlusOne != (GID_NONE + 1)) ||
+            if ((player->drawGetItem != GI_NONE) ||
                 ((func_800B7118(player) == 0) && (heldActor != NULL))) {
-                if (!(player->stateFlags1 & PLAYER_STATE1_400) && (player->getItemDrawIdPlusOne != (GID_NONE + 1)) &&
+                if (!(player->stateFlags1 & PLAYER_STATE1_400) && (player->drawGetItem != GI_NONE) &&
                     (player->exchangeItemAction != PLAYER_IA_NONE)) {
                     Math_Vec3f_Copy(&sPlayerGetItemRefPos, &player->leftHandWorld.pos);
                 } else {
@@ -3753,7 +3736,7 @@ void Player_PostLimbDrawGameplay(PlayState* play, s32 limbIndex, Gfx** dList1, G
                         (player->bodyPartsPos[PLAYER_BODYPART_RIGHT_HAND].z + player->leftHandWorld.pos.z) * 0.5f;
                 }
 
-                if (player->getItemDrawIdPlusOne == (GID_NONE + 1)) {
+                if (player->drawGetItem == GI_NONE) {
                     Math_Vec3f_Copy(&heldActor->world.pos, &sPlayerGetItemRefPos);
                 }
             }
