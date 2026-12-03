@@ -1868,7 +1868,9 @@ s32 Actor_OfferGetItem(Actor* actor, PlayState* play, s32 getItemId, f32 xzRange
                 s32 absYawDiff = ABS(yawDiff);
 
                 if ((getItemId != GI_NONE) || (player->getItemDirection < absYawDiff)) {
+                    memset(&player->itemQ, 0, sizeof(ItemQuery));
                     player->getItemId = getItemId;
+                    player->itemQ.gi = getItemId;
                     player->interactRangeActor = actor;
                     player->getItemDirection = absYawDiff;
                     return true;

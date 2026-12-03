@@ -9,6 +9,7 @@
 #include "z64interface.h"
 #include "z64item.h"
 #include "z64light.h"
+#include <combo/item.h>
 
 struct Player;
 struct PlayState;
@@ -1177,6 +1178,7 @@ typedef struct Player {
     /* 0x380 */ Actor* doorActor;
     /* 0x384 */ s16 getItemId; // GetItemId enum
     /* 0x386 */ u16 getItemDirection;
+                ItemQuery itemQ;
     /* 0x388 */ Actor* interactRangeActor;
     /* 0x38C */ s8 mountSide;
     /* 0x390 */ Actor* rideActor;

@@ -7,6 +7,7 @@
 #include "attributes.h"
 #include "sys_cfb.h"
 #include "libu64/loadfragment.h"
+#include <string.h>
 
 // Variables are put before most headers as a hacky way to bypass bss reordering
 FaultClient sActorFaultClient; // 2 funcs
@@ -2227,7 +2228,9 @@ s32 Actor_OfferGetItem(Actor* actor, PlayState* play, GetItemId getItemId, f32 x
                 s32 absYawDiff = ABS_ALT(yawDiff);
 
                 if ((getItemId != GI_NONE) || (player->getItemDirection < absYawDiff)) {
+                    memset(&player->itemQ, 0, sizeof(ItemQuery));
                     player->getItemId = getItemId;
+                    player->itemQ.gi = getItemId;
                     player->interactRangeActor = actor;
                     player->getItemDirection = absYawDiff;
 
