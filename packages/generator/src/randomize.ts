@@ -429,7 +429,7 @@ function applyLogicChecks(settings: Settings, fs: RandoFileSystem, logic: LogicR
 
   /* Inject the file */
   fs.addFile({
-    id: 0x5,
+    id: 0x04,
     name: 'combo/checks',
     data: padBuffer16(buffer),
     compressed: false,
