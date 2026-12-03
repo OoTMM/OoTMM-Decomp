@@ -45,13 +45,18 @@
 - { id: OOT_TUNIC_ZORA, draw: TUNIC_ZORA, name: "the <C1>Zora Tunic" }
 - { id: OOT_BOOTS_IRON, draw: BOOTS_IRON, name: "the <C1>Iron Boots" }
 - { id: OOT_BOOTS_HOVER, draw: BOOTS_HOVER, name: "the <C1>Hover Boots" }
+- { id: OOT_QUIVER2, name: "the <C1>Big Quiver" }
+- { id: OOT_QUIVER3, name: "the <C1>Biggest Quiver" }
 - { id: OOT_BOMB_BAG, draw: BOMB_BAG_20, name: "the <C1>Bomb Bag" }
+- { id: OOT_BOMB_BAG2, name: "the <C1>Big Bomb Bag" }
+- { id: OOT_BOMB_BAG3, name: "the <C1>Biggest Bomb Bag" }
 - { id: OOT_SILVER_GAUNTLETS, draw: SILVER_GAUNTLETS, name: "the <C1>Silver Gauntlets" }
 - { id: OOT_GOLDEN_GAUNTLETS, draw: GOLD_GAUNTLETS, name: "the <C1>Golden Gauntlets" }
 - { id: OOT_SCALE_SILVER, draw: SCALE_SILVER, name: "the <C1>Silver Scale" }
 - { id: OOT_SCALE_GOLDEN, draw: SCALE_GOLDEN, name: "the <C1>Golden Scale" }
 - { id: OOT_STONE_OF_AGONY, draw: STONE_OF_AGONY, name: "the <C1>Stone of Agony" }
 - { id: OOT_GERUDO_CARD, draw: GERUDOS_CARD, name: "the <C1>Gerudo's Card" }
+- { id: OOT_OCARINA_FAIRY, name: "the <C1>Fairy Ocarina" }
 - { id: OOT_DEKU_SEEDS_5, draw: DEKU_SEEDS, name: "<C0>5 Deku Seeds" }
 - { id: OOT_HEART_CONTAINER, draw: HEART_CONTAINER, name: "a <C0>Heart Container" }
 - { id: OOT_HEART_PIECE, draw: HEART_PIECE, name: "a <C0>Piece of Heart" }
@@ -62,6 +67,7 @@
 - { id: OOT_MAGIC_JAR_SMALL, draw: MAGIC_JAR_SMALL, name: "a <C0>Small Magic Jar" }
 - { id: OOT_MAGIC_JAR_LARGE, draw: MAGIC_JAR_LARGE, name: "a <C0>Large Magic Jar" }
 - { id: OOT_WALLET2, draw: WALLET_ADULT, name: "the <C1>Adult's Wallet" }
+- { id: OOT_WALLET3, name: "the <C1>Giant's Wallet" }
 - { id: OOT_WEIRD_EGG, draw: EGG, name: "the <C1>Weird Egg" }
 - { id: OOT_RECOVERY_HEART, draw: RECOVERY_HEART, name: "a <C0>Recovery Heart" }
 - { id: OOT_ARROWS_5, draw: ARROWS_5, name: "<C0>5 Arrows" }
@@ -81,9 +87,16 @@
 - { id: OOT_SWORD_BIGGORON, draw: SWORD_BIGGORON, name: "<C1>Biggoron's Sword" }
 - { id: OOT_ARROW_FIRE, draw: ARROW_FIRE, name: "the <C1>Fire Arrow" }
 - { id: OOT_ARROW_ICE, draw: ARROW_ICE, name: "the <C1>Ice Arrow" }
+- { id: OOT_ARROW_LIGHT, name: "the <C1>Light Arrow" }
+- { id: OOT_GS_TOKEN, name: "a <C0>Gold Skulltula Token" }
 - { id: OOT_SPELL_FIRE, draw: DINS_FIRE, name: "<C1>Din's Fire" }
 - { id: OOT_SPELL_WIND, draw: FARORES_WIND, name: "<C1>Farore's Wind" }
 - { id: OOT_SPELL_LOVE, draw: NAYRUS_LOVE, name: "<C1>Nayru's Love" }
+- { id: OOT_BULLET_BAG }
+- { id: OOT_BULLET_BAG2, name: "the <C1>Large Bullet Bag" }
+- { id: OOT_STICKS_5, name: "<C0>5 Deku Sticks" }
+- { id: OOT_STICKS_10, name: "<C0>10 Deku Sticks" }
+- { id: OOT_NUTS_5_ALT, name: "<C0>5 Deku Nuts" }
 - { id: OOT_NUTS_10, draw: DEKU_NUTS, name: "<C0>10 Deku Nuts" }
 - { id: OOT_BOMB, draw: BOMB, name: "a <C0>Bomb" }
 - { id: OOT_BOMBS_10, draw: BOMB, name: "<C0>10 Bombs" }
@@ -103,9 +116,397 @@
 - { id: OOT_TC_RUPEE_RED, draw: RUPEE_RED, name: "a <C0>Red Rupee" }
 - { id: OOT_TC_RUPEE_PURPLE, draw: RUPEE_PURPLE, name: "a <C0>Purple Rupee" }
 - { id: OOT_TC_HEART_PIECE, draw: HEART_PIECE, name: "a <C0>Piece of Heart" }
+- { id: OOT_STICK_UPGRADE2, name: "the <C1>Deku Stick Upgrade" }
+- { id: OOT_STICK_UPGRADE3, name: "the <C1>Second Deku Stick Upgrade" }
+- { id: OOT_NUT_UPGRADE2, name: "the <C1>Deku Nut Upgrade" }
+- { id: OOT_NUT_UPGRADE3, name: "the <C1>Second Deku Nut Upgrade" }
+- { id: OOT_BULLET_BAG3, name: "the <C1>Largest Bullet Bag" }
 - { id: OOT_STICK_UPGRADE, draw: DEKU_STICK, name: "the <C1>Deku Stick Capacity" }
 - { id: OOT_NUT_UPGRADE, draw: DEKU_NUTS, name: "the <C1>Deku Nut Capacity" }
+- { id: OOT_RUPEE_RAINBOW, name: "a <C0>Rainbow Rupee" }
+- { id: OOT_SONG_TP_FOREST, name: "the <C2>Minuet of Forest" }
+- { id: OOT_SONG_TP_FIRE, name: "the <C2>Bolero of Fire" }
+- { id: OOT_SONG_TP_WATER, name: "the <C2>Serenade of Water" }
+- { id: OOT_SONG_TP_SPIRIT, name: "the <C2>Requiem of Spirit" }
+- { id: OOT_SONG_TP_SHADOW, name: "the <C2>Nocturne of Shadow" }
+- { id: OOT_SONG_TP_LIGHT, name: "the <C2>Prelude of Light" }
+- { id: OOT_SONG_ZELDA, name: "<C2>Zelda's Lullaby" }
+- { id: OOT_SONG_EPONA, name: "<C2>Epona's Song" }
+- { id: OOT_SONG_SARIA, name: "<C2>Saria's Song" }
+- { id: OOT_SONG_SUN, name: "the <C2>Sun's Song" }
+- { id: OOT_SONG_TIME, name: "the <C2>Song of Time" }
+- { id: OOT_SONG_STORMS, name: "the <C2>Song of Storms" }
+- { id: OOT_SONG_EMPTINESS, name: "the <C2>Elegy of Emptiness" }
+- { id: OOT_SONG_HEALING, name: "the <C2>Song of Healing" }
+- { id: OOT_SONG_SOARING, name: "the <C2>Song of Soaring" }
+- { id: OOT_SONG_AWAKENING, name: "the <C2>Sonata of Awakening" }
+- { id: OOT_SONG_GORON, name: "the <C2>Goron Lullaby" }
+- { id: OOT_SONG_GORON_HALF, name: "the <C2>Goron Lullaby Intro" }
+- { id: OOT_SONG_ZORA, name: "the <C2>New Wave Bossa Nova" }
+- { id: OOT_SONG_ORDER, name: "the <C2>Oath to Order" }
+- { id: OOT_SONG_NOTE_TP_FOREST, name: "a <C2>Minuet of Forest Note" }
+- { id: OOT_SONG_NOTE_TP_FIRE, name: "a <C2>Bolero of Fire Note" }
+- { id: OOT_SONG_NOTE_TP_WATER, name: "a <C2>Serenade of Water Note" }
+- { id: OOT_SONG_NOTE_TP_SPIRIT, name: "a <C2>Requiem of Spirit Note" }
+- { id: OOT_SONG_NOTE_TP_SHADOW, name: "a <C2>Nocturne of Shadow Note" }
+- { id: OOT_SONG_NOTE_TP_LIGHT, name: "a <C2>Prelude of Light Note" }
+- { id: OOT_SONG_NOTE_ZELDA, name: "a <C2>Zelda's Lullaby Note" }
+- { id: OOT_SONG_NOTE_EPONA, name: "an <C2>Epona's Song Note" }
+- { id: OOT_SONG_NOTE_SARIA, name: "a <C2>Saria's Song Note" }
+- { id: OOT_SONG_NOTE_SUN, name: "a <C2>Sun's Song Note" }
+- { id: OOT_SONG_NOTE_TIME, name: "a <C2>Song of Time Note" }
+- { id: OOT_SONG_NOTE_STORMS, name: "a <C2>Song of Storms Note" }
+- { id: OOT_SONG_NOTE_EMPTINESS, name: "an <C2>Elegy of Emptiness Note" }
+- { id: OOT_SONG_NOTE_HEALING, name: "a <C2>Song of Healing Note" }
+- { id: OOT_SONG_NOTE_SOARING, name: "a <C2>Song of Soaring Note" }
+- { id: OOT_SONG_NOTE_AWAKENING, name: "a <C2>Sonata of Awakening Note" }
+- { id: OOT_SONG_NOTE_GORON, name: "a <C2>Goron Lullaby Note" }
+- { id: OOT_SONG_NOTE_ZORA, name: "a <C2>New Wave Bossa Nova Note" }
+- { id: OOT_SONG_NOTE_ORDER, name: "an <C2>Oath to Order Note" }
+- { id: OOT_SWORD_MASTER, name: "the <C1>Master Sword" }
+- { id: OOT_STONE_EMERALD, name: "the <C3>Kokiri's Emerald" }
+- { id: OOT_STONE_RUBY, name: "the <C3>Goron's Ruby" }
+- { id: OOT_STONE_SAPPHIRE, name: "the <C3>Zora's Sapphire" }
+- { id: OOT_MEDALLION_FOREST, name: "the <C3>Forest Medallion" }
+- { id: OOT_MEDALLION_FIRE, name: "the <C3>Fire Medallion" }
+- { id: OOT_MEDALLION_WATER, name: "the <C3>Water Medallion" }
+- { id: OOT_MEDALLION_SPIRIT, name: "the <C3>Spirit Medallion" }
+- { id: OOT_MEDALLION_SHADOW, name: "the <C3>Shadow Medallion" }
+- { id: OOT_MEDALLION_LIGHT, name: "the <C3>Light Medallion" }
+- { id: OOT_MAGIC_UPGRADE, name: "the <C1>Magic Upgrade" }
+- { id: OOT_MAGIC_UPGRADE2, name: "the <C1>Larger Magic Upgrade" }
+- { id: OOT_DEFENSE_UPGRADE, name: "the <C1>Defense Upgrade" }
+- { id: OOT_PROGRESSIVE_SHIELD_DEKU, name: "the <C1>Progressive Deku Shield" }
+- { id: OOT_PROGRESSIVE_SHIELD_HYLIAN, name: "the <C1>Progressive Hylian Shield" }
+- { id: OOT_SMALL_KEY_FOREST, name: "a <C0>Small Key (Forest)" }
+- { id: OOT_SMALL_KEY_FIRE, name: "a <C0>Small Key (Fire)" }
+- { id: OOT_SMALL_KEY_WATER, name: "a <C0>Small Key (Water)" }
+- { id: OOT_SMALL_KEY_SPIRIT, name: "a <C0>Small Key (Spirit)" }
+- { id: OOT_SMALL_KEY_SHADOW, name: "a <C0>Small Key (Shadow)" }
+- { id: OOT_SMALL_KEY_GANON, name: "a <C0>Small Key (Ganon)" }
+- { id: OOT_SMALL_KEY_BOTW, name: "a <C0>Small Key (Well)" }
+- { id: OOT_SMALL_KEY_GF, name: "a <C0>Small Key (Hideout)" }
+- { id: OOT_SMALL_KEY_GTG, name: "a <C0>Small Key (GTG)" }
+- { id: OOT_BOSS_KEY_FOREST, name: "the <C0>Boss Key (Forest)" }
+- { id: OOT_BOSS_KEY_FIRE, name: "the <C0>Boss Key (Fire)" }
+- { id: OOT_BOSS_KEY_WATER, name: "the <C0>Boss Key (Water)" }
+- { id: OOT_BOSS_KEY_SPIRIT, name: "the <C0>Boss Key (Spirit)" }
+- { id: OOT_BOSS_KEY_SHADOW, name: "the <C0>Boss Key (Shadow)" }
+- { id: OOT_BOSS_KEY_GANON, name: "the <C0>Boss Key (Ganon)" }
+- { id: OOT_MAP_DT, name: "the <C0>Dungeon Map (Deku)" }
+- { id: OOT_MAP_DC, name: "the <C0>Dungeon Map (Dodongo)" }
+- { id: OOT_MAP_JJ, name: "the <C0>Dungeon Map (Jabu)" }
+- { id: OOT_MAP_FOREST, name: "the <C0>Dungeon Map (Forest)" }
+- { id: OOT_MAP_FIRE, name: "the <C0>Dungeon Map (Fire)" }
+- { id: OOT_MAP_WATER, name: "the <C0>Dungeon Map (Water)" }
+- { id: OOT_MAP_SPIRIT, name: "the <C0>Dungeon Map (Spirit)" }
+- { id: OOT_MAP_SHADOW, name: "the <C0>Dungeon Map (Shadow)" }
+- { id: OOT_MAP_BOTW, name: "the <C0>Dungeon Map (Well)" }
+- { id: OOT_MAP_IC, name: "the <C0>Dungeon Map (Ice)" }
+- { id: OOT_COMPASS_DT, name: "the <C0>Compass (Deku)" }
+- { id: OOT_COMPASS_DC, name: "the <C0>Compass (Dodongo)" }
+- { id: OOT_COMPASS_JJ, name: "the <C0>Compass (Jabu)" }
+- { id: OOT_COMPASS_FOREST, name: "the <C0>Compass (Forest)" }
+- { id: OOT_COMPASS_FIRE, name: "the <C0>Compass (Fire)" }
+- { id: OOT_COMPASS_WATER, name: "the <C0>Compass (Water)" }
+- { id: OOT_COMPASS_SPIRIT, name: "the <C0>Compass (Spirit)" }
+- { id: OOT_COMPASS_SHADOW, name: "the <C0>Compass (Shadow)" }
+- { id: OOT_COMPASS_BOTW, name: "the <C0>Compass (Well)" }
+- { id: OOT_COMPASS_IC, name: "the <C0>Compass (Ice)" }
+- { id: OOT_WALLET, name: "the <C1>Child's Wallet" }
+- { id: OOT_WALLET4, name: "the <C1>Colossal Wallet" }
+- { id: OOT_TRIFORCE, name: "a <C3>Triforce Piece" }
+- { id: OOT_WALLET5, name: "the <C1>Bottomless Wallet" }
+- { id: OOT_RUPEE_SILVER_DC, name: "a <C1>Silver Rupee (DC)" }
+- { id: OOT_RUPEE_SILVER_BOTW, name: "a <C1>Silver Rupee (Well)" }
+- { id: OOT_RUPEE_SILVER_SPIRIT_CHILD, name: "a <C1>Silver Rupee (Spirit Child)" }
+- { id: OOT_RUPEE_SILVER_SPIRIT_SUN, name: "a <C1>Silver Rupee (Spirit Sun)" }
+- { id: OOT_RUPEE_SILVER_SPIRIT_BOULDERS, name: "a <C1>Silver Rupee (Spirit Boulders)" }
+- { id: OOT_RUPEE_SILVER_SPIRIT_LOBBY, name: "a <C1>Silver Rupee (Spirit Lobby)" }
+- { id: OOT_RUPEE_SILVER_SPIRIT_ADULT, name: "a <C1>Silver Rupee (Spirit Adult)" }
+- { id: OOT_RUPEE_SILVER_SHADOW_SCYTHE, name: "a <C1>Silver Rupee (Shadow Scythe)" }
+- { id: OOT_RUPEE_SILVER_SHADOW_PIT, name: "a <C1>Silver Rupee (Shadow Pit)" }
+- { id: OOT_RUPEE_SILVER_SHADOW_SPIKES, name: "a <C1>Silver Rupee (Shadow Spikes)" }
+- { id: OOT_RUPEE_SILVER_SHADOW_BLADES, name: "a <C1>Silver Rupee (Shadow Blades)" }
+- { id: OOT_RUPEE_SILVER_IC_SCYTHE, name: "a <C1>Silver Rupee (Ice Scythe)" }
+- { id: OOT_RUPEE_SILVER_IC_BLOCK, name: "a <C1>Silver Rupee (Ice Block)" }
+- { id: OOT_RUPEE_SILVER_GTG_SLOPES, name: "a <C1>Silver Rupee (GTG Slopes)" }
+- { id: OOT_RUPEE_SILVER_GTG_LAVA, name: "a <C1>Silver Rupee (GTG Lava)" }
+- { id: OOT_RUPEE_SILVER_GTG_WATER, name: "a <C1>Silver Rupee (GTG Water)" }
+- { id: OOT_RUPEE_SILVER_GANON_SPIRIT, name: "a <C1>Silver Rupee (Ganon Spirit)" }
+- { id: OOT_RUPEE_SILVER_GANON_LIGHT, name: "a <C1>Silver Rupee (Ganon Light)" }
+- { id: OOT_RUPEE_SILVER_GANON_FIRE, name: "a <C1>Silver Rupee (Ganon Fire)" }
+- { id: OOT_RUPEE_SILVER_GANON_FOREST, name: "a <C1>Silver Rupee (Ganon Forest)" }
+- { id: OOT_RUPEE_SILVER_GANON_SHADOW, name: "a <C1>Silver Rupee (Ganon Shadow)" }
+- { id: OOT_RUPEE_SILVER_GANON_WATER, name: "a <C1>Silver Rupee (Ganon Water)" }
+- { id: OOT_SOUL_ENEMY_STALFOS, name: "the <C1>Soul of Stalfos" }
+- { id: OOT_SOUL_ENEMY_OCTOROK, name: "the <C1>Soul of Octoroks" }
+- { id: OOT_SOUL_ENEMY_WALLMASTER, name: "the <C1>Soul of Wallmasters" }
+- { id: OOT_SOUL_ENEMY_DODONGO, name: "the <C1>Soul of Dodongos" }
+- { id: OOT_SOUL_ENEMY_KEESE, name: "the <C1>Soul of Keeses" }
+- { id: OOT_SOUL_ENEMY_TEKTITE, name: "the <C1>Soul of Tektites" }
+- { id: OOT_SOUL_ENEMY_LEEVER, name: "the <C1>Soul of Leevers" }
+- { id: OOT_SOUL_ENEMY_PEAHAT, name: "the <C1>Soul of Peahats" }
+- { id: OOT_SOUL_ENEMY_LIZALFOS_DINOLFOS, name: "the <C1>Soul of Lizalfos/Dinolfos" }
+- { id: OOT_SOUL_ENEMY_GOHMA_LARVA, name: "the <C1>Soul of Gohma Larvae" }
+- { id: OOT_SOUL_ENEMY_SHABOM, name: "the <C1>Soul of Shaboms" }
+- { id: OOT_SOUL_ENEMY_BABY_DODONGO, name: "the <C1>Soul of Baby Dodongos" }
+- { id: OOT_SOUL_ENEMY_DARK_LINK, name: "the <C1>Soul of Dark Link" }
+- { id: OOT_SOUL_ENEMY_BIRI_BARI, name: "the <C1>Soul of Biris/Baris" }
+- { id: OOT_SOUL_ENEMY_TAILPASARN, name: "the <C1>Soul of Tailpasarans" }
+- { id: OOT_SOUL_ENEMY_PARASITE, name: "the <C1>Soul of Jabu-Jabu's Parasites" }
+- { id: OOT_SOUL_ENEMY_SKULLTULA, name: "the <C1>Soul of Skulltulas" }
+- { id: OOT_SOUL_ENEMY_TORCH_SLUG, name: "the <C1>Soul of Torch Slugs" }
+- { id: OOT_SOUL_ENEMY_MOBLIN, name: "the <C1>Soul of Moblins" }
+- { id: OOT_SOUL_ENEMY_ARMOS, name: "the <C1>Soul of Armos" }
+- { id: OOT_SOUL_ENEMY_DEKU_BABA, name: "the <C1>Soul of Deku Babas" }
+- { id: OOT_SOUL_ENEMY_DEKU_SCRUB, name: "the <C1>Soul of Deku Scrubs" }
+- { id: OOT_SOUL_ENEMY_BUBBLE, name: "the <C1>Soul of Bubbles" }
+- { id: OOT_SOUL_ENEMY_BEAMOS, name: "the <C1>Soul of Beamos" }
+- { id: OOT_SOUL_ENEMY_FLOORMASTER, name: "the <C1>Soul of Floormasters" }
+- { id: OOT_SOUL_ENEMY_REDEAD_GIBDO, name: "the <C1>Soul of ReDeads/Gibdos" }
+- { id: OOT_SOUL_ENEMY_SKULLWALLTULA, name: "the <C1>Soul of Skullwalltulas" }
+- { id: OOT_SOUL_ENEMY_FLARE_DANCER, name: "the <C1>Soul of Flare Dancers" }
+- { id: OOT_SOUL_ENEMY_DEAD_HAND, name: "the <C1>Soul of Dead Hands" }
+- { id: OOT_SOUL_ENEMY_SHELL_BLADE, name: "the <C1>Soul of Shell Blades" }
+- { id: OOT_SOUL_ENEMY_LIKE_LIKE, name: "the <C1>Soul of Like-Likes" }
+- { id: OOT_SOUL_ENEMY_SPIKE, name: "the <C1>Soul of Spikes" }
+- { id: OOT_SOUL_ENEMY_ANUBIS, name: "the <C1>Soul of Anubis" }
+- { id: OOT_SOUL_ENEMY_IRON_KNUCKLE, name: "the <C1>Soul of Iron Knuckles" }
+- { id: OOT_SOUL_ENEMY_SKULL_KID, name: "the <C1>Soul of Skull Kids" }
+- { id: OOT_SOUL_ENEMY_FLYING_POT, name: "the <C1>Soul of Flying Pots" }
+- { id: OOT_SOUL_ENEMY_FREEZARD, name: "the <C1>Soul of Freezards" }
+- { id: OOT_SOUL_ENEMY_STINGER, name: "the <C1>Soul of Stingers" }
+- { id: OOT_SOUL_ENEMY_WOLFOS, name: "the <C1>Soul of Wolfos" }
+- { id: OOT_SOUL_ENEMY_STALCHILD, name: "the <C1>Soul of Stalchildren" }
+- { id: OOT_SOUL_ENEMY_GUAY, name: "the <C1>Soul of Guays" }
+- { id: OOT_SOUL_ENEMY_THIEVES, name: "the <C1>Soul of the Fighting Gerudos" }
+- { id: OOT_SOUL_ENEMY_POE, name: "the <C1>Soul of Poes" }
+- { id: OOT_SOUL_BOSS_QUEEN_GOHMA, name: "the <C1>Soul of Queen Gohma" }
+- { id: OOT_SOUL_BOSS_KING_DODONGO, name: "the <C1>Soul of King Dodongo" }
+- { id: OOT_SOUL_BOSS_BARINADE, name: "the <C1>Soul of Barinade" }
+- { id: OOT_SOUL_BOSS_PHANTOM_GANON, name: "the <C1>Soul of Phantom Ganon" }
+- { id: OOT_SOUL_BOSS_VOLVAGIA, name: "the <C1>Soul of Volvagia" }
+- { id: OOT_SOUL_BOSS_MORPHA, name: "the <C1>Soul of Morpha" }
+- { id: OOT_SOUL_BOSS_BONGO_BONGO, name: "the <C1>Soul of Bongo-Bongo" }
+- { id: OOT_SOUL_BOSS_TWINROVA, name: "the <C1>Soul of Twinrova" }
+- { id: OOT_SOUL_NPC_SARIA, name: "the <C1>Soul of Saria" }
+- { id: OOT_SOUL_NPC_DARUNIA, name: "the <C1>Soul of Darunia" }
+- { id: OOT_SOUL_NPC_RUTO, name: "the <C1>Soul of Ruto" }
+- { id: OOT_SOUL_NPC_KING_ZORA, name: "the <C1>Soul of King Zora" }
+- { id: OOT_SOUL_NPC_ZELDA, name: "the <C1>Soul of Zelda" }
+- { id: OOT_SOUL_NPC_SHEIK, name: "the <C1>Soul of Sheik" }
+- { id: OOT_SOUL_NPC_ANJU, name: "the <C1>Soul of Cucco Lady" }
+- { id: OOT_SOUL_NPC_CARPENTERS, name: "the <C1>Soul of Carpenters" }
+- { id: OOT_SOUL_NPC_GURU_GURU, name: "the <C1>Soul of Guru-Guru" }
+- { id: OOT_SOUL_NPC_MIDO, name: "the <C1>Soul of Mido" }
+- { id: OOT_SOUL_NPC_KOKIRI, name: "the <C1>Soul of Kokiri" }
+- { id: OOT_SOUL_NPC_KOKIRI_SHOPKEEPER, name: "the <C1>Soul of Kokiri Shopkeeper" }
+- { id: OOT_SOUL_NPC_HYLIAN_GUARD, name: "the <C1>Soul of Hylian Guard" }
+- { id: OOT_SOUL_NPC_CITIZEN, name: "the <C1>Soul of Citizens" }
+- { id: OOT_SOUL_NPC_MALON, name: "the <C1>Soul of Malon" }
+- { id: OOT_SOUL_NPC_TALON, name: "the <C1>Soul of Talon" }
+- { id: OOT_SOUL_NPC_FISHING_POND_OWNER, name: "the <C1>Soul of Fishing Pond Owner" }
+- { id: OOT_SOUL_NPC_GORON, name: "the <C1>Soul of Goron" }
+- { id: OOT_SOUL_NPC_MEDIGORON, name: "the <C1>Soul of Medigoron" }
+- { id: OOT_SOUL_NPC_BIGGORON, name: "the <C1>Soul of Biggoron" }
+- { id: OOT_SOUL_NPC_GORON_CHILD, name: "the <C1>Soul of Child Goron" }
+- { id: OOT_SOUL_NPC_GORON_SHOPKEEPER, name: "the <C1>Soul of Goron Shopkeeper" }
+- { id: OOT_SOUL_NPC_ZORA, name: "the <C1>Soul of Zora" }
+- { id: OOT_SOUL_NPC_ZORA_SHOPKEEPER, name: "the <C1>Soul of Zora Shopkeeper" }
+- { id: OOT_SOUL_NPC_BAZAAR_SHOPKEEPER, name: "the <C1>Soul of Bazaar Shopkeeper" }
+- { id: OOT_SOUL_NPC_BOMBCHU_SHOPKEEPER, name: "the <C1>Soul of Bombchu Shopkeeper" }
+- { id: OOT_SOUL_NPC_POTION_SHOPKEEPER, name: "the <C1>Soul of Potion Shopkeeper" }
+- { id: OOT_SOUL_NPC_BOMBCHU_BOWLING_LADY, name: "the <C1>Soul of Bowling Lady" }
+- { id: OOT_SOUL_NPC_CHEST_GAME_OWNER, name: "the <C1>Soul of Chest Game Owner" }
+- { id: OOT_SOUL_NPC_SHOOTING_GALLERY_OWNER, name: "the <C1>Soul of Shooting Gallery Owner" }
+- { id: OOT_SOUL_NPC_DAMPE, name: "the <C1>Soul of Dampe" }
+- { id: OOT_SOUL_NPC_BOMBERS, name: "the <C1>Soul of Graveyard Kid" }
+- { id: OOT_SOUL_NPC_POE_COLLECTOR, name: "the <C1>Soul of Poe Collector" }
+- { id: OOT_SOUL_NPC_COMPOSER_BROS, name: "the <C1>Soul of Composer Bros." }
+- { id: OOT_SOUL_NPC_HONEY_DARLING, name: "the <C1>Soul of Honey & Darling" }
+- { id: OOT_SOUL_NPC_ASTRONOMER, name: "the <C1>Soul of the Astronomer" }
+- { id: OOT_SOUL_NPC_ROOFTOP_MAN, name: "the <C1>Soul of the Rooftop Man" }
+- { id: OOT_SOUL_NPC_BEAN_SALESMAN, name: "the <C1>Soul of the Bean Salesman" }
+- { id: OOT_SOUL_NPC_SCIENTIST, name: "the <C1>Soul of the Scientist" }
+- { id: OOT_SOUL_NPC_GORMAN, name: "the <C1>Soul of Ingo" }
+- { id: OOT_SOUL_NPC_GROG, name: "the <C1>Soul of the Punk Boy" }
+- { id: OOT_SOUL_NPC_DOG_LADY, name: "the <C1>Soul of the Dog Lady" }
+- { id: OOT_SOUL_NPC_CARPET_MAN, name: "the <C1>Soul of the Carpet Man" }
+- { id: OOT_SOUL_NPC_OLD_HAG, name: "the <C1>Soul of the Old Hag" }
+- { id: OOT_SOUL_NPC_BANKER, name: "the <C1>Soul of the Beggar" }
+- { id: OOT_SOUL_NPC_THIEVES, name: "the <C1>Soul of the Patrolling Gerudos" }
+- { id: OOT_SOUL_ANIMAL_CUCCO, name: "the <C1>Soul of Cuccos" }
+- { id: OOT_SOUL_ANIMAL_COW, name: "the <C1>Soul of Cows" }
+- { id: OOT_SOUL_ANIMAL_DOG, name: "the <C1>Soul of Dogs" }
+- { id: OOT_SOUL_ANIMAL_BUTTERFLY, name: "the <C1>Soul of Butterflies" }
+- { id: OOT_SOUL_MISC_GS, name: "the <C1>Soul of Gold Skulltulas" }
+- { id: OOT_SOUL_MISC_BUSINESS_SCRUB, name: "the <C1>Soul of Business Scrubs" }
+- { id: OOT_KEY_RING, name: "the <C0>Key Ring" }
+- { id: OOT_KEY_RING_FOREST, name: "the <C0>Key Ring (Forest)" }
+- { id: OOT_KEY_RING_FIRE, name: "the <C0>Key Ring (Fire)" }
+- { id: OOT_KEY_RING_WATER, name: "the <C0>Key Ring (Water)" }
+- { id: OOT_KEY_RING_SPIRIT, name: "the <C0>Key Ring (Spirit)" }
+- { id: OOT_KEY_RING_SHADOW, name: "the <C0>Key Ring (Shadow)" }
+- { id: OOT_KEY_RING_GANON, name: "the <C0>Key Ring (Ganon)" }
+- { id: OOT_KEY_RING_BOTW, name: "the <C0>Key Ring (Well)" }
+- { id: OOT_KEY_RING_GF, name: "the <C0>Key Ring (Hideout)" }
+- { id: OOT_KEY_RING_GTG, name: "the <C0>Key Ring (GTG)" }
+- { id: OOT_SKELETON_KEY, name: "the <C1>Skeleton Key" }
+- { id: OOT_COIN_RED, name: "a <C1>Red Coin" }
+- { id: OOT_COIN_GREEN, name: "a <C1>Green Coin" }
+- { id: OOT_COIN_BLUE, name: "a <C1>Blue Coin" }
+- { id: OOT_COIN_YELLOW, name: "a <C1>Yellow Coin" }
+- { id: OOT_TRIFORCE_POWER, name: "the <C3>Triforce of Power" }
+- { id: OOT_TRIFORCE_COURAGE, name: "the <C3>Triforce of Courage" }
+- { id: OOT_TRIFORCE_WISDOM, name: "the <C3>Triforce of Wisdom" }
+- { id: OOT_POUCH_SILVER_DC, name: "the <C1>Silver Pouch (DC)" }
+- { id: OOT_POUCH_SILVER_BOTW, name: "the <C1>Silver Pouch (Well)" }
+- { id: OOT_POUCH_SILVER_SPIRIT_CHILD, name: "the <C1>Silver Pouch (Spirit Child)" }
+- { id: OOT_POUCH_SILVER_SPIRIT_SUN, name: "the <C1>Silver Pouch (Spirit Sun)" }
+- { id: OOT_POUCH_SILVER_SPIRIT_BOULDERS, name: "the <C1>Silver Pouch (Spirit Boulders)" }
+- { id: OOT_POUCH_SILVER_SPIRIT_LOBBY, name: "the <C1>Silver Pouch (Spirit Lobby)" }
+- { id: OOT_POUCH_SILVER_SPIRIT_ADULT, name: "the <C1>Silver Pouch (Spirit Adult)" }
+- { id: OOT_POUCH_SILVER_SHADOW_SCYTHE, name: "the <C1>Silver Pouch (Shadow Scythe)" }
+- { id: OOT_POUCH_SILVER_SHADOW_PIT, name: "the <C1>Silver Pouch (Shadow Pit)" }
+- { id: OOT_POUCH_SILVER_SHADOW_SPIKES, name: "the <C1>Silver Pouch (Shadow Spikes)" }
+- { id: OOT_POUCH_SILVER_SHADOW_BLADES, name: "the <C1>Silver Pouch (Shadow Blades)" }
+- { id: OOT_POUCH_SILVER_IC_SCYTHE, name: "the <C1>Silver Pouch (Ice Scythe)" }
+- { id: OOT_POUCH_SILVER_IC_BLOCK, name: "the <C1>Silver Pouch (Ice Block)" }
+- { id: OOT_POUCH_SILVER_GTG_SLOPES, name: "the <C1>Silver Pouch (GTG Slopes)" }
+- { id: OOT_POUCH_SILVER_GTG_LAVA, name: "the <C1>Silver Pouch (GTG Lava)" }
+- { id: OOT_POUCH_SILVER_GTG_WATER, name: "the <C1>Silver Pouch (GTG Water)" }
+- { id: OOT_POUCH_SILVER_GANON_SPIRIT, name: "the <C1>Silver Pouch (Ganon Spirit)" }
+- { id: OOT_POUCH_SILVER_GANON_LIGHT, name: "the <C1>Silver Pouch (Ganon Light)" }
+- { id: OOT_POUCH_SILVER_GANON_FIRE, name: "the <C1>Silver Pouch (Ganon Fire)" }
+- { id: OOT_POUCH_SILVER_GANON_FOREST, name: "the <C1>Silver Pouch (Ganon Forest)" }
+- { id: OOT_POUCH_SILVER_GANON_SHADOW, name: "the <C1>Silver Pouch (Ganon Shadow)" }
+- { id: OOT_POUCH_SILVER_GANON_WATER, name: "the <C1>Silver Pouch (Ganon Water)" }
+- { id: OOT_RUPEE_MAGICAL, name: "the <C1>Magical Rupee" }
+- { id: OOT_BUTTON_A, name: "the <C1>A Button" }
+- { id: OOT_BUTTON_C_RIGHT, name: "the <C1>C-Right Button" }
+- { id: OOT_BUTTON_C_LEFT, name: "the <C1>C-Left Button" }
+- { id: OOT_BUTTON_C_UP, name: "the <C1>C-Up Button" }
+- { id: OOT_BUTTON_C_DOWN, name: "the <C1>C-Down Button" }
+- { id: OOT_SMALL_KEY_TCG, name: "a <C0>Small Key (Chest Game)" }
+- { id: OOT_KEY_RING_TCG, name: "the <C0>Key Ring (Chest Game)" }
+- { id: OOT_BOTTLE_POTION_RED, name: "a <C1>bottle of Red Potion" }
+- { id: OOT_BOTTLE_POTION_GREEN, name: "a <C1>bottle of Green Potion" }
+- { id: OOT_BOTTLE_POTION_BLUE, name: "a <C1>bottle of Blue Potion" }
+- { id: OOT_BOTTLE_FAIRY, name: "a <C1>bottled Fairy" }
+- { id: OOT_BOTTLE_POE, name: "a <C1>bottled Poe" }
+- { id: OOT_BOTTLE_BIG_POE, name: "a <C1>bottled Big Poe" }
+- { id: OOT_BOTTLE_BLUE_FIRE, name: "a <C1>Bottle of Blue Fire" }
+- { id: OOT_FISHING_POND_CHILD_FISH_2LBS, name: "a <C1>Child Fish (2 pounds)" }
+- { id: OOT_FISHING_POND_CHILD_FISH_3LBS, name: "a <C1>Child Fish (3 pounds)" }
+- { id: OOT_FISHING_POND_CHILD_FISH_4LBS, name: "a <C1>Child Fish (4 pounds)" }
+- { id: OOT_FISHING_POND_CHILD_FISH_5LBS, name: "a <C1>Child Fish (5 pounds)" }
+- { id: OOT_FISHING_POND_CHILD_FISH_6LBS, name: "a <C1>Child Fish (6 pounds)" }
+- { id: OOT_FISHING_POND_CHILD_FISH_7LBS, name: "a <C1>Child Fish (7 pounds)" }
+- { id: OOT_FISHING_POND_CHILD_FISH_8LBS, name: "a <C1>Child Fish (8 pounds)" }
+- { id: OOT_FISHING_POND_CHILD_FISH_9LBS, name: "a <C1>Child Fish (9 pounds)" }
+- { id: OOT_FISHING_POND_CHILD_FISH_10LBS, name: "a <C1>Child Fish (10 pounds)" }
+- { id: OOT_FISHING_POND_CHILD_FISH_11LBS, name: "a <C1>Child Fish (11 pounds)" }
+- { id: OOT_FISHING_POND_CHILD_FISH_12LBS, name: "a <C1>Child Fish (12 pounds)" }
+- { id: OOT_FISHING_POND_CHILD_FISH_13LBS, name: "a <C1>Child Fish (13 pounds)" }
+- { id: OOT_FISHING_POND_CHILD_FISH_14LBS, name: "a <C1>Child Fish (14 pounds)" }
+- { id: OOT_FISHING_POND_ADULT_FISH_4LBS, name: "an <C1>Adult Fish (4 pounds)" }
+- { id: OOT_FISHING_POND_ADULT_FISH_5LBS, name: "an <C1>Adult Fish (5 pounds)" }
+- { id: OOT_FISHING_POND_ADULT_FISH_6LBS, name: "an <C1>Adult Fish (6 pounds)" }
+- { id: OOT_FISHING_POND_ADULT_FISH_7LBS, name: "an <C1>Adult Fish (7 pounds)" }
+- { id: OOT_FISHING_POND_ADULT_FISH_8LBS, name: "an <C1>Adult Fish (8 pounds)" }
+- { id: OOT_FISHING_POND_ADULT_FISH_9LBS, name: "an <C1>Adult Fish (9 pounds)" }
+- { id: OOT_FISHING_POND_ADULT_FISH_10LBS, name: "an <C1>Adult Fish (10 pounds)" }
+- { id: OOT_FISHING_POND_ADULT_FISH_11LBS, name: "an <C1>Adult Fish (11 pounds)" }
+- { id: OOT_FISHING_POND_ADULT_FISH_12LBS, name: "an <C1>Adult Fish (12 pounds)" }
+- { id: OOT_FISHING_POND_ADULT_FISH_13LBS, name: "an <C1>Adult Fish (13 pounds)" }
+- { id: OOT_FISHING_POND_ADULT_FISH_14LBS, name: "an <C1>Adult Fish (14 pounds)" }
+- { id: OOT_FISHING_POND_ADULT_FISH_15LBS, name: "an <C1>Adult Fish (15 pounds)" }
+- { id: OOT_FISHING_POND_ADULT_FISH_16LBS, name: "an <C1>Adult Fish (16 pounds)" }
+- { id: OOT_FISHING_POND_ADULT_FISH_17LBS, name: "an <C1>Adult Fish (17 pounds)" }
+- { id: OOT_FISHING_POND_ADULT_FISH_18LBS, name: "an <C1>Adult Fish (18 pounds)" }
+- { id: OOT_FISHING_POND_ADULT_FISH_19LBS, name: "an <C1>Adult Fish (19 pounds)" }
+- { id: OOT_FISHING_POND_ADULT_FISH_20LBS, name: "an <C1>Adult Fish (20 pounds)" }
+- { id: OOT_FISHING_POND_ADULT_FISH_21LBS, name: "an <C1>Adult Fish (21 pounds)" }
+- { id: OOT_FISHING_POND_ADULT_FISH_22LBS, name: "an <C1>Adult Fish (22 pounds)" }
+- { id: OOT_FISHING_POND_ADULT_FISH_23LBS, name: "an <C1>Adult Fish (23 pounds)" }
+- { id: OOT_FISHING_POND_ADULT_FISH_24LBS, name: "an <C1>Adult Fish (24 pounds)" }
+- { id: OOT_FISHING_POND_ADULT_FISH_25LBS, name: "an <C1>Adult Fish (25 pounds)" }
+- { id: OOT_FISHING_POND_CHILD_LOACH_14LBS, name: "a <C1>Child Loach (14 pounds)" }
+- { id: OOT_FISHING_POND_CHILD_LOACH_15LBS, name: "a <C1>Child Loach (15 pounds)" }
+- { id: OOT_FISHING_POND_CHILD_LOACH_16LBS, name: "a <C1>Child Loach (16 pounds)" }
+- { id: OOT_FISHING_POND_CHILD_LOACH_17LBS, name: "a <C1>Child Loach (17 pounds)" }
+- { id: OOT_FISHING_POND_CHILD_LOACH_18LBS, name: "a <C1>Child Loach (18 pounds)" }
+- { id: OOT_FISHING_POND_CHILD_LOACH_19LBS, name: "a <C1>Child Loach (19 pounds)" }
+- { id: OOT_FISHING_POND_ADULT_LOACH_29LBS, name: "an <C1>Adult Loach (29 pounds)" }
+- { id: OOT_FISHING_POND_ADULT_LOACH_30LBS, name: "an <C1>Adult Loach (30 pounds)" }
+- { id: OOT_FISHING_POND_ADULT_LOACH_31LBS, name: "an <C1>Adult Loach (31 pounds)" }
+- { id: OOT_FISHING_POND_ADULT_LOACH_32LBS, name: "an <C1>Adult Loach (32 pounds)" }
+- { id: OOT_FISHING_POND_ADULT_LOACH_33LBS, name: "an <C1>Adult Loach (33 pounds)" }
+- { id: OOT_FISHING_POND_ADULT_LOACH_34LBS, name: "an <C1>Adult Loach (34 pounds)" }
+- { id: OOT_FISHING_POND_ADULT_LOACH_35LBS, name: "an <C1>Adult Loach (35 pounds)" }
+- { id: OOT_FISHING_POND_ADULT_LOACH_36LBS, name: "an <C1>Adult Loach (36 pounds)" }
+- { id: OOT_BOMBCHU_BAG, name: "the <C1>Bombchu Bag" }
+- { id: OOT_BOMBCHU_BAG2, name: "the <C1>Big Bombchu Bag" }
+- { id: OOT_BOMBCHU_BAG3, name: "the <C1>Biggest Bombchu Bag" }
+- { id: OOT_BOMBCHU_BAG_FIRST_5, name: "the <C1>Bombchu Bag" }
+- { id: OOT_BOMBCHU_BAG_FIRST_10, name: "the <C1>Bombchu Bag" }
+- { id: OOT_BOMBCHU_BAG_FIRST_20, name: "the <C1>Bombchu Bag" }
+- { id: OOT_SWORD_RAZOR, name: "the <C1>Razor Sword" }
+- { id: OOT_SWORD_GILDED, name: "the <C1>Gilded Sword" }
+- { id: OOT_SPIN_UPGRADE, name: "the <C1>Spin Attack Upgrade" }
+- { id: OOT_TRIFORCE_FULL, name: "the <C3>Triforce" }
+- { id: OOT_FAIRY_BIG, name: "a <C0>Big Fairy" }
+- { id: OOT_MASK_BLAST, name: "the <C1>Blast Mask" }
+- { id: OOT_MASK_STONE, name: "the <C1>Stone Mask" }
+- { id: OOT_MASK_KAMARO, name: "the <C1>Kamaro's Mask" }
+- { id: OOT_SCALE_BRONZE, name: "the <C1>Bronze Scale" }
+- { id: OOT_GREAT_FAIRY_SWORD, name: "the <C1>Great Fairy's Sword" }
+- { id: OOT_SHIELD_HERO, name: "the <C1>Hero's Shield" }
+- { id: OOT_WEIRD_MUSHROOM, name: "a <C0>Magic Mushroom" }
+- { id: OOT_CHATEAU, name: "some <C0>Chateau Romani" }
+- { id: OOT_GOLD_DUST }
+- { id: OOT_SEAHORSE2, name: "a <C0>Seahorse" }
+- { id: OOT_BOTTLED_GOLD_DUST, name: "a <C1>bottle of Gold Dust" }
+- { id: OOT_BOTTLE_CHATEAU, name: "a bottle of <C0>Chateau Romani" }
+- { id: OOT_POWDER_KEG, name: "a <C0>Powder Keg" }
 - { id: OOT_TRAP_ICE, name: "an <COLOR_BLUE>Ice Trap" }
+- { id: OOT_TRAP_FIRE, name: "a <COLOR_BLUE>Fire Trap" }
+- { id: OOT_TRAP_SHOCK, name: "a <COLOR_BLUE>Shock Trap" }
+- { id: OOT_TRAP_DRAIN, name: "a <COLOR_BLUE>Drain Trap" }
+- { id: OOT_TRAP_ANTI_MAGIC, name: "an <COLOR_BLUE>Anti-Magic Trap" }
+- { id: OOT_TRAP_KNOCKBACK, name: "a <COLOR_BLUE>Knockback Trap" }
+- { id: OOT_TRAP_RUPOOR, name: "a <COLOR_BLUE>Rupoor" }
+- { id: OOT_PLATINUM_TOKEN, name: "the <C0>Platinum Token" }
+- { id: OOT_RUSTY_KEY_TREASURE_CHEST_GAME, name: "a <C1>Rusty Key (Market Treasure Chest Game)" }
+- { id: OOT_RUSTY_KEY_GUARD_HOUSE, name: "a <C1>Rusty Key (Guard House)" }
+- { id: OOT_RUSTY_KEY_HYRULE_CASTLE, name: "a <C1>Rusty Key (Hyrule Castle Gatehouse)" }
+- { id: OOT_RUSTY_KEY_DOG_LADY_HOUSE, name: "a <C1>Rusty Key (Dog Lady House)" }
+- { id: OOT_RUSTY_KEY_BACK_ALLEY_HOUSE, name: "a <C1>Rusty Key (Back Alley House)" }
+- { id: OOT_RUSTY_KEY_BOMBCHU_SHOP, name: "a <C1>Rusty Key (Bombchu Shop)" }
+- { id: OOT_RUSTY_KEY_MASK_SHOP, name: "a <C1>Rusty Key (Mask Shop)" }
+- { id: OOT_RUSTY_KEY_CHILD_BAZAAR, name: "a <C1>Rusty Key (Market Bazaar)" }
+- { id: OOT_RUSTY_KEY_CHILD_POTION_SHOP, name: "a <C1>Rusty Key (Market Potion Shop)" }
+- { id: OOT_RUSTY_KEY_CHILD_SHOOTING_GALLERY, name: "a <C1>Rusty Key (Market Shooting Gallery)" }
+- { id: OOT_RUSTY_KEY_BOMBCHU_BOWLING, name: "a <C1>Rusty Key (Bombchu Bowling)" }
+- { id: OOT_RUSTY_KEY_LABORATORY, name: "a <C1>Rusty Key (Lakeside Laboratory)" }
+- { id: OOT_RUSTY_KEY_FISHING_POND, name: "a <C1>Rusty Key (Fishing Pond)" }
+- { id: OOT_RUSTY_KEY_SILO, name: "a <C1>Rusty Key (Lon Lon Ranch Silo)" }
+- { id: OOT_RUSTY_KEY_RANCH_STABLE, name: "a <C1>Rusty Key (Lon Lon Ranch Stables)" }
+- { id: OOT_RUSTY_KEY_RANCH_HOUSE, name: "a <C1>Rusty Key (Lon Lon Ranch House)" }
+- { id: OOT_RUSTY_KEY_RANCH_HOUSE_ROOM, name: "a <C1>Rusty Key (Malon's Room)" }
+- { id: OOT_RUSTY_KEY_GRAVEYARD, name: "a <C1>Rusty Key (Kakariko Graveyard Hut)" }
+- { id: OOT_RUSTY_KEY_WINDMILL, name: "a <C1>Rusty Key (Windmill)" }
+- { id: OOT_RUSTY_KEY_IMPA_HOUSE, name: "a <C1>Rusty Key (Impa's House)" }
+- { id: OOT_RUSTY_KEY_CARPENTER_HOUSE, name: "a <C1>Rusty Key (Carpenter's House)" }
+- { id: OOT_RUSTY_KEY_GRANNY_POTION_SHOP, name: "a <C1>Rusty Key (Granny Potion Shop)" }
+- { id: OOT_RUSTY_KEY_ADULT_SHOOTING_GALLERY, name: "a <C1>Rusty Key (Kakariko Shooting Gallery)" }
+- { id: OOT_RUSTY_KEY_SKULLTULA_HOUSE, name: "a <C1>Rusty Key (House of Skulltula)" }
+- { id: OOT_RUSTY_KEY_ADULT_BAZAAR, name: "a <C1>Rusty Key (Kakariko Bazaar)" }
+- { id: OOT_RUSTY_KEY_ADULT_POTION_SHOP, name: "a <C1>Rusty Key (Kakariko Potion Shop)" }
+- { id: OOT_RUSTY_KEY_ADULT_POTION_SHOP_BACK, name: "a <C1>Rusty Key (Kakariko Potion Shop Back)" }
+- { id: OOT_CLOCK, name: "the <C1>Clock" }
+- { id: OOT_SHOVEL, name: "the <C1>Shovel" }
 - { id: MM_RUPEE_GREEN, draw: RUPEE_GREEN, name: "a <C0>Green Rupee" }
 - { id: MM_RUPEE_BLUE, draw: RUPEE_BLUE, name: "a <C0>Blue Rupee" }
 - { id: MM_RUPEE_RED_10, draw: RUPEE_RED, name: "a <C0>Red Rupee" }
@@ -118,9 +519,20 @@
 - { id: MM_RECOVERY_HEART, draw: RECOVERY_HEART, name: "a <C0>Recovery Heart" }
 - { id: MM_HEART_PIECE, draw: HEART_PIECE, name: "a <C0>Piece of Heart" }
 - { id: MM_HEART_CONTAINER, draw: HEART_CONTAINER, name: "a <C0>Heart Container" }
+- { id: MM_MAGIC_JAR_SMALL, name: "a <C0>Small Magic Jar" }
+- { id: MM_MAGIC_JAR_LARGE, name: "a <C0>Large Magic Jar" }
 - { id: MM_STRAY_FAIRY, name: "a <C0>Stray Fairy" }
+- { id: MM_STRAY_FAIRY_WF, name: "a <C0>Stray Fairy (Woodfall)" }
+- { id: MM_STRAY_FAIRY_SH, name: "a <C0>Stray Fairy (Snowhead)" }
+- { id: MM_STRAY_FAIRY_GB, name: "a <C0>Stray Fairy (Great Bay)" }
+- { id: MM_STRAY_FAIRY_ST, name: "a <C0>Stray Fairy (Stone Tower)" }
+- { id: MM_STRAY_FAIRY_TOWN, name: "a <C0>Stray Fairy (Town)" }
+- { id: MM_TRANSCENDENT_FAIRY, name: "the <C1>Transcendent Fairy" }
 - { id: MM_BOMB, draw: BOMB, name: "a <C1>Bomb" }
+- { id: MM_BOMBS_5, name: "<C0>5 Bombs" }
 - { id: MM_BOMBS_10, draw: BOMB, name: "<C0>10 Bombs" }
+- { id: MM_BOMBS_20, name: "<C0>20 Bombs" }
+- { id: MM_BOMBS_30, name: "<C0>30 Bombs" }
 - { id: MM_STICK, draw: DEKU_STICK, name: "a <C0>Deku Stick" }
 - { id: MM_BOMBCHU_10, draw: MM_BOMBCHU, name: "<C0>10 Bombchu" }
 - { id: MM_BOMB_BAG, draw: BOMB_BAG_20, name: "the <C1>Bomb Bag" }
@@ -129,15 +541,28 @@
 - { id: MM_ARROWS_10, draw: ARROWS_5, name: "<C0>10 Arrows" }
 - { id: MM_ARROWS_30, draw: ARROWS_10, name: "<C0>30 Arrows" }
 - { id: MM_ARROWS_40, draw: ARROWS_30, name: "<C0>40 Arrows" }
+- { id: MM_UNK_21, name: "<C0>40 Arrows" }
 - { id: MM_BOW, draw: MM_BOW, name: "the <C1>Hero's Bow" }
+- { id: MM_QUIVER2, name: "the <C1>Big Quiver" }
+- { id: MM_QUIVER3, name: "the <C1>Biggest Quiver" }
 - { id: MM_ARROW_FIRE, draw: ARROW_FIRE, name: "the <C1>Fire Arrow" }
 - { id: MM_ARROW_ICE, draw: ARROW_ICE, name: "the <C1>Ice Arrow" }
 - { id: MM_ARROW_LIGHT, draw: ARROW_LIGHT, name: "the <C1>Light Arrow" }
 - { id: MM_NUT, draw: DEKU_NUTS, name: "a <C0>Deku Nut" }
 - { id: MM_NUTS_5, draw: DEKU_NUTS, name: "<C0>5 Deku Nuts" }
 - { id: MM_NUTS_10, draw: DEKU_NUTS, name: "<C0>10 Deku Nuts" }
+- { id: MM_UNK_2B, name: "<C0>30 Deku Nuts" }
+- { id: MM_UNK_2C, name: "<C0>30 Deku Nuts" }
+- { id: MM_UNK_2D, name: "<C0>40 Deku Nuts" }
+- { id: MM_BOMBCHU_20, name: "<C0>20 Bombchu" }
+- { id: MM_UNK_2F, name: "<C0>20 Deku Sticks" }
+- { id: MM_UNK_30, name: "<C0>20 Deku Sticks" }
+- { id: MM_UNK_31, name: "<C0>30 Deku Sticks" }
+- { id: MM_SHIELD_DEKU, name: "the <C1>Deku Shield" }
 - { id: MM_SHIELD_HERO, draw: SHIELD_HERO, name: "the <C1>Hero's Shield" }
 - { id: MM_SHIELD_MIRROR, draw: MM_SHIELD_MIRROR, name: "the <C1>Mirror Shield" }
+- { id: MM_PROGRESSIVE_SHIELD_DEKU, name: "the <C1>Progressive Deku Shield" }
+- { id: MM_PROGRESSIVE_SHIELD_HERO, name: "the <C1>Progressive Hero's Shield" }
 - { id: MM_POWDER_KEG, draw: POWDER_KEG, name: "a <C0>Powder Keg" }
 - { id: MM_MAGIC_BEAN, draw: MAGIC_BEAN, name: "a <C0>Magic Bean" }
 - { id: MM_BOMBCHU, draw: MM_BOMBCHU, name: "a <C1>Bombchu" }
@@ -166,6 +591,7 @@
 - { id: MM_BUGS, draw: BUG, name: "a <C0>Bug" }
 - { id: MM_BIG_POE, draw: BIG_POE, name: "a <C0>Big Poe" }
 - { id: MM_BOTTLED_GOLD_DUST, draw: SEAHORSE, name: "a <C1>bottle of Gold Dust" }
+- { id: MM_WEIRD_MUSHROOM, name: "a <C0>Magic Mushroom" }
 - { id: MM_BOTTLE_CHATEAU, draw: CHATEAU, name: "a bottle of <C0>Chateau Romani" }
 - { id: MM_MASK_DEKU, draw: MASK_DEKU, name: "the <C1>Deku Mask" }
 - { id: MM_MASK_GORON, draw: MM_MASK_GORON, name: "the <C1>Goron Mask" }
@@ -191,6 +617,10 @@
 - { id: MM_MASK_BLAST, draw: MASK_BLAST, name: "the <C1>Blast Mask" }
 - { id: MM_MASK_SCENTS, draw: MASK_SCENTS, name: "the <C1>Mask of Scents" }
 - { id: MM_MASK_KAFEI, draw: MASK_KAFEIS_MASK, name: "the <C1>Kafei's Mask" }
+- { id: MM_MASK_GERUDO, name: "the <C1>Gerudo Mask" }
+- { id: MM_MASK_SKULL, name: "the <C1>Skull Mask" }
+- { id: MM_MASK_SPOOKY, name: "the <C1>Spooky Mask" }
+- { id: MM_MASK_ADULT, name: "the <C1>Adult Mask" }
 - { id: MM_CHATEAU, draw: CHATEAU, name: "some <C0>Chateau Romani" }
 - { id: MM_MILK, draw: BOTTLE_MILK_FULL, name: "some <C0>Milk" }
 - { id: MM_GOLD_DUST, draw: GOLD_DUST }
@@ -210,8 +640,306 @@
 - { id: MM_WORLD_MAP_ROMANI_RANCH, draw: TINGLE_MAP, name: "a <C0>World Map (Romani Ranch)" }
 - { id: MM_WORLD_MAP_GREAT_BAY, draw: TINGLE_MAP, name: "a <C0>World Map (Great Bay)" }
 - { id: MM_WORLD_MAP_STONE_TOWER, draw: TINGLE_MAP, name: "a <C0>World Map (Stone Tower)" }
+- { id: MM_MAGIC_UPGRADE, name: "the <C1>Magic Upgrade" }
+- { id: MM_MAGIC_UPGRADE2, name: "the <C1>Larger Magic Upgrade" }
+- { id: MM_DEFENSE_UPGRADE, name: "the <C1>Defense Upgrade" }
+- { id: MM_SPIN_UPGRADE, name: "the <C1>Spin Attack Upgrade" }
+- { id: MM_SONG_AWAKENING, name: "the <C2>Sonata of Awakening" }
+- { id: MM_SONG_GORON, name: "the <C2>Goron Lullaby" }
+- { id: MM_SONG_ZORA, name: "the <C2>New Wave Bossa Nova" }
+- { id: MM_SONG_EMPTINESS, name: "the <C2>Elegy of Emptiness" }
+- { id: MM_SONG_ORDER, name: "the <C2>Oath to Order" }
+- { id: MM_SONG_TIME, name: "the <C2>Song of Time" }
+- { id: MM_SONG_HEALING, name: "the <C2>Song of Healing" }
+- { id: MM_SONG_EPONA, name: "<C2>Epona's Song" }
+- { id: MM_SONG_SOARING, name: "the <C2>Song of Soaring" }
+- { id: MM_SONG_STORMS, name: "the <C2>Song of Storms" }
+- { id: MM_SONG_SUN, name: "the <C2>Sun's Song" }
+- { id: MM_SONG_TP_FOREST, name: "the <C2>Minuet of Forest" }
+- { id: MM_SONG_TP_FIRE, name: "the <C2>Bolero of Fire" }
+- { id: MM_SONG_TP_WATER, name: "the <C2>Serenade of Water" }
+- { id: MM_SONG_TP_SPIRIT, name: "the <C2>Requiem of Spirit" }
+- { id: MM_SONG_TP_SHADOW, name: "the <C2>Nocturne of Shadow" }
+- { id: MM_SONG_TP_LIGHT, name: "the <C2>Prelude of Light" }
+- { id: MM_SONG_ZELDA, name: "<C2>Zelda's Lullaby" }
+- { id: MM_SONG_SARIA, name: "<C2>Saria's Song" }
+- { id: MM_SONG_GORON_HALF, name: "the <C2>Lullaby Intro" }
+- { id: MM_SONG_NOTE_AWAKENING, name: "a <C2>Sonata of Awakening Note" }
+- { id: MM_SONG_NOTE_GORON, name: "a <C2>Goron Lullaby Note" }
+- { id: MM_SONG_NOTE_ZORA, name: "a <C2>New Wave Bossa Nova Note" }
+- { id: MM_SONG_NOTE_EMPTINESS, name: "a <C2>Elegy of Emptiness Note" }
+- { id: MM_SONG_NOTE_ORDER, name: "an <C2>Oath to Order Note" }
+- { id: MM_SONG_NOTE_TIME, name: "a <C2>Song of Time Note" }
+- { id: MM_SONG_NOTE_HEALING, name: "a <C2>Song of Healing Note" }
+- { id: MM_SONG_NOTE_EPONA, name: "an <C2>Epona's Song Note" }
+- { id: MM_SONG_NOTE_SOARING, name: "a <C2>Song of Soaring Note" }
+- { id: MM_SONG_NOTE_STORMS, name: "a <C2>Song of Storms Note" }
+- { id: MM_SONG_NOTE_SUN, name: "a <C2>Sun's Song Note" }
+- { id: MM_SONG_NOTE_TP_FOREST, name: "a <C2>Minuet of Forest Note" }
+- { id: MM_SONG_NOTE_TP_FIRE, name: "a <C2>Bolero of Fire Note" }
+- { id: MM_SONG_NOTE_TP_WATER, name: "a <C2>Serenade of Water Note" }
+- { id: MM_SONG_NOTE_TP_SPIRIT, name: "a <C2>Requiem of Spirit Note" }
+- { id: MM_SONG_NOTE_TP_SHADOW, name: "a <C2>Nocturne of Shadow Note" }
+- { id: MM_SONG_NOTE_TP_LIGHT, name: "a <C2>Prelude of Light Note" }
+- { id: MM_SONG_NOTE_ZELDA, name: "a <C2>Zelda's Lullaby Note" }
+- { id: MM_SONG_NOTE_SARIA, name: "a <C2>Saria's Song Note" }
 - { id: MM_REMAINS_ODOLWA, name: "<C3>Odolwa's Remains" }
 - { id: MM_REMAINS_GOHT, name: "<C3>Goht's Remains" }
 - { id: MM_REMAINS_GYORG, name: "<C3>Gyorg's Remains" }
 - { id: MM_REMAINS_TWINMOLD, name: "<C3>Twinmold's Remains" }
+- { id: MM_GS_TOKEN_SWAMP, name: "a <C0>Swamp Skulltula Token" }
+- { id: MM_GS_TOKEN_OCEAN, name: "an <C0>Ocean Skulltula Token" }
+- { id: MM_PLATINUM_TOKEN, name: "the <C0>Platinum Token" }
+- { id: MM_SMALL_KEY_WF, name: "a <C0>Small Key (Woodfall)" }
+- { id: MM_SMALL_KEY_SH, name: "a <C0>Small Key (Snowhead)" }
+- { id: MM_SMALL_KEY_GB, name: "a <C0>Small Key (Great Bay)" }
+- { id: MM_SMALL_KEY_ST, name: "a <C0>Small Key (Stone Tower)" }
+- { id: MM_BOSS_KEY_WF, name: "the <C0>Boss Key (Woodfall)" }
+- { id: MM_BOSS_KEY_SH, name: "the <C0>Boss Key (Snowhead)" }
+- { id: MM_BOSS_KEY_GB, name: "the <C0>Boss Key (Great Bay)" }
+- { id: MM_BOSS_KEY_ST, name: "the <C0>Boss Key (Stone Tower)" }
+- { id: MM_MAP_WF, name: "the <C0>Dungeon Map (Woodfall)" }
+- { id: MM_MAP_SH, name: "the <C0>Dungeon Map (Snowhead)" }
+- { id: MM_MAP_GB, name: "the <C0>Dungeon Map (Great Bay)" }
+- { id: MM_MAP_ST, name: "the <C0>Dungeon Map (Stone Tower)" }
+- { id: MM_COMPASS_WF, name: "the <C0>Compass (Woodfall)" }
+- { id: MM_COMPASS_SH, name: "the <C0>Compass (Snowhead)" }
+- { id: MM_COMPASS_GB, name: "the <C0>Compass (Great Bay)" }
+- { id: MM_COMPASS_ST, name: "the <C0>Compass (Stone Tower)" }
+- { id: MM_OCARINA_FAIRY, name: "the <C1>Fairy Ocarina" }
+- { id: MM_HOOKSHOT_SHORT, name: "the <C1>Short Hookshot" }
+- { id: MM_WALLET, name: "the <C1>Child Wallet" }
+- { id: MM_WALLET4, name: "the <C1>Colossal Wallet" }
+- { id: MM_OWL_GREAT_BAY, name: "an <C2>Owl Statue (Great Bay)" }
+- { id: MM_OWL_ZORA_CAPE, name: "an <C2>Owl Statue (Zora Cape)" }
+- { id: MM_OWL_SNOWHEAD, name: "an <C2>Owl Statue (Snowhead)" }
+- { id: MM_OWL_MOUNTAIN_VILLAGE, name: "an <C2>Owl Statue (Mountain Village)" }
+- { id: MM_OWL_CLOCK_TOWN, name: "an <C2>Owl Statue (Clock Town)" }
+- { id: MM_OWL_MILK_ROAD, name: "an <C2>Owl Statue (Milk Road)" }
+- { id: MM_OWL_WOODFALL, name: "an <C2>Owl Statue (Woodfall)" }
+- { id: MM_OWL_SOUTHERN_SWAMP, name: "an <C2>Owl Statue (Southern Swamp)" }
+- { id: MM_OWL_IKANA_CANYON, name: "an <C2>Owl Statue (Ikana Canyon)" }
+- { id: MM_OWL_STONE_TOWER, name: "an <C2>Owl Statue (Stone Tower)" }
+- { id: MM_OWL_HIDDEN, name: "an <C2>Owl Statue (Hidden)" }
+- { id: MM_WALLET5, name: "the <C1>Bottomless Wallet" }
+- { id: MM_SLINGSHOT, name: "the <C1>Fairy Slingshot" }
+- { id: MM_DEKU_SEEDS_5, name: "<C0>5 Deku Seeds" }
+- { id: MM_DEKU_SEEDS_30, name: "<C0>30 Deku Seeds" }
+- { id: MM_BULLET_BAG2, name: "the <C1>Large Bullet Bag" }
+- { id: MM_BULLET_BAG3, name: "the <C1>Largest Bullet Bag" }
+- { id: MM_SOUL_ENEMY_OCTOROK, name: "the <C1>Soul of Octoroks" }
+- { id: MM_SOUL_ENEMY_WALLMASTER, name: "the <C1>Soul of Wallmasters" }
+- { id: MM_SOUL_ENEMY_DODONGO, name: "the <C1>Soul of Dodongos" }
+- { id: MM_SOUL_ENEMY_KEESE, name: "the <C1>Soul of Keeses" }
+- { id: MM_SOUL_ENEMY_TEKTITE, name: "the <C1>Soul of Tektites" }
+- { id: MM_SOUL_ENEMY_PEAHAT, name: "the <C1>Soul of Peahats" }
+- { id: MM_SOUL_ENEMY_LIZALFOS_DINOLFOS, name: "the <C1>Soul of Lizalfos/Dinolfos" }
+- { id: MM_SOUL_ENEMY_SKULLTULA, name: "the <C1>Soul of Skulltulas" }
+- { id: MM_SOUL_ENEMY_ARMOS, name: "the <C1>Soul of Armos" }
+- { id: MM_SOUL_ENEMY_DEKU_BABA, name: "the <C1>Soul of Deku Babas" }
+- { id: MM_SOUL_ENEMY_DEKU_SCRUB, name: "the <C1>Soul of Deku Scrubs" }
+- { id: MM_SOUL_ENEMY_BUBBLE, name: "the <C1>Soul of Bubbles" }
+- { id: MM_SOUL_ENEMY_BEAMOS, name: "the <C1>Soul of Beamos" }
+- { id: MM_SOUL_ENEMY_REDEAD_GIBDO, name: "the <C1>Soul of ReDeads/Gibdos" }
+- { id: MM_SOUL_ENEMY_SKULLWALLTULA, name: "the <C1>Soul of Skullwalltulas" }
+- { id: MM_SOUL_ENEMY_SHELL_BLADE, name: "the <C1>Soul of Shell Blades" }
+- { id: MM_SOUL_ENEMY_LIKE_LIKE, name: "the <C1>Soul of Like-Likes" }
+- { id: MM_SOUL_ENEMY_IRON_KNUCKLE, name: "the <C1>Soul of Iron Knuckles" }
+- { id: MM_SOUL_ENEMY_FREEZARD, name: "the <C1>Soul of Freezards" }
+- { id: MM_SOUL_ENEMY_WOLFOS, name: "the <C1>Soul of Wolfos" }
+- { id: MM_SOUL_ENEMY_GUAY, name: "the <C1>Soul of Guays" }
+- { id: MM_SOUL_ENEMY_FLYING_POT, name: "the <C1>Soul of Flying Pots" }
+- { id: MM_SOUL_ENEMY_FLOORMASTER, name: "the <C1>Soul of Floormasters" }
+- { id: MM_SOUL_ENEMY_CHUCHU, name: "the <C1>Soul of Chuchus" }
+- { id: MM_SOUL_ENEMY_DEEP_PYTHON, name: "the <C1>Soul of Deep Pythons" }
+- { id: MM_SOUL_ENEMY_STALCHILD, name: "the <C1>Soul of Stalchildren" }
+- { id: MM_SOUL_ENEMY_LEEVER, name: "the <C1>Soul of Leevers" }
+- { id: MM_SOUL_ENEMY_SKULLFISH, name: "the <C1>Soul of Skullfish" }
+- { id: MM_SOUL_ENEMY_DEXIHAND, name: "the <C1>Soul of Dexihands" }
+- { id: MM_SOUL_ENEMY_DRAGONFLY, name: "the <C1>Soul of Dragonflies" }
+- { id: MM_SOUL_ENEMY_EENO, name: "the <C1>Soul of Eenos" }
+- { id: MM_SOUL_ENEMY_EYEGORE, name: "the <C1>Soul of Eyegores" }
+- { id: MM_SOUL_ENEMY_HIPLOOP, name: "the <C1>Soul of Hiploops" }
+- { id: MM_SOUL_ENEMY_REAL_BOMBCHU, name: "the <C1>Soul of Real Bombchu" }
+- { id: MM_SOUL_ENEMY_TAKKURI, name: "the <C1>Soul of Takkuri" }
+- { id: MM_SOUL_ENEMY_BOE, name: "the <C1>Soul of Boes" }
+- { id: MM_SOUL_ENEMY_NEJIRON, name: "the <C1>Soul of Nejirons" }
+- { id: MM_SOUL_ENEMY_BIO_BABA, name: "the <C1>Soul of Bio Babas" }
+- { id: MM_SOUL_ENEMY_GARO, name: "the <C1>Soul of Garo" }
+- { id: MM_SOUL_ENEMY_WIZZROBE, name: "the <C1>Soul of Wizzrobes" }
+- { id: MM_SOUL_ENEMY_GOMESS, name: "the <C1>Soul of Gomess" }
+- { id: MM_SOUL_ENEMY_GEKKO, name: "the <C1>Soul of Gekkos" }
+- { id: MM_SOUL_ENEMY_BAD_BAT, name: "the <C1>Soul of Bad Bats" }
+- { id: MM_SOUL_ENEMY_SNAPPER, name: "the <C1>Soul of Snappers" }
+- { id: MM_SOUL_ENEMY_WART, name: "the <C1>Soul of Warts" }
+- { id: MM_SOUL_ENEMY_CAPTAIN_KEETA, name: "the <C1>Soul of Captain Keeta" }
+- { id: MM_SOUL_ENEMY_THIEVES, name: "the <C1>Soul of the Fighting Pirates" }
+- { id: MM_SOUL_ENEMY_POE, name: "the <C1>Soul of Poes" }
+- { id: MM_SOUL_BOSS_ODOLWA, name: "the <C1>Soul of Odolwa" }
+- { id: MM_SOUL_BOSS_GOHT, name: "the <C1>Soul of Goht" }
+- { id: MM_SOUL_BOSS_GYORG, name: "the <C1>Soul of Gyorg" }
+- { id: MM_SOUL_BOSS_TWINMOLD, name: "the <C1>Soul of Twinmold" }
+- { id: MM_SOUL_BOSS_IGOS, name: "the <C1>Soul of Igos" }
+- { id: MM_SOUL_NPC_AROMA, name: "the <C1>Soul of Madame Aroma" }
+- { id: MM_SOUL_NPC_SHOOTING_GALLERY_OWNER, name: "the <C1>Soul of Town Archery Owner" }
+- { id: MM_SOUL_NPC_BAZAAR_SHOPKEEPER, name: "the <C1>Soul of Swamp Archery Owner" }
+- { id: MM_SOUL_NPC_GORON, name: "the <C1>Soul of Gorons" }
+- { id: MM_SOUL_NPC_GORON_CHILD, name: "the <C1>Soul of Baby Goron" }
+- { id: MM_SOUL_NPC_BOMBCHU_SHOPKEEPER, name: "the <C1>Soul of Bombs Shopkeeper" }
+- { id: MM_SOUL_NPC_BOMBERS, name: "the <C1>Soul of Bombers' Kids" }
+- { id: MM_SOUL_NPC_BUTLER_DEKU, name: "the <C1>Soul of Deku Butler" }
+- { id: MM_SOUL_NPC_CITIZEN, name: "the <C1>Soul of Citizens" }
+- { id: MM_SOUL_NPC_COMPOSER_BROS, name: "the <C1>Soul of Composer Bros" }
+- { id: MM_SOUL_NPC_DAMPE, name: "the <C1>Soul of Dampe" }
+- { id: MM_SOUL_NPC_DEKU_KING, name: "the <C1>Soul of Deku King" }
+- { id: MM_SOUL_NPC_DEKU_PRINCESS, name: "the <C1>Soul of Deku Princess" }
+- { id: MM_SOUL_NPC_PLAYGROUND_SCRUBS, name: "the <C1>Soul of Playground Scrubs" }
+- { id: MM_SOUL_NPC_GORON_ELDER, name: "the <C1>Soul of Goron Elder" }
+- { id: MM_SOUL_NPC_CHEST_GAME_OWNER, name: "the <C1>Soul of Fisherman" }
+- { id: MM_SOUL_NPC_GORON_SHOPKEEPER, name: "the <C1>Soul of Goron Shopkeeper" }
+- { id: MM_SOUL_NPC_HONEY_DARLING, name: "the <C1>Soul of Honey & Darling" }
+- { id: MM_SOUL_NPC_TOTO, name: "the <C1>Soul of Toto" }
+- { id: MM_SOUL_NPC_RUTO, name: "the <C1>Soul of Lulu" }
+- { id: MM_SOUL_NPC_ZORA_MUSICIANS, name: "the <C1>Soul of Zora Musicians" }
+- { id: MM_SOUL_NPC_KAFEI, name: "the <C1>Soul of Kafei" }
+- { id: MM_SOUL_NPC_KEATON, name: "the <C1>Soul of Keaton" }
+- { id: MM_SOUL_NPC_KOUME_KOTAKE, name: "the <C1>Soul of Koume & Kotake" }
+- { id: MM_SOUL_NPC_MAYOR_DOTOUR, name: "the <C1>Soul of Mayor Dotour" }
+- { id: MM_SOUL_NPC_MEDIGORON, name: "the <C1>Soul of Keg Trial Goron" }
+- { id: MM_SOUL_NPC_BIGGORON, name: "the <C1>Soul of Biggoron" }
+- { id: MM_SOUL_NPC_TALON, name: "the <C1>Soul of Mr. Barten" }
+- { id: MM_SOUL_NPC_ASTRONOMER, name: "the <C1>Soul of Astronomer" }
+- { id: MM_SOUL_NPC_POE_COLLECTOR, name: "the <C1>Soul of Poe Hut Owner" }
+- { id: MM_SOUL_NPC_BLACKSMITHS, name: "the <C1>Soul of Blacksmiths" }
+- { id: MM_SOUL_NPC_BOMBCHU_BOWLING_LADY, name: "the <C1>Soul of Chest Game Lady" }
+- { id: MM_SOUL_NPC_TINGLE, name: "the <C1>Soul of Tingle" }
+- { id: MM_SOUL_NPC_TOILET_HAND, name: "the <C1>Soul of Toilet Hand" }
+- { id: MM_SOUL_NPC_FISHING_POND_OWNER, name: "the <C1>Soul of Trading Post Owner" }
+- { id: MM_SOUL_NPC_ROOFTOP_MAN, name: "the <C1>Soul of the Part-Timer" }
+- { id: MM_SOUL_NPC_ZORA, name: "the <C1>Soul of Zoras" }
+- { id: MM_SOUL_NPC_ZORA_SHOPKEEPER, name: "the <C1>Soul of Zora Shopkeeper" }
+- { id: MM_SOUL_NPC_MALON, name: "the <C1>Soul of Romani/Cremia" }
+- { id: MM_SOUL_NPC_BEAN_SALESMAN, name: "the <C1>Soul of the Bean Salesman" }
+- { id: MM_SOUL_NPC_CARPENTERS, name: "the <C1>Soul of Carpenters" }
+- { id: MM_SOUL_NPC_ANJU, name: "the <C1>Soul of Anju" }
+- { id: MM_SOUL_NPC_GURU_GURU, name: "the <C1>Soul of Guru-Guru" }
+- { id: MM_SOUL_NPC_SCIENTIST, name: "the <C1>Soul of the Scientist" }
+- { id: MM_SOUL_NPC_GORMAN, name: "the <C1>Soul of Gorman & Bros." }
+- { id: MM_SOUL_NPC_GROG, name: "the <C1>Soul of Grog" }
+- { id: MM_SOUL_NPC_DOG_LADY, name: "the <C1>Soul of the Dog Lady" }
+- { id: MM_SOUL_NPC_CARPET_MAN, name: "the <C1>Soul of Swordsman" }
+- { id: MM_SOUL_NPC_OLD_HAG, name: "the <C1>Soul of Anju's Grandmother" }
+- { id: MM_SOUL_NPC_TOURIST_CENTER, name: "the <C1>Soul of Boat Cruise Man" }
+- { id: MM_SOUL_NPC_BANKER, name: "the <C1>Soul of the Banker" }
+- { id: MM_SOUL_NPC_MOON_CHILDREN, name: "the <C1>Soul of Moon Children" }
+- { id: MM_SOUL_NPC_THIEVES, name: "the <C1>Soul of Patrolling Pirates and their Chief" }
+- { id: MM_SOUL_ANIMAL_CUCCO, name: "the <C1>Soul of Cuccos" }
+- { id: MM_SOUL_ANIMAL_COW, name: "the <C1>Soul of Cows" }
+- { id: MM_SOUL_ANIMAL_DOG, name: "the <C1>Soul of Dogs" }
+- { id: MM_SOUL_ANIMAL_BUTTERFLY, name: "the <C1>Soul of Butterflies" }
+- { id: MM_SOUL_MISC_GS, name: "the <C1>Soul of Gold Skulltulas" }
+- { id: MM_SOUL_MISC_BUSINESS_SCRUB, name: "the <C1>Soul of Business Scrubs" }
+- { id: MM_KEY_RING, name: "the <C0>Key Ring" }
+- { id: MM_KEY_RING_WF, name: "the <C0>Key Ring (Woodfall)" }
+- { id: MM_KEY_RING_SH, name: "the <C0>Key Ring (Snowhead)" }
+- { id: MM_KEY_RING_GB, name: "the <C0>Key Ring (Great Bay)" }
+- { id: MM_KEY_RING_ST, name: "the <C0>Key Ring (Stone Tower)" }
+- { id: MM_SKELETON_KEY, name: "the <C1>Skeleton Key" }
+- { id: MM_BUTTON_A, name: "the <C1>A Button" }
+- { id: MM_BUTTON_C_RIGHT, name: "the <C1>C-Right Button" }
+- { id: MM_BUTTON_C_LEFT, name: "the <C1>C-Left Button" }
+- { id: MM_BUTTON_C_UP, name: "the <C1>C-Up Button" }
+- { id: MM_BUTTON_C_DOWN, name: "the <C1>C-Down Button" }
+- { id: MM_BOTTLE_POTION_GREEN, name: "a <C1>bottle of Green Potion" }
+- { id: MM_BOTTLE_POTION_BLUE, name: "a <C1>bottle of Blue Potion" }
+- { id: MM_BOTTLE_FAIRY, name: "a <C1>bottled Fairy" }
 - { id: MM_POE, draw: BOTTLE_EMPTY, name: "a <C0>Poe" }
+- { id: MM_BOTTLE_POE, name: "a <C1>bottled Poe" }
+- { id: MM_BOTTLE_BIG_POE, name: "a <C1>bottled Big Poe" }
+- { id: MM_BOMBCHU_BAG, name: "the <C1>Bombchu Bag" }
+- { id: MM_BOMBCHU_BAG2, name: "the <C1>Big Bombchu Bag" }
+- { id: MM_BOMBCHU_BAG3, name: "the <C1>Biggest Bombchu Bag" }
+- { id: MM_BOMBCHU_BAG_FIRST_1, name: "the <C1>Bombchu Bag" }
+- { id: MM_BOMBCHU_BAG_FIRST_5, name: "the <C1>Bombchu Bag" }
+- { id: MM_BOMBCHU_BAG_FIRST_10, name: "the <C1>Bombchu Bag" }
+- { id: MM_BOMBCHU_BAG_FIRST_20, name: "the <C1>Bombchu Bag" }
+- { id: MM_FAIRY_BIG, name: "a <C0>Big Fairy" }
+- { id: MM_SPELL_FIRE, name: "<C1>Din's Fire" }
+- { id: MM_SPELL_WIND, name: "<C1>Farore's Wind" }
+- { id: MM_SPELL_LOVE, name: "<C1>Nayru's Love" }
+- { id: MM_BOOTS_IRON, name: "the <C1>Iron Boots" }
+- { id: MM_BOOTS_HOVER, name: "the <C1>Hover Boots" }
+- { id: MM_TUNIC_GORON, name: "the <C1>Goron Tunic" }
+- { id: MM_TUNIC_ZORA, name: "the <C1>Zora Tunic" }
+- { id: MM_SCALE_BRONZE, name: "the <C1>Bronze Scale" }
+- { id: MM_SCALE_SILVER, name: "the <C1>Silver Scale" }
+- { id: MM_SCALE_GOLDEN, name: "the <C1>Golden Scale" }
+- { id: MM_GORON_BRACELET, name: "the <C1>Goron's Bracelet" }
+- { id: MM_SILVER_GAUNTLETS, name: "the <C1>Silver Gauntlets" }
+- { id: MM_GOLDEN_GAUNTLETS, name: "the <C1>Golden Gauntlets" }
+- { id: MM_CLOCK1, name: "a <C1>Clock (Day 1)" }
+- { id: MM_CLOCK2, name: "a <C1>Clock (Night 1)" }
+- { id: MM_CLOCK3, name: "a <C1>Clock (Day 2)" }
+- { id: MM_CLOCK4, name: "a <C1>Clock (Night 2)" }
+- { id: MM_CLOCK5, name: "a <C1>Clock (Day 3)" }
+- { id: MM_CLOCK6, name: "a <C1>Clock (Night 3)" }
+- { id: MM_HAMMER, name: "the <C1>Megaton Hammer" }
+- { id: MM_BOOMERANG, name: "the <C1>Boomerang" }
+- { id: MM_SWORD_MASTER, name: "the <C1>Master Sword" }
+- { id: MM_SWORD_KNIFE, name: "the <C1>Giant's Knife" }
+- { id: MM_SWORD_BIGGORON, name: "<C1>Biggoron's Sword" }
+- { id: MM_SHIELD_HYLIAN, name: "the <C1>Hylian Shield" }
+- { id: MM_PROGRESSIVE_SHIELD_HYLIAN, name: "the <C1>Progressive Hylian Shield" }
+- { id: MM_STICK_UPGRADE, name: "the <C1>Deku Stick Capacity" }
+- { id: MM_STICK_UPGRADE2, name: "the <C1>Deku Stick Upgrade" }
+- { id: MM_STICK_UPGRADE3, name: "the <C1>Second Deku Stick Upgrade" }
+- { id: MM_NUT_UPGRADE, name: "the <C1>Deku Nut Capacity" }
+- { id: MM_NUT_UPGRADE2, name: "the <C1>Deku Nut Upgrade" }
+- { id: MM_NUT_UPGRADE3, name: "the <C1>Second Deku Nut Upgrade" }
+- { id: MM_STONE_OF_AGONY, name: "the <C1>Stone of Agony" }
+- { id: MM_BOTTLE_RUTO_LETTER, name: "<C1>Ruto's Letter" }
+- { id: MM_BOTTLE_BLUE_FIRE, name: "a <C1>Bottle of Blue Fire" }
+- { id: MM_BLUE_FIRE, name: "some <C0>Blue Fire" }
+- { id: MM_RUSTY_KEY_TOURIST_INFORMATION, name: "a <C1>Rusty Key (Tourist Information)" }
+- { id: MM_RUSTY_KEY_POTION_SHOP, name: "a <C1>Rusty Key (Kotake's Potion Shop)" }
+- { id: MM_RUSTY_KEY_POST_OFFICE, name: "a <C1>Rusty Key (Post Office)" }
+- { id: MM_RUSTY_KEY_SWORDSMAN_SCHOOL, name: "a <C1>Rusty Key (Swordsman's School)" }
+- { id: MM_RUSTY_KEY_LOTTERY, name: "a <C1>Rusty Key (Lottery)" }
+- { id: MM_RUSTY_KEY_BOMB_SHOP, name: "a <C1>Rusty Key (Bomb Shop)" }
+- { id: MM_RUSTY_KEY_TRADING_POST, name: "a <C1>Rusty Key (Trading Post)" }
+- { id: MM_RUSTY_KEY_CURIOSITY_SHOP, name: "a <C1>Rusty Key (Curiosity Shop)" }
+- { id: MM_RUSTY_KEY_KAFEI_HIDEOUT, name: "a <C1>Rusty Key (Kafei's Hideout)" }
+- { id: MM_RUSTY_KEY_TOWN_ARCHERY, name: "a <C1>Rusty Key (Clock Town Shooting Gallery)" }
+- { id: MM_RUSTY_KEY_SWAMP_ARCHERY, name: "a <C1>Rusty Key (Swamp Shooting Gallery)" }
+- { id: MM_RUSTY_KEY_OBSERVATORY, name: "a <C1>Rusty Key (Astral Observatory)" }
+- { id: MM_RUSTY_KEY_BLACKSMITH, name: "a <C1>Rusty Key (Mountain Smithy)" }
+- { id: MM_RUSTY_KEY_MUSIC_HOUSE, name: "a <C1>Rusty Key (Music Box House)" }
+- { id: MM_RUSTY_KEY_LABORATORY, name: "a <C1>Rusty Key (Marine Research Lab)" }
+- { id: MM_RUSTY_KEY_BENEATH_GRAVEYARD, name: "a <C1>Rusty Key (Beneath the Graveyard)" }
+- { id: MM_RUSTY_KEY_DAMPE_HOUSE, name: "a <C1>Rusty Key (Dampe's House)" }
+- { id: MM_RUSTY_KEY_MAYOR_RESIDENCE, name: "a <C1>Rusty Key (Mayor's Residence)" }
+- { id: MM_RUSTY_KEY_MAYOR_RESIDENCE_OFFICE, name: "a <C1>Rusty Key (Mayor's Residence Office)" }
+- { id: MM_RUSTY_KEY_MAYOR_RESIDENCE_SALON, name: "a <C1>Rusty Key (Mayor's Residence Salon)" }
+- { id: MM_RUSTY_KEY_MAYOR_RESIDENCE_KAFEI, name: "a <C1>Rusty Key (Mayor's Residence Bedroom)" }
+- { id: MM_RUSTY_KEY_TREASURE_CHEST_GAME, name: "a <C1>Rusty Key (Clock Town Chest Game)" }
+- { id: MM_RUSTY_KEY_HONEY_DARLING, name: "a <C1>Rusty Key (Honey & Darling)" }
+- { id: MM_RUSTY_KEY_MILK_BAR, name: "a <C1>Rusty Key (Milk Bar)" }
+- { id: MM_RUSTY_KEY_DOG_RACETRACK, name: "a <C1>Rusty Key (Doggy Racetrack)" }
+- { id: MM_RUSTY_KEY_CUCCO_SHACK, name: "a <C1>Rusty Key (Cucco Shack)" }
+- { id: MM_RUSTY_KEY_RANCH_HOUSE, name: "a <C1>Rusty Key (Romani Ranch House)" }
+- { id: MM_RUSTY_KEY_RANCH_BARN, name: "a <C1>Rusty Key (Romani Ranch Barn)" }
+- { id: MM_RUSTY_KEY_RANCH_HOUSE_ROOM, name: "a <C1>Rusty Key (Romani Ranch Bedroom)" }
+- { id: MM_RUSTY_KEY_ZORA_SHOP, name: "a <C1>Rusty Key (Zora Shop)" }
+- { id: MM_RUSTY_KEY_ZORA_JAPAS_ROOM, name: "a <C1>Rusty Key (Japas' Room)" }
+- { id: MM_RUSTY_KEY_ZORA_TIJO_ROOM, name: "a <C1>Rusty Key (Tijo's Room)" }
+- { id: MM_RUSTY_KEY_ZORA_LULU_ROOM, name: "a <C1>Rusty Key (Lulu's Room)" }
+- { id: MM_RUSTY_KEY_ZORA_EVAN_ROOM, name: "a <C1>Rusty Key (Evan's Room)" }
+- { id: MM_RUSTY_KEY_STOCK_POT_INN, name: "a <C1>Rusty Key (Stock Pot Inn)" }
+- { id: MM_RUSTY_KEY_STOCK_POT_INN_ROOF, name: "a <C1>Rusty Key (Stock Pot Inn Roof)" }
+- { id: MM_RUSTY_KEY_GRANDMA_ROOM, name: "a <C1>Rusty Key (Grandma's Room)" }
+- { id: MM_RUSTY_KEY_STOCK_POT_INN_STAFF_ROOM, name: "a <C1>Rusty Key (Stock Pot Inn Staff Room)" }
+- { id: MM_RUSTY_KEY_STOCK_POT_INN_DORMITORY, name: "a <C1>Rusty Key (Stock Pot Inn Dormitory)" }
+- { id: MM_SHOVEL, name: "the <C1>Shovel" }
+- { id: MM_MASK_MAJORA, name: "<C3>Majora's Mask" }
+- { id: MM_SOLD_OUT }
+- { id: NOTHING, name: "<C0>Nothing" }
