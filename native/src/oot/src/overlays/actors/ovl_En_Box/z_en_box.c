@@ -18,6 +18,8 @@
 #include "z64play.h"
 #include "z64player.h"
 #include "z64save.h"
+#include <combo/item.h>
+#include <combo/actor.h>
 
 #include "assets/objects/object_box/object_box.h"
 
@@ -220,6 +222,21 @@ static InitChainEntry sInitChain[] = {
 };
 
 static UNK_TYPE sUnused;
+
+static void EnBox_ItemQuery(EnBox* this, PlayState* play, ItemQuery* out)
+{
+    ItemQuery q = ITEM_QUERY_INIT;
+
+    q.gi = sChestItems[PARAMS_GET_U(this->dyna.actor.params, 5, 7)];
+
+    if (play->sceneId != SCENE_TREASURE_BOX_SHOP || q.gi == GI_OOT_TC_HEART_PIECE) {
+        q.ovType = OV_CHEST;
+        q.sceneId = play->sceneId;
+        q.id = PARAMS_GET_U(this->dyna.actor.params, 0, 5);
+    }
+
+    *out = q;
+}
 
 void EnBox_SetupAction(EnBox* this, EnBoxActionFunc actionFunc) {
     this->actionFunc = actionFunc;
@@ -539,6 +556,7 @@ void EnBox_AppearAnimation(EnBox* this, PlayState* play) {
  * Chest is ready to be open
  */
 void EnBox_WaitOpen(EnBox* this, PlayState* play) {
+    ItemQuery q;
     f32 frameCount;
     AnimationHeader* anim;
     s32 linkAge;
@@ -576,7 +594,8 @@ void EnBox_WaitOpen(EnBox* this, PlayState* play) {
         Actor_WorldToActorCoords(&this->dyna.actor, &sp4C, &player->actor.world.pos);
         if (sp4C.z > -50.0f && sp4C.z < 0.0f && fabsf(sp4C.y) < 10.0f && fabsf(sp4C.x) < 20.0f &&
             Player_IsFacingActor(&this->dyna.actor, 0x3000, play)) {
-            Actor_OfferGetItemNearby(&this->dyna.actor, play, -sChestItems[PARAMS_GET_U(this->dyna.actor.params, 5, 7)]);
+            EnBox_ItemQuery(this, play, &q);
+            Actor_OfferGetItemQueryChest(&this->dyna.actor, play, &q, 50.f, 10.f);
         }
         if (Flags_GetTreasure(play, PARAMS_GET_U(this->dyna.actor.params, 0, 5))) {
             EnBox_SetupAction(this, EnBox_Open);

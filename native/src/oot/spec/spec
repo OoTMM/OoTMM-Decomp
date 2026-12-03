@@ -887,6 +887,7 @@ beginseg
     name "ovl_player_actor"
     compress
     include "$(BUILD_DIR)/src/overlays/actors/ovl_player_actor/z_player.o"
+    include "$(BUILD_DIR)/src/z64/ovl/player.o"
     include "$(BUILD_DIR)/src/overlays/actors/ovl_player_actor/ovl_player_actor_reloc.o"
 endseg
 

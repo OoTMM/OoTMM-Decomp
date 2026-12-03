@@ -48,6 +48,8 @@
 
 #pragma increment_block_number "n64-us:128"
 
+void Player_UpdateCurrentGetItemDraw(Player* this, PlayState* play);
+
 void Player_Init(Actor* thisx, PlayState* play);
 void Player_Destroy(Actor* thisx, PlayState* play);
 void Player_Update(Actor* thisx, PlayState* play);
@@ -2560,11 +2562,6 @@ GetItemEntry sGetItemTable[GI_MAX - 1] = {
     GET_ITEM(ITEM_TINGLE_MAP, OBJECT_GI_FIELDMAP, GID_TINGLE_MAP, 0xB9, GIFIELD(GIFIELD_20 | GIFIELD_NO_COLLECTIBLE, 0),
              CHEST_ANIM_LONG),
 };
-
-// Player_UpdateCurrentGetItemDrawId?
-void func_8082ECE0(Player* this) {
-    this->drawGetItem = this->getItemId;
-}
 
 typedef enum FidgetType {
     /* 0x0 */ FIDGET_LOOK_AROUND,
@@ -9484,19 +9481,8 @@ s32 Player_ActionHandler_2(Player* this, PlayState* play) {
                             GetItemEntry* giEntry = &sGetItemTable[-this->getItemId - 1];
                             EnBox* chest = (EnBox*)interactRangeActor;
 
-                            if ((giEntry->itemId != ITEM_NONE) &&
-                                (((Item_CheckObtainability(giEntry->itemId) == ITEM_NONE) &&
-                                  (giEntry->field & GIFIELD_40)) ||
-                                 (((Item_CheckObtainability(giEntry->itemId) != ITEM_NONE)) &&
-                                  (giEntry->field & GIFIELD_20)))) {
-                                this->getItemId =
-                                    (giEntry->itemId == ITEM_MASK_CAPTAIN) ? -GI_MM_RECOVERY_HEART : -GI_MM_RUPEE_BLUE;
-                                giEntry = &sGetItemTable[-this->getItemId - 1];
-                            }
-
                             Player_SetupWaitForPutAway(play, this, func_80837C78);
-                            this->stateFlags1 |=
-                                (PLAYER_STATE1_400 | PLAYER_STATE1_CARRYING_ACTOR | PLAYER_STATE1_20000000);
+                            this->stateFlags1 |= (PLAYER_STATE1_400 | PLAYER_STATE1_CARRYING_ACTOR | PLAYER_STATE1_20000000);
                             func_80838830(this, giEntry->objectId);
 
                             this->actor.world.pos.x =
@@ -17155,7 +17141,7 @@ void Player_Action_60(Player* this, PlayState* play) {
         }
     } else {
         if ((this->stateFlags1 & PLAYER_STATE1_400) && PlayerAnimation_OnFrame(&this->skelAnime, 10.0f)) {
-            func_8082ECE0(this);
+            Player_UpdateCurrentGetItemDraw(this, play);
             func_8082DC64(play, this);
         } else if (PlayerAnimation_OnFrame(&this->skelAnime, 5.0f)) {
             Player_AnimSfx_PlayVoice(this, NA_SE_VO_LI_BREATH_DRINK);
@@ -17611,7 +17597,7 @@ void Player_Action_65(Player* this, PlayState* play) {
         }
 
         if (PlayerAnimation_OnFrame(&this->skelAnime, 21.0f)) {
-            func_8082ECE0(this);
+            Player_UpdateCurrentGetItemDraw(this, play);
         }
     }
 }

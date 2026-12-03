@@ -151,6 +151,7 @@ typedef struct struct_80854B18 {
     };
 } struct_80854B18; // size = 0x08
 
+void Player_UpdateCurrentGetItemDraw(Player* this, PlayState* play);
 void Player_InitItemAction(PlayState* play, Player* this, s8 itemAction);
 
 void Player_InitDefaultIA(PlayState* play, Player* this);
@@ -2228,10 +2229,6 @@ int func_808332B8(Player* this) {
 
 s32 func_808332E4(Player* this) {
     return (this->stateFlags1 & PLAYER_STATE1_USING_BOOMERANG);
-}
-
-void func_808332F4(Player* this, PlayState* play) {
-    this->drawGetItem = this->getItemId;
 }
 
 /**
@@ -13719,7 +13716,7 @@ void Player_Action_8084E1EC(Player* this, PlayState* play) {
         }
     } else {
         if ((this->stateFlags1 & PLAYER_STATE1_10) && LinkAnimation_OnFrame(&this->skelAnime, 10.0f)) {
-            func_808332F4(this, play);
+            Player_UpdateCurrentGetItemDraw(this, play);
             func_80832340(play, this);
             func_80835EA4(play, 8);
         } else if (LinkAnimation_OnFrame(&this->skelAnime, 5.0f)) {
@@ -13906,7 +13903,7 @@ void Player_Action_8084E6D4(Player* this, PlayState* play) {
         }
 
         if (LinkAnimation_OnFrame(&this->skelAnime, 21.0f)) {
-            func_808332F4(this, play);
+            Player_UpdateCurrentGetItemDraw(this, play);
         }
     }
 }

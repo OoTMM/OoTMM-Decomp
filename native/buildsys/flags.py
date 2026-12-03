@@ -36,7 +36,7 @@ def gcc_object_flags(rel: str) -> list[str]:
     if rel.startswith('src/'):
         # Strings in the sources are EUC-JP in the original games
         flags.append('-fexec-charset=euc-jp')
-    if rel.startswith('src/overlays/'):
+    if rel.startswith(('src/overlays/', 'src/z64/ovl/')):
         # Overlays are relocated at runtime from fado's tables. The relocator pairs each
         # %lo with the lui (%hi) that loaded the same register, so keep %hi/%lo pairs on
         # the same register and constants inside the overlay.
