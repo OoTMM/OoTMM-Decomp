@@ -158,6 +158,7 @@ typedef struct SfxParams {
 void Audio_SetSfxBanksMute(u16 muteMask);
 void Audio_QueueSeqCmdMute(u8 channelIndex);
 void Audio_ClearBGMMute(u8 channelIndex);
+void Audio_PlaySfx(u16 sfxId);
 void Audio_PlaySfxGeneral(u16 sfxId, Vec3f* pos, u8 token, f32* freqScale, f32* vol, s8* reverbAdd);
 void Audio_ProcessSfxRequest(void);
 void Audio_ChooseActiveSfx(u8 bankId);

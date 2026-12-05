@@ -151,6 +151,7 @@ typedef struct struct_80854B18 {
     };
 } struct_80854B18; // size = 0x08
 
+s32 Player_GetItem(PlayState* play, Player* this);
 void Player_UpdateCurrentGetItemDraw(Player* this, PlayState* play);
 void Player_InitItemAction(PlayState* play, Player* this, s8 itemAction);
 
@@ -13654,55 +13655,6 @@ void func_8084DFAC(PlayState* play, Player* this) {
     Player_ApplyYawFromAnim(this);
     func_8083C0E8(this, play);
     this->yaw = this->actor.shape.rot.y;
-}
-
-s32 Player_GetItem(PlayState* play, Player* this) {
-    GetItemEntry* giEntry;
-    s32 temp1;
-    s32 temp2;
-
-    if (this->getItemId == GI_NONE) {
-        return 1;
-    }
-
-    if (this->av1.actionVar1 == 0) {
-        giEntry = &sGetItemTable[this->getItemId - 1];
-        this->av1.actionVar1 = 1;
-
-        Message_StartTextbox(play, giEntry->textId, &this->actor);
-        Item_Give(play, giEntry->itemId);
-
-        if (((this->getItemId >= GI_OOT_RUPEE_GREEN) && (this->getItemId <= GI_OOT_RUPEE_RED)) ||
-            ((this->getItemId >= GI_OOT_RUPEE_PURPLE) && (this->getItemId <= GI_OOT_RUPEE_HUGE)) ||
-            ((this->getItemId >= GI_OOT_TC_RUPEE_GREEN) && (this->getItemId <= GI_OOT_TC_RUPEE_PURPLE)) ||
-            (this->getItemId == GI_OOT_RECOVERY_HEART)) {
-            Audio_PlaySfxGeneral(NA_SE_SY_GET_BOXITEM, &gSfxDefaultPos, 4, &gSfxDefaultFreqAndVolScale,
-                                 &gSfxDefaultFreqAndVolScale, &gSfxDefaultReverb);
-        } else {
-            if ((this->getItemId == GI_OOT_HEART_CONTAINER2) || (this->getItemId == GI_OOT_HEART_CONTAINER) ||
-                ((this->getItemId == GI_OOT_HEART_PIECE) &&
-                 ((gOotSave.info.inventory.questItems & 0xF0000000) == (4 << QUEST_HEART_PIECE_COUNT)))) {
-                temp1 = NA_BGM_HEART_GET | 0x900;
-            } else {
-                temp1 = temp2 = (this->getItemId == GI_OOT_HEART_PIECE) ? NA_BGM_SMALL_ITEM_GET : NA_BGM_ITEM_GET | 0x900;
-            }
-            Audio_PlayFanfare(temp1);
-        }
-    } else {
-        if (Message_GetState(&play->msgCtx) == TEXT_STATE_CLOSING) {
-            if (this->getItemId == GI_OOT_SILVER_GAUNTLETS) {
-                play->nextEntranceIndex = ENTR_DESERT_COLOSSUS_0;
-                play->transitionTrigger = TRANS_TRIGGER_START;
-                gSaveContext.nextCutsceneIndex = 0xFFF1;
-                play->transitionType = TRANS_TYPE_SANDSTORM_END;
-                this->stateFlags1 &= ~PLAYER_STATE1_29;
-                Player_TryCsAction(play, NULL, PLAYER_CSACTION_8);
-            }
-            this->getItemId = GI_NONE;
-        }
-    }
-
-    return 0;
 }
 
 void Player_Action_8084E1EC(Player* this, PlayState* play) {

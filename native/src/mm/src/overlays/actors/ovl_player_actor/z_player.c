@@ -55,6 +55,7 @@ void Player_Destroy(Actor* thisx, PlayState* play);
 void Player_Update(Actor* thisx, PlayState* play);
 void Player_Draw(Actor* thisx, PlayState* play);
 
+s32 Player_GetItem(PlayState* play, Player* this);
 s32 Player_GrabPlayer(PlayState* play, Player* this);
 s32 Player_TryCsAction(PlayState* play, Player* this, PlayerCsAction csAction);
 void func_8085B384(Player* this, PlayState* play);
@@ -13597,60 +13598,6 @@ void func_80848294(PlayState* play, Player* this) {
     Player_Anim_ResetModelRotY(this);
     func_80839E74(this, play);
     this->yaw = this->actor.shape.rot.y;
-}
-
-s32 Player_GetItem(PlayState* play, Player* this) {
-    if (this->getItemId == GI_NONE) {
-        return true;
-    }
-
-    if (this->av1.actionVar1 == 0) {
-        GetItemEntry* giEntry = &sGetItemTable[this->getItemId - 1];
-
-        this->av1.actionVar1 = 1;
-        Message_StartTextbox(play, giEntry->textId, &this->actor);
-        Item_Give(play, giEntry->itemId);
-
-        if ((this->getItemId >= GI_MM_MASK_DEKU) && (this->getItemId <= GI_MM_MASK_KAFEI)) {
-            Audio_PlayFanfare(NA_BGM_GET_NEW_MASK);
-        } else if (((this->getItemId >= GI_MM_RUPEE_GREEN) && (this->getItemId <= GI_MM_RUPEE_RED)) ||
-                   (this->getItemId == GI_MM_RECOVERY_HEART)) {
-            Audio_PlaySfx(NA_SE_SY_GET_BOXITEM);
-        } else {
-            s32 seqId;
-
-            if ((this->getItemId == GI_MM_HEART_CONTAINER) ||
-                ((this->getItemId == GI_MM_HEART_PIECE) && EQ_MAX_QUEST_HEART_PIECE_COUNT)) {
-                seqId = NA_BGM_GET_HEART | 0x900;
-            } else {
-                s32 var_v1;
-
-                if ((this->getItemId == GI_MM_HEART_PIECE) ||
-                    ((this->getItemId >= GI_MM_RUPEE_PURPLE) && (this->getItemId <= GI_MM_RUPEE_GOLD))) {
-                    var_v1 = NA_BGM_GET_SMALL_ITEM;
-                } else {
-                    var_v1 = NA_BGM_GET_ITEM | 0x900;
-                }
-                seqId = var_v1;
-            }
-
-            Audio_PlayFanfare(seqId);
-        }
-    } else if (Message_GetState(&play->msgCtx) == TEXT_STATE_CLOSING) {
-        if (this->getItemId == GI_MM_OCARINA_OF_TIME) {
-            // zelda teaching song of time cs?
-            play->nextEntrance = ENTRANCE(CUTSCENE, 0);
-            gSaveContext.nextCutsceneIndex = 0xFFF2;
-            play->transitionTrigger = TRANS_TRIGGER_START;
-            play->transitionType = TRANS_TYPE_FADE_WHITE;
-            gSaveContext.nextTransitionType = TRANS_TYPE_FADE_WHITE;
-            this->stateFlags1 &= ~PLAYER_STATE1_20000000;
-            Player_TryCsAction(play, NULL, PLAYER_CSACTION_WAIT);
-        }
-        this->getItemId = GI_NONE;
-    }
-
-    return false;
 }
 
 AnimSfxEntry D_8085D5E0[] = {
