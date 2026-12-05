@@ -129,7 +129,6 @@ typedef int ItemID;
 
 #define ITEM_SWORD_CS   0xFC
 #define ITEM_NONE_FE    0xFE
-#define ITEM_NONE       0xFF
 
 #define ITEM_TRADE_CHILD ITEM_WEIRD_EGG
 #define ITEM_TRADE_ADULT ITEM_POCKET_EGG
