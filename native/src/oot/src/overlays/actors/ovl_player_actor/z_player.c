@@ -1791,20 +1791,12 @@ void Player_DetachHeldActor(PlayState* play, Player* this) {
         this->interactRangeActor = NULL;
         heldActor->parent = NULL;
         this->stateFlags1 &= ~PLAYER_STATE1_CARRYING_ACTOR;
-#if OOT_VERSION < NTSC_1_1
-        if (Player_GetExplosiveHeld(this) >= 0) {
-            Player_InitItemAction(play, this, PLAYER_IA_NONE);
-            this->heldItemId = ITEM_NONE_FE;
-        }
-#endif
     }
 
-#if OOT_VERSION >= NTSC_1_1
     if (Player_GetExplosiveHeld(this) >= 0) {
         Player_InitItemAction(play, this, PLAYER_IA_NONE);
         this->heldItemId = ITEM_NONE_FE;
     }
-#endif
 }
 
 void func_80832440(PlayState* play, Player* this) {
