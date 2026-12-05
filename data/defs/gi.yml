@@ -61,8 +61,34 @@
 - { id: OOT_HEART_CONTAINER, draw: HEART_CONTAINER, name: "a <C0>Heart Container" }
 - { id: OOT_HEART_PIECE, draw: HEART_PIECE, name: "a <C0>Piece of Heart" }
 - { id: OOT_BOSS_KEY, draw: BOSS_KEY, name: "the <C0>Boss Key" }
+- { id: OOT_BOSS_KEY_FOREST, draw: BOSS_KEY, name: "the <C0>Boss Key (Forest)" }
+- { id: OOT_BOSS_KEY_FIRE, draw: BOSS_KEY, name: "the <C0>Boss Key (Fire)" }
+- { id: OOT_BOSS_KEY_WATER, draw: BOSS_KEY, name: "the <C0>Boss Key (Water)" }
+- { id: OOT_BOSS_KEY_SPIRIT, draw: BOSS_KEY, name: "the <C0>Boss Key (Spirit)" }
+- { id: OOT_BOSS_KEY_SHADOW, draw: BOSS_KEY, name: "the <C0>Boss Key (Shadow)" }
+- { id: OOT_BOSS_KEY_GANON, draw: BOSS_KEY, name: "the <C0>Boss Key (Ganon)" }
 - { id: OOT_COMPASS, draw: COMPASS, name: "the <C0>Compass" }
+- { id: OOT_COMPASS_DT, draw: COMPASS, name: "the <C0>Compass (Deku)" }
+- { id: OOT_COMPASS_DC, draw: COMPASS, name: "the <C0>Compass (Dodongo)" }
+- { id: OOT_COMPASS_JJ, draw: COMPASS, name: "the <C0>Compass (Jabu)" }
+- { id: OOT_COMPASS_FOREST, draw: COMPASS, name: "the <C0>Compass (Forest)" }
+- { id: OOT_COMPASS_FIRE, draw: COMPASS, name: "the <C0>Compass (Fire)" }
+- { id: OOT_COMPASS_WATER, draw: COMPASS, name: "the <C0>Compass (Water)" }
+- { id: OOT_COMPASS_SPIRIT, draw: COMPASS, name: "the <C0>Compass (Spirit)" }
+- { id: OOT_COMPASS_SHADOW, draw: COMPASS, name: "the <C0>Compass (Shadow)" }
+- { id: OOT_COMPASS_BOTW, draw: COMPASS, name: "the <C0>Compass (Well)" }
+- { id: OOT_COMPASS_IC, draw: COMPASS, name: "the <C0>Compass (Ice)" }
 - { id: OOT_MAP, draw: DUNGEON_MAP, name: "the <C0>Dungeon Map" }
+- { id: OOT_MAP_DT, draw: DUNGEON_MAP, name: "the <C0>Dungeon Map (Deku)" }
+- { id: OOT_MAP_DC, draw: DUNGEON_MAP, name: "the <C0>Dungeon Map (Dodongo)" }
+- { id: OOT_MAP_JJ, draw: DUNGEON_MAP, name: "the <C0>Dungeon Map (Jabu)" }
+- { id: OOT_MAP_FOREST, draw: DUNGEON_MAP, name: "the <C0>Dungeon Map (Forest)" }
+- { id: OOT_MAP_FIRE, draw: DUNGEON_MAP, name: "the <C0>Dungeon Map (Fire)" }
+- { id: OOT_MAP_WATER, draw: DUNGEON_MAP, name: "the <C0>Dungeon Map (Water)" }
+- { id: OOT_MAP_SPIRIT, draw: DUNGEON_MAP, name: "the <C0>Dungeon Map (Spirit)" }
+- { id: OOT_MAP_SHADOW, draw: DUNGEON_MAP, name: "the <C0>Dungeon Map (Shadow)" }
+- { id: OOT_MAP_BOTW, draw: DUNGEON_MAP, name: "the <C0>Dungeon Map (Well)" }
+- { id: OOT_MAP_IC, draw: DUNGEON_MAP, name: "the <C0>Dungeon Map (Ice)" }
 - { id: OOT_SMALL_KEY, draw: SMALL_KEY, name: "a <C0>Small Key" }
 - { id: OOT_MAGIC_JAR_SMALL, draw: MAGIC_JAR_SMALL, name: "a <C0>Small Magic Jar" }
 - { id: OOT_MAGIC_JAR_LARGE, draw: MAGIC_JAR_LARGE, name: "a <C0>Large Magic Jar" }
@@ -92,7 +118,6 @@
 - { id: OOT_SPELL_FIRE, draw: DINS_FIRE, name: "<C1>Din's Fire" }
 - { id: OOT_SPELL_WIND, draw: FARORES_WIND, name: "<C1>Farore's Wind" }
 - { id: OOT_SPELL_LOVE, draw: NAYRUS_LOVE, name: "<C1>Nayru's Love" }
-- { id: OOT_BULLET_BAG }
 - { id: OOT_BULLET_BAG2, name: "the <C1>Large Bullet Bag" }
 - { id: OOT_STICKS_5, name: "<C0>5 Deku Sticks" }
 - { id: OOT_STICKS_10, name: "<C0>10 Deku Sticks" }
@@ -187,32 +212,6 @@
 - { id: OOT_SMALL_KEY_BOTW, name: "a <C0>Small Key (Well)" }
 - { id: OOT_SMALL_KEY_GF, name: "a <C0>Small Key (Hideout)" }
 - { id: OOT_SMALL_KEY_GTG, name: "a <C0>Small Key (GTG)" }
-- { id: OOT_BOSS_KEY_FOREST, name: "the <C0>Boss Key (Forest)" }
-- { id: OOT_BOSS_KEY_FIRE, name: "the <C0>Boss Key (Fire)" }
-- { id: OOT_BOSS_KEY_WATER, name: "the <C0>Boss Key (Water)" }
-- { id: OOT_BOSS_KEY_SPIRIT, name: "the <C0>Boss Key (Spirit)" }
-- { id: OOT_BOSS_KEY_SHADOW, name: "the <C0>Boss Key (Shadow)" }
-- { id: OOT_BOSS_KEY_GANON, name: "the <C0>Boss Key (Ganon)" }
-- { id: OOT_MAP_DT, name: "the <C0>Dungeon Map (Deku)" }
-- { id: OOT_MAP_DC, name: "the <C0>Dungeon Map (Dodongo)" }
-- { id: OOT_MAP_JJ, name: "the <C0>Dungeon Map (Jabu)" }
-- { id: OOT_MAP_FOREST, name: "the <C0>Dungeon Map (Forest)" }
-- { id: OOT_MAP_FIRE, name: "the <C0>Dungeon Map (Fire)" }
-- { id: OOT_MAP_WATER, name: "the <C0>Dungeon Map (Water)" }
-- { id: OOT_MAP_SPIRIT, name: "the <C0>Dungeon Map (Spirit)" }
-- { id: OOT_MAP_SHADOW, name: "the <C0>Dungeon Map (Shadow)" }
-- { id: OOT_MAP_BOTW, name: "the <C0>Dungeon Map (Well)" }
-- { id: OOT_MAP_IC, name: "the <C0>Dungeon Map (Ice)" }
-- { id: OOT_COMPASS_DT, name: "the <C0>Compass (Deku)" }
-- { id: OOT_COMPASS_DC, name: "the <C0>Compass (Dodongo)" }
-- { id: OOT_COMPASS_JJ, name: "the <C0>Compass (Jabu)" }
-- { id: OOT_COMPASS_FOREST, name: "the <C0>Compass (Forest)" }
-- { id: OOT_COMPASS_FIRE, name: "the <C0>Compass (Fire)" }
-- { id: OOT_COMPASS_WATER, name: "the <C0>Compass (Water)" }
-- { id: OOT_COMPASS_SPIRIT, name: "the <C0>Compass (Spirit)" }
-- { id: OOT_COMPASS_SHADOW, name: "the <C0>Compass (Shadow)" }
-- { id: OOT_COMPASS_BOTW, name: "the <C0>Compass (Well)" }
-- { id: OOT_COMPASS_IC, name: "the <C0>Compass (Ice)" }
 - { id: OOT_WALLET, name: "the <C1>Child's Wallet" }
 - { id: OOT_WALLET4, name: "the <C1>Colossal Wallet" }
 - { id: OOT_TRIFORCE, name: "a <C3>Triforce Piece" }
