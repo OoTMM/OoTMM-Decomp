@@ -4,6 +4,11 @@
 #include <PR/ultratypes.h>
 #include <combo/gi.h>
 
+/* Item add helpers */
+#define ITEMADD_OOT_NORMAL  0x00
+#define ITEMADD_MM_NORMAL   0x01
+#define ITEMADD_NONE        0xff
+
 /* Items */
 #define ITEM_OOT_DEKU_STICK                             0x00
 #define ITEM_OOT_DEKU_NUT                               0x01

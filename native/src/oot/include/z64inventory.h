@@ -3,6 +3,7 @@
 
 #include "ultra64.h"
 #include "z64item.h"
+#include <combo/inventory.h>
 
 struct PlayState;
 
@@ -20,6 +21,5 @@ extern u16 gUpgradeCapacities[UPG_MAX][4];
 extern u32 gGsFlagsMasks[4];
 extern u32 gGsFlagsShifts[4];
 extern void* gItemIcons[0x82];
-extern u8 gItemSlots[56];
 
 #endif
