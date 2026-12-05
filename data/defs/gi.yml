@@ -3,11 +3,11 @@
 - { id: OOT_BOMBCHU_10, draw: OOT_BOMBCHU, name: "<C0>10 Bombchu" }
 - { id: OOT_BOW, draw: OOT_BOW, name: "the <C1>Fairy Bow" }
 - { id: OOT_SLINGSHOT, draw: SLINGSHOT, name: "the <C1>Fairy Slingshot" }
-- { id: OOT_BOOMERANG, draw: BOOMERANG, name: "the <C1>Boomerang" }
+- { id: OOT_BOOMERANG, draw: BOOMERANG, add: [OOT_NORMAL, ITEM_OOT_BOOMERANG], name: "the <C1>Boomerang" }
 - { id: OOT_STICK, draw: DEKU_STICK, name: "a <C0>Deku Stick" }
 - { id: OOT_HOOKSHOT, draw: OOT_HOOKSHOT, name: "the <C1>Hookshot" }
 - { id: OOT_LONGSHOT, draw: LONGSHOT, name: "the <C1>Longshot" }
-- { id: OOT_LENS, draw: LENS_OF_TRUTH, name: "the <C1>Lens of Truth" }
+- { id: OOT_LENS, draw: LENS_OF_TRUTH, add: [OOT_NORMAL, ITEM_OOT_LENS], name: "the <C1>Lens of Truth" }
 - { id: OOT_ZELDA_LETTER, draw: ZELDAS_LETTER, name: "<C1>Zelda's Letter" }
 - { id: OOT_OCARINA_TIME, draw: OCARINA_OF_TIME, name: "the <C1>Ocarina of Time" }
 - { id: OOT_HAMMER, draw: HAMMER, name: "the <C1>Megaton Hammer" }
@@ -111,13 +111,13 @@
 - { id: OOT_RUPEE_PURPLE, draw: RUPEE_PURPLE, name: "a <C0>Purple Rupee" }
 - { id: OOT_RUPEE_HUGE, draw: RUPEE_GOLD, name: "a <C0>Huge Rupee" }
 - { id: OOT_SWORD_BIGGORON, draw: SWORD_BIGGORON, name: "<C1>Biggoron's Sword" }
-- { id: OOT_ARROW_FIRE, draw: ARROW_FIRE, name: "the <C1>Fire Arrow" }
-- { id: OOT_ARROW_ICE, draw: ARROW_ICE, name: "the <C1>Ice Arrow" }
-- { id: OOT_ARROW_LIGHT, name: "the <C1>Light Arrow" }
+- { id: OOT_ARROW_FIRE, draw: ARROW_FIRE, add: [OOT_NORMAL, ITEM_OOT_ARROW_FIRE], name: "the <C1>Fire Arrow" }
+- { id: OOT_ARROW_ICE, draw: ARROW_ICE, add: [OOT_NORMAL, ITEM_OOT_ARROW_ICE], name: "the <C1>Ice Arrow" }
+- { id: OOT_ARROW_LIGHT, add: [OOT_NORMAL, ITEM_OOT_ARROW_LIGHT], name: "the <C1>Light Arrow" }
 - { id: OOT_GS_TOKEN, name: "a <C0>Gold Skulltula Token" }
-- { id: OOT_SPELL_FIRE, draw: DINS_FIRE, name: "<C1>Din's Fire" }
-- { id: OOT_SPELL_WIND, draw: FARORES_WIND, name: "<C1>Farore's Wind" }
-- { id: OOT_SPELL_LOVE, draw: NAYRUS_LOVE, name: "<C1>Nayru's Love" }
+- { id: OOT_SPELL_FIRE, draw: DINS_FIRE, add: [OOT_NORMAL, ITEM_OOT_SPELL_FIRE], name: "<C1>Din's Fire" }
+- { id: OOT_SPELL_WIND, draw: FARORES_WIND, add: [OOT_NORMAL, ITEM_OOT_SPELL_WIND], name: "<C1>Farore's Wind" }
+- { id: OOT_SPELL_LOVE, draw: NAYRUS_LOVE, add: [OOT_NORMAL, ITEM_OOT_SPELL_LOVE], name: "<C1>Nayru's Love" }
 - { id: OOT_BULLET_BAG2, name: "the <C1>Large Bullet Bag" }
 - { id: OOT_STICKS_5, name: "<C0>5 Deku Sticks" }
 - { id: OOT_STICKS_10, name: "<C0>10 Deku Sticks" }
@@ -544,9 +544,9 @@
 - { id: MM_BOW, draw: MM_BOW, name: "the <C1>Hero's Bow" }
 - { id: MM_QUIVER2, name: "the <C1>Big Quiver" }
 - { id: MM_QUIVER3, name: "the <C1>Biggest Quiver" }
-- { id: MM_ARROW_FIRE, draw: ARROW_FIRE, name: "the <C1>Fire Arrow" }
-- { id: MM_ARROW_ICE, draw: ARROW_ICE, name: "the <C1>Ice Arrow" }
-- { id: MM_ARROW_LIGHT, draw: ARROW_LIGHT, name: "the <C1>Light Arrow" }
+- { id: MM_ARROW_FIRE, draw: ARROW_FIRE, add: [MM_NORMAL, ITEM_MM_ARROW_FIRE], name: "the <C1>Fire Arrow" }
+- { id: MM_ARROW_ICE, draw: ARROW_ICE, add: [MM_NORMAL, ITEM_MM_ARROW_ICE], name: "the <C1>Ice Arrow" }
+- { id: MM_ARROW_LIGHT, draw: ARROW_LIGHT, add: [MM_NORMAL, ITEM_MM_ARROW_LIGHT], name: "the <C1>Light Arrow" }
 - { id: MM_NUT, draw: DEKU_NUTS, name: "a <C0>Deku Nut" }
 - { id: MM_NUTS_5, draw: DEKU_NUTS, name: "<C0>5 Deku Nuts" }
 - { id: MM_NUTS_10, draw: DEKU_NUTS, name: "<C0>10 Deku Nuts" }
@@ -575,7 +575,7 @@
 - { id: MM_MAP, draw: DUNGEON_MAP, name: "the <C0>Dungeon Map" }
 - { id: MM_COMPASS, draw: COMPASS, name: "the <C0>Compass" }
 - { id: MM_HOOKSHOT, draw: MM_HOOKSHOT, name: "the <C1>Hookshot" }
-- { id: MM_LENS, draw: LENS_OF_TRUTH, name: "the <C1>Lens of Truth" }
+- { id: MM_LENS, draw: LENS_OF_TRUTH, add: [MM_NORMAL, ITEM_MM_LENS_OF_TRUTH], name: "the <C1>Lens of Truth" }
 - { id: MM_PICTOGRAPH_BOX, draw: PICTOGRAPH_BOX, name: "the <C1>Pictograph Box" }
 - { id: MM_OCARINA_OF_TIME, draw: OCARINA_OF_TIME, name: "the <C1>Ocarina of Time" }
 - { id: MM_BOMBER_NOTEBOOK, draw: BOMBERS_NOTEBOOK, name: "the <C1>Bomber's Notebook" }
@@ -592,30 +592,30 @@
 - { id: MM_BOTTLED_GOLD_DUST, draw: SEAHORSE, name: "a <C1>bottle of Gold Dust" }
 - { id: MM_WEIRD_MUSHROOM, name: "a <C0>Magic Mushroom" }
 - { id: MM_BOTTLE_CHATEAU, draw: CHATEAU, name: "a bottle of <C0>Chateau Romani" }
-- { id: MM_MASK_DEKU, draw: MASK_DEKU, name: "the <C1>Deku Mask" }
-- { id: MM_MASK_GORON, draw: MM_MASK_GORON, name: "the <C1>Goron Mask" }
-- { id: MM_MASK_ZORA, draw: MM_MASK_ZORA, name: "the <C1>Zora Mask" }
+- { id: MM_MASK_DEKU, draw: MASK_DEKU, add: [MM_NORMAL, ITEM_MM_MASK_DEKU], name: "the <C1>Deku Mask" }
+- { id: MM_MASK_GORON, draw: MM_MASK_GORON, add: [MM_NORMAL, ITEM_MM_MASK_GORON], name: "the <C1>Goron Mask" }
+- { id: MM_MASK_ZORA, draw: MM_MASK_ZORA, add: [MM_NORMAL, ITEM_MM_MASK_ZORA], name: "the <C1>Zora Mask" }
 - { id: MM_MASK_FIERCE_DEITY, draw: MASK_FIERCE_DEITY, name: "the <C1>Fierce Deity's Mask" }
-- { id: MM_MASK_CAPTAIN, draw: MASK_CAPTAIN, name: "the <C1>Captain's Hat" }
-- { id: MM_MASK_GIANT, draw: MASK_GIANT, name: "the <C1>Giant's Mask" }
-- { id: MM_MASK_ALL_NIGHT, draw: MASK_ALL_NIGHT, name: "the <C1>All Night Mask" }
-- { id: MM_MASK_BUNNY, draw: MASK_BUNNY_HOOD, name: "the <C1>Bunny Hood" }
-- { id: MM_MASK_KEATON, draw: MASK_KEATON, name: "the <C1>Keaton Mask" }
-- { id: MM_MASK_GARO, draw: MASK_GARO, name: "the <C1>Garo's Mask" }
-- { id: MM_MASK_ROMANI, draw: MASK_ROMANI, name: "<C1>Romani's Mask" }
-- { id: MM_MASK_TROUPE_LEADER, draw: MASK_CIRCUS_LEADER, name: "the <C1>Circus Leader's Mask" }
-- { id: MM_MASK_POSTMAN, draw: MASK_POSTMAN, name: "the <C1>Postman's Hat" }
-- { id: MM_MASK_COUPLE, draw: MASK_COUPLE, name: "the <C1>Couple's Mask" }
-- { id: MM_MASK_GREAT_FAIRY, draw: MASK_GREAT_FAIRY, name: "the <C1>Great Fairy Mask" }
+- { id: MM_MASK_CAPTAIN, draw: MASK_CAPTAIN, add: [MM_NORMAL, ITEM_MM_MASK_CAPTAIN], name: "the <C1>Captain's Hat" }
+- { id: MM_MASK_GIANT, draw: MASK_GIANT, add: [MM_NORMAL, ITEM_MM_MASK_GIANT], name: "the <C1>Giant's Mask" }
+- { id: MM_MASK_ALL_NIGHT, draw: MASK_ALL_NIGHT, add: [MM_NORMAL, ITEM_MM_MASK_ALL_NIGHT], name: "the <C1>All Night Mask" }
+- { id: MM_MASK_BUNNY, draw: MASK_BUNNY_HOOD, add: [MM_NORMAL, ITEM_MM_MASK_BUNNY], name: "the <C1>Bunny Hood" }
+- { id: MM_MASK_KEATON, draw: MASK_KEATON, add: [MM_NORMAL, ITEM_MM_MASK_KEATON], name: "the <C1>Keaton Mask" }
+- { id: MM_MASK_GARO, draw: MASK_GARO, add: [MM_NORMAL, ITEM_MM_MASK_GARO], name: "the <C1>Garo's Mask" }
+- { id: MM_MASK_ROMANI, draw: MASK_ROMANI, add: [MM_NORMAL, ITEM_MM_MASK_ROMANI], name: "<C1>Romani's Mask" }
+- { id: MM_MASK_TROUPE_LEADER, draw: MASK_CIRCUS_LEADER, add: [MM_NORMAL, ITEM_MM_MASK_TROUPE_LEADER], name: "the <C1>Circus Leader's Mask" }
+- { id: MM_MASK_POSTMAN, draw: MASK_POSTMAN, add: [MM_NORMAL, ITEM_MM_MASK_POSTMAN], name: "the <C1>Postman's Hat" }
+- { id: MM_MASK_COUPLE, draw: MASK_COUPLE, add: [MM_NORMAL, ITEM_MM_MASK_COUPLE], name: "the <C1>Couple's Mask" }
+- { id: MM_MASK_GREAT_FAIRY, draw: MASK_GREAT_FAIRY, add: [MM_NORMAL, ITEM_MM_MASK_GREAT_FAIRY], name: "the <C1>Great Fairy Mask" }
 - { id: MM_MASK_GIBDO, draw: MASK_GIBDO, name: "the <C1>Gibdo Mask" }
-- { id: MM_MASK_DON_GERO, draw: MASK_DON_GERO, name: "the <C1>Don Gero's Mask" }
-- { id: MM_MASK_KAMARO, draw: MASK_KAMARO, name: "the <C1>Kamaro's Mask" }
-- { id: MM_MASK_TRUTH, draw: MASK_TRUTH, name: "the <C1>Mask of Truth" }
+- { id: MM_MASK_DON_GERO, draw: MASK_DON_GERO, add: [MM_NORMAL, ITEM_MM_MASK_DON_GERO], name: "the <C1>Don Gero's Mask" }
+- { id: MM_MASK_KAMARO, draw: MASK_KAMARO, add: [MM_NORMAL, ITEM_MM_MASK_KAMARO], name: "the <C1>Kamaro's Mask" }
+- { id: MM_MASK_TRUTH, draw: MASK_TRUTH, add: [MM_NORMAL, ITEM_MM_MASK_TRUTH], name: "the <C1>Mask of Truth" }
 - { id: MM_MASK_STONE, draw: MASK_STONE, name: "the <C1>Stone Mask" }
-- { id: MM_MASK_BREMEN, draw: MASK_BREMEN, name: "the <C1>Bremen Mask" }
-- { id: MM_MASK_BLAST, draw: MASK_BLAST, name: "the <C1>Blast Mask" }
-- { id: MM_MASK_SCENTS, draw: MASK_SCENTS, name: "the <C1>Mask of Scents" }
-- { id: MM_MASK_KAFEI, draw: MASK_KAFEIS_MASK, name: "the <C1>Kafei's Mask" }
+- { id: MM_MASK_BREMEN, draw: MASK_BREMEN, add: [MM_NORMAL, ITEM_MM_MASK_BREMEN], name: "the <C1>Bremen Mask" }
+- { id: MM_MASK_BLAST, draw: MASK_BLAST, add: [MM_NORMAL, ITEM_MM_MASK_BLAST], name: "the <C1>Blast Mask" }
+- { id: MM_MASK_SCENTS, draw: MASK_SCENTS, add: [MM_NORMAL, ITEM_MM_MASK_SCENTS], name: "the <C1>Mask of Scents" }
+- { id: MM_MASK_KAFEI, draw: MASK_KAFEIS_MASK, add: [MM_NORMAL, ITEM_MM_MASK_KAFEI], name: "the <C1>Kafei's Mask" }
 - { id: MM_MASK_GERUDO, name: "the <C1>Gerudo Mask" }
 - { id: MM_MASK_SKULL, name: "the <C1>Skull Mask" }
 - { id: MM_MASK_SPOOKY, name: "the <C1>Spooky Mask" }
