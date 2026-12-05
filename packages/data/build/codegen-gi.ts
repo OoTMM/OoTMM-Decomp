@@ -3,6 +3,7 @@ import { emit } from './helpers';
 type Gi = {
   id: string;
   draw?: string;
+  name?: string;
 };
 
 type DrawGi = {
@@ -29,12 +30,40 @@ function giHeader(gi: Gi[]): string {
   ].join('\n');
 }
 
+const TEXT_TAGS: Record<string, string> = {
+  '<C0>': 'TEXT_STR_SILVER',
+  '<C1>': 'TEXT_STR_RED',
+  '<C2>': 'TEXT_STR_PINK',
+  '<C3>': 'TEXT_STR_YELLOW',
+  '<C4>': 'TEXT_STR_BLUE',
+  '<COLOR_BLUE>': 'TEXT_STR_BLUE',
+};
+
+function itemNameStr(name: string | undefined) {
+  if (!name)
+    return '""';
+
+  const text = name.replace(/<\w+>/g, (tag) => {
+    const macro = TEXT_TAGS[tag];
+    if (!macro)
+      throw new Error(`Unknown text tag ${tag} in item name: ${name}`);
+    return `" ${macro} "`;
+  });
+
+  return `"${text}"`;
+}
+
 function giSource(gi: Gi[]): string {
   return [
     '#include <combo/drawgi.h>',
+    '#include <combo/text.h>',
     '',
     'const u8 kGetItemDrawID[] = {',
     ...gi.map((g) => `DRAWGI_${g.draw ?? 'NONE'},`),
+    '};',
+    '',
+    'const char* kGetItemNames[] = {',
+    ...gi.map(g => `${itemNameStr(g.name)},`),
     '};',
   ].join('\n');
 }
