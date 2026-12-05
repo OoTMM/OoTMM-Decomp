@@ -9,5 +9,21 @@
       },
 			"label": "Generate Seed",
 		},
+		{
+			"label": "Completion: OoT",
+			"detail": "compile_commands.json for clangd, shared code compiled as OoT",
+			"type": "shell",
+			"command": "python3 tools/compdb.py --game oot",
+			"options": { "cwd": "${workspaceFolder}/native" },
+			"problemMatcher": [],
+		},
+		{
+			"label": "Completion: MM",
+			"detail": "compile_commands.json for clangd, shared code compiled as MM",
+			"type": "shell",
+			"command": "python3 tools/compdb.py --game mm",
+			"options": { "cwd": "${workspaceFolder}/native" },
+			"problemMatcher": [],
+		},
 	]
 }

@@ -1,0 +1,7 @@
+{
+  // C: clangd (llvm-vs-code-extensions.vscode-clangd) with native/compile_commands.json,
+  // from the "Completion: OoT" / "Completion: MM" tasks. The Microsoft C/C++ IntelliSense
+  // would conflict with it.
+  "C_Cpp.intelliSenseEngine": "disabled",
+  "clangd.arguments": ["--header-insertion=never"]
+}

@@ -1,0 +1,3 @@
+Diagnostics:
+  Suppress:
+    - character_too_large
