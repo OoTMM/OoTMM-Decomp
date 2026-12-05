@@ -1,3 +1,4 @@
 Diagnostics:
   Suppress:
     - character_too_large
+  UnusedIncludes: None
