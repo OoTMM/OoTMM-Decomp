@@ -1,18 +1,20 @@
 #ifndef SAVE_H
 #define SAVE_H
 
-#include <save/oot.h>
-#include <save/mm.h>
+#include <combo/save/oot.h>
+#include <combo/save/mm.h>
+#include <combo/save/custom.h>
 
 #define SAVE_MAGIC "ZELDA OOTMM SAVE"
 
 typedef struct
 {
-    char    magic[16];
-    OotSave oot;
-    MmSave  mm;
-    u8      unused[0x6000 - sizeof(OotSave) - sizeof(MmSave) - 16 - 4];
-    u32     checksum;
+    char        magic[16];
+    OotSave     oot;
+    MmSave      mm;
+    CustomSave  custom;
+    u8          unused[0x6000 - sizeof(OotSave) - sizeof(MmSave) - 16 - 4];
+    u32         checksum;
 }
 Save;
 
@@ -32,8 +34,9 @@ extern Save gSave;
 extern SaveOptions gSaveOptions;
 extern s8 gSaveFileNum;
 
-#define gOotSave (gSave.oot)
-#define gMmSave  (gSave.mm)
+#define gOotSave        (gSave.oot)
+#define gMmSave         (gSave.mm)
+#define gCustomSave     (gSave.custom)
 
 u32  SaveRaw_Checksum(void);
 int  SaveRaw_Read(void);

@@ -1,5 +1,5 @@
-#ifndef SAVE_MM_H
-#define SAVE_MM_H
+#ifndef COMBO_SAVE_MM_H
+#define COMBO_SAVE_MM_H
 
 #include <PR/ultratypes.h>
 #include <math_structs.h>

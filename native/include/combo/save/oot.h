@@ -1,5 +1,5 @@
-#ifndef SAVE_OOT_H
-#define SAVE_OOT_H
+#ifndef COMBO_SAVE_OOT_H
+#define COMBO_SAVE_OOT_H
 
 #include <PR/ultratypes.h>
 #include <math_structs.h>
