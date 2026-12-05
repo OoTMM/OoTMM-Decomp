@@ -1,3 +1,4 @@
+import { CONFVARS } from '../lib/confvars';
 import { parseChecks } from './checks';
 import { emitGiCode } from './codegen-gi';
 import { parseDrawGi, parseEntrances, parseGi, parseHints, parseLinkAnimations, parseNpcs, parseRegions, parseScenes } from './common';
@@ -6,6 +7,18 @@ import { parseGossips } from './gossips';
 import { emit, emitJson } from './helpers';
 import { parseMacros } from './macros';
 import { parseWorld } from './world';
+
+async function codegenConfvars() {
+  const data = [
+    '#ifndef GENERATED_CONFIG_H',
+    '#define GENERATED_CONFIG_H',
+    ...CONFVARS.map((x, i) => `#define CFG_${x} i`),
+    `#define CFG_COUNT ${CONFVARS.length + 1}`,
+    '#endif'
+  ];
+
+  return emit('include/combo/data/config.h', data.join('\n'));
+}
 
 async function run() {
   const [
@@ -65,6 +78,7 @@ async function run() {
     emitJson('manifests/entrances.json', manifestEntrances),
     emit('include/combo/data/xflags.h', `#define XFLAGS_COUNT ${xflagsCount}\n#define XFLAGS_COUNT_IDS ${xflagsCountIds}\n`),
     emitGiCode(gi, drawGi),
+    codegenConfvars(),
   ]);
 }
 

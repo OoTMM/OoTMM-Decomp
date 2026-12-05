@@ -6,6 +6,7 @@ export * from './hint-locations';
 export * from './animations';
 export * from './gossips';
 export * from './entrances';
+export * from './confvars';
 
 export { default as SCENES } from '../dist/lib/data-scenes.json';
 export { default as NPC } from '../dist/lib/data-npc.json';
