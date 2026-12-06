@@ -5,9 +5,8 @@
 #include <PR/os_convert.h>
 #include <PR/os_internal_flash.h>
 #include <PR/os_internal_reg.h>
+#include <combo/util.h>
 #include "alignment.h"
-
-#define ARRAY_COUNT(x) (sizeof(x) / sizeof(x[0]))
 
 void Fault_AddHungupAndCrashImpl(const char* a, const char* b);
 

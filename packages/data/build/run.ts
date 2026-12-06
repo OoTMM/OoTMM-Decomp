@@ -12,7 +12,7 @@ async function codegenConfvars() {
   const data = [
     '#ifndef GENERATED_CONFIG_H',
     '#define GENERATED_CONFIG_H',
-    ...CONFVARS.map((x, i) => `#define CFG_${x} i`),
+    ...CONFVARS.map((x, i) => `#define CFG_${x} 0x${i.toString(16)}`),
     `#define CFG_COUNT ${CONFVARS.length + 1}`,
     '#endif'
   ];
