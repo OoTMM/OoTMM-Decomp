@@ -7,7 +7,7 @@
 - { id: OOT_STICK, draw: DEKU_STICK, name: "a <C0>Deku Stick" }
 - { id: OOT_HOOKSHOT, draw: OOT_HOOKSHOT, name: "the <C1>Hookshot" }
 - { id: OOT_LONGSHOT, draw: LONGSHOT, name: "the <C1>Longshot" }
-- { id: OOT_LENS, draw: LENS_OF_TRUTH, add: [OOT_NORMAL, ITEM_OOT_LENS], name: "the <C1>Lens of Truth" }
+- { id: OOT_LENS, draw: LENS_OF_TRUTH, add: [OOT_NORMAL, ITEM_OOT_LENS_OF_TRUTH], name: "the <C1>Lens of Truth" }
 - { id: OOT_ZELDA_LETTER, draw: ZELDAS_LETTER, name: "<C1>Zelda's Letter" }
 - { id: OOT_OCARINA_TIME, draw: OCARINA_OF_TIME, name: "the <C1>Ocarina of Time" }
 - { id: OOT_HAMMER, draw: HAMMER, name: "the <C1>Megaton Hammer" }
@@ -115,9 +115,9 @@
 - { id: OOT_ARROW_ICE, draw: ARROW_ICE, add: [OOT_NORMAL, ITEM_OOT_ARROW_ICE], name: "the <C1>Ice Arrow" }
 - { id: OOT_ARROW_LIGHT, add: [OOT_NORMAL, ITEM_OOT_ARROW_LIGHT], name: "the <C1>Light Arrow" }
 - { id: OOT_GS_TOKEN, name: "a <C0>Gold Skulltula Token" }
-- { id: OOT_SPELL_FIRE, draw: DINS_FIRE, add: [OOT_NORMAL, ITEM_OOT_SPELL_FIRE], name: "<C1>Din's Fire" }
-- { id: OOT_SPELL_WIND, draw: FARORES_WIND, add: [OOT_NORMAL, ITEM_OOT_SPELL_WIND], name: "<C1>Farore's Wind" }
-- { id: OOT_SPELL_LOVE, draw: NAYRUS_LOVE, add: [OOT_NORMAL, ITEM_OOT_SPELL_LOVE], name: "<C1>Nayru's Love" }
+- { id: OOT_SPELL_FIRE, draw: DINS_FIRE, add: [OOT_NORMAL, ITEM_OOT_DINS_FIRE], name: "<C1>Din's Fire" }
+- { id: OOT_SPELL_WIND, draw: FARORES_WIND, add: [OOT_NORMAL, ITEM_OOT_FARORES_WIND], name: "<C1>Farore's Wind" }
+- { id: OOT_SPELL_LOVE, draw: NAYRUS_LOVE, add: [OOT_NORMAL, ITEM_OOT_NAYRUS_LOVE], name: "<C1>Nayru's Love" }
 - { id: OOT_BULLET_BAG2, name: "the <C1>Large Bullet Bag" }
 - { id: OOT_STICKS_5, name: "<C0>5 Deku Sticks" }
 - { id: OOT_STICKS_10, name: "<C0>10 Deku Sticks" }
@@ -603,7 +603,7 @@
 - { id: MM_MASK_KEATON, draw: MASK_KEATON, add: [MM_NORMAL, ITEM_MM_MASK_KEATON], name: "the <C1>Keaton Mask" }
 - { id: MM_MASK_GARO, draw: MASK_GARO, add: [MM_NORMAL, ITEM_MM_MASK_GARO], name: "the <C1>Garo's Mask" }
 - { id: MM_MASK_ROMANI, draw: MASK_ROMANI, add: [MM_NORMAL, ITEM_MM_MASK_ROMANI], name: "<C1>Romani's Mask" }
-- { id: MM_MASK_TROUPE_LEADER, draw: MASK_CIRCUS_LEADER, add: [MM_NORMAL, ITEM_MM_MASK_TROUPE_LEADER], name: "the <C1>Circus Leader's Mask" }
+- { id: MM_MASK_TROUPE_LEADER, draw: MASK_CIRCUS_LEADER, add: [MM_NORMAL, ITEM_MM_MASK_CIRCUS_LEADER], name: "the <C1>Circus Leader's Mask" }
 - { id: MM_MASK_POSTMAN, draw: MASK_POSTMAN, add: [MM_NORMAL, ITEM_MM_MASK_POSTMAN], name: "the <C1>Postman's Hat" }
 - { id: MM_MASK_COUPLE, draw: MASK_COUPLE, add: [MM_NORMAL, ITEM_MM_MASK_COUPLE], name: "the <C1>Couple's Mask" }
 - { id: MM_MASK_GREAT_FAIRY, draw: MASK_GREAT_FAIRY, add: [MM_NORMAL, ITEM_MM_MASK_GREAT_FAIRY], name: "the <C1>Great Fairy Mask" }
@@ -863,9 +863,9 @@
 - { id: MM_BOMBCHU_BAG_FIRST_10, name: "the <C1>Bombchu Bag" }
 - { id: MM_BOMBCHU_BAG_FIRST_20, name: "the <C1>Bombchu Bag" }
 - { id: MM_FAIRY_BIG, name: "a <C0>Big Fairy" }
-- { id: MM_SPELL_FIRE, name: "<C1>Din's Fire" }
-- { id: MM_SPELL_WIND, name: "<C1>Farore's Wind" }
-- { id: MM_SPELL_LOVE, name: "<C1>Nayru's Love" }
+- { id: MM_SPELL_FIRE, draw: DINS_FIRE, name: "<C1>Din's Fire" }
+- { id: MM_SPELL_WIND, draw: FARORES_WIND, name: "<C1>Farore's Wind" }
+- { id: MM_SPELL_LOVE, draw: NAYRUS_LOVE, name: "<C1>Nayru's Love" }
 - { id: MM_BOOTS_IRON, name: "the <C1>Iron Boots" }
 - { id: MM_BOOTS_HOVER, name: "the <C1>Hover Boots" }
 - { id: MM_TUNIC_GORON, name: "the <C1>Goron Tunic" }

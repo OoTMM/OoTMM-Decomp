@@ -4,6 +4,7 @@ type Gi = {
   id: string;
   draw?: string;
   name?: string;
+  add?: any;
 };
 
 type DrawGi = {
@@ -53,10 +54,30 @@ function itemNameStr(name: string | undefined) {
   return `"${text}"`;
 }
 
+function giAddFunc(gi: Gi): string {
+  let add = gi.add;
+  if (!add) return 'ITEMADD_NONE';
+  if (!Array.isArray(add))
+    add = [add];
+  return `ITEMADD_${add[0]}`;
+}
+
+function giAddParam(gi: Gi): string {
+  let add = gi.add;
+  if (!add) return '0';
+  if (!Array.isArray(add))
+    add = [add];
+  const p = add[1];
+  if (!p)
+    return '0';
+  return p.toString();
+}
+
 function giSource(gi: Gi[]): string {
   return [
     '#include <combo/drawgi.h>',
     '#include <combo/text.h>',
+    '#include <combo/item.h>',
     '',
     'const u8 kGetItemDrawID[] = {',
     ...gi.map((g) => `DRAWGI_${g.draw ?? 'NONE'},`),
@@ -64,6 +85,12 @@ function giSource(gi: Gi[]): string {
     '',
     'const char* kGetItemNames[] = {',
     ...gi.map(g => `${itemNameStr(g.name)},`),
+    '};',
+    'const u8 kGetItemAddFuncIndices[] = {',
+    ...gi.map(g => `${giAddFunc(g)},`),
+    '};',
+    'const u16 kGetItemAddFuncParams[] = {',
+    ...gi.map(g => `${giAddParam(g)},`),
     '};',
   ].join('\n');
 }

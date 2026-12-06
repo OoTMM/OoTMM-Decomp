@@ -32,7 +32,7 @@ u8 gMaskPlayerFormSlotRestrictions[PLAYER_FORM_MAX][MASK_NUM_SLOTS] = {
         false, // SLOT_MM_MASK_GORON
         false, // SLOT_MM_MASK_ROMANI
         false, // SLOT_MM_MASK_CIRCUS_LEADER
-        false, // SLOT_MM_MASK_KAFEIS_MASK
+        false, // SLOT_MM_MASK_KAFEI
         false, // SLOT_MM_MASK_COUPLE
         false, // SLOT_MM_MASK_TRUTH
         false, // SLOT_MM_MASK_ZORA
@@ -59,7 +59,7 @@ u8 gMaskPlayerFormSlotRestrictions[PLAYER_FORM_MAX][MASK_NUM_SLOTS] = {
         true,  // SLOT_MM_MASK_GORON
         false, // SLOT_MM_MASK_ROMANI
         false, // SLOT_MM_MASK_CIRCUS_LEADER
-        false, // SLOT_MM_MASK_KAFEIS_MASK
+        false, // SLOT_MM_MASK_KAFEI
         false, // SLOT_MM_MASK_COUPLE
         false, // SLOT_MM_MASK_TRUTH
         true,  // SLOT_MM_MASK_ZORA
@@ -86,7 +86,7 @@ u8 gMaskPlayerFormSlotRestrictions[PLAYER_FORM_MAX][MASK_NUM_SLOTS] = {
         true,  // SLOT_MM_MASK_GORON
         false, // SLOT_MM_MASK_ROMANI
         false, // SLOT_MM_MASK_CIRCUS_LEADER
-        false, // SLOT_MM_MASK_KAFEIS_MASK
+        false, // SLOT_MM_MASK_KAFEI
         false, // SLOT_MM_MASK_COUPLE
         false, // SLOT_MM_MASK_TRUTH
         true,  // SLOT_MM_MASK_ZORA
@@ -113,7 +113,7 @@ u8 gMaskPlayerFormSlotRestrictions[PLAYER_FORM_MAX][MASK_NUM_SLOTS] = {
         true,  // SLOT_MM_MASK_GORON
         false, // SLOT_MM_MASK_ROMANI
         false, // SLOT_MM_MASK_CIRCUS_LEADER
-        false, // SLOT_MM_MASK_KAFEIS_MASK
+        false, // SLOT_MM_MASK_KAFEI
         false, // SLOT_MM_MASK_COUPLE
         false, // SLOT_MM_MASK_TRUTH
         true,  // SLOT_MM_MASK_ZORA
@@ -140,7 +140,7 @@ u8 gMaskPlayerFormSlotRestrictions[PLAYER_FORM_MAX][MASK_NUM_SLOTS] = {
         true, // SLOT_MM_MASK_GORON
         true, // SLOT_MM_MASK_ROMANI
         true, // SLOT_MM_MASK_CIRCUS_LEADER
-        true, // SLOT_MM_MASK_KAFEIS_MASK
+        true, // SLOT_MM_MASK_KAFEI
         true, // SLOT_MM_MASK_COUPLE
         true, // SLOT_MM_MASK_TRUTH
         true, // SLOT_MM_MASK_ZORA
@@ -173,7 +173,7 @@ u16 sMasksGivenOnMoonBits[] = {
     SET_MOON_MASK_BIT(2, 0x20), // SLOT_MM_MASK_GORON
     SET_MOON_MASK_BIT(0, 0x40), // SLOT_MM_MASK_ROMANI
     SET_MOON_MASK_BIT(0, 0x80), // SLOT_MM_MASK_CIRCUS_LEADER
-    SET_MOON_MASK_BIT(0, 0x2),  // SLOT_MM_MASK_KAFEIS_MASK
+    SET_MOON_MASK_BIT(0, 0x2),  // SLOT_MM_MASK_KAFEI
     SET_MOON_MASK_BIT(1, 0x2),  // SLOT_MM_MASK_COUPLE
     SET_MOON_MASK_BIT(0, 0x1),  // SLOT_MM_MASK_TRUTH
     SET_MOON_MASK_BIT(2, 0x40), // SLOT_MM_MASK_ZORA

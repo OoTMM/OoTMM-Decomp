@@ -755,7 +755,7 @@ MsgScript* EnAl_GetMsgScript(EnAl* this, PlayState* play) {
                 return D_80BDFDD0;
             }
 
-            if (INV_CONTENT(ITEM_MASK_KAFEIS_MASK) != ITEM_MASK_KAFEIS_MASK) {
+            if (INV_CONTENT(ITEM_MASK_KAFEI) != ITEM_MASK_KAFEI) {
                 return D_80BDFE8C;
             }
 

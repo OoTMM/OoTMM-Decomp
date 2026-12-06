@@ -222,7 +222,7 @@
 #define ITEM_MM_MASK_ZORA                               0x34
 #define ITEM_MM_MASK_FIERCE_DEITY                       0x35
 #define ITEM_MM_MASK_TRUTH                              0x36
-#define ITEM_MM_MASK_KAFEIS_MASK                        0x37
+#define ITEM_MM_MASK_KAFEI                              0x37
 #define ITEM_MM_MASK_ALL_NIGHT                          0x38
 #define ITEM_MM_MASK_BUNNY                              0x39
 #define ITEM_MM_MASK_KEATON                             0x3A
@@ -592,7 +592,7 @@
 #define ITEM_MASK_ZORA                      ITEM_MM_MASK_ZORA
 #define ITEM_MASK_FIERCE_DEITY              ITEM_MM_MASK_FIERCE_DEITY
 #define ITEM_MASK_TRUTH                     ITEM_MM_MASK_TRUTH
-#define ITEM_MASK_KAFEIS_MASK               ITEM_MM_MASK_KAFEIS_MASK
+#define ITEM_MASK_KAFEI                     ITEM_MM_MASK_KAFEI
 #define ITEM_MASK_ALL_NIGHT                 ITEM_MM_MASK_ALL_NIGHT
 #define ITEM_MASK_BUNNY                     ITEM_MM_MASK_BUNNY
 #define ITEM_MASK_KEATON                    ITEM_MM_MASK_KEATON
@@ -810,7 +810,7 @@
 #define SLOT_MM_MASK_GORON              0x23
 #define SLOT_MM_MASK_ROMANI             0x24
 #define SLOT_MM_MASK_CIRCUS_LEADER      0x25
-#define SLOT_MM_MASK_KAFEIS_MASK        0x26
+#define SLOT_MM_MASK_KAFEI              0x26
 #define SLOT_MM_MASK_COUPLE             0x27
 #define SLOT_MM_MASK_TRUTH              0x28
 #define SLOT_MM_MASK_ZORA               0x29

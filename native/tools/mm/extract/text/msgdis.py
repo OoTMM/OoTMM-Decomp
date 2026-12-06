@@ -75,7 +75,7 @@ item_ids = {
     0x34: "ITEM_MASK_ZORA",
     0x35: "ITEM_MASK_FIERCE_DEITY",
     0x36: "ITEM_MASK_TRUTH",
-    0x37: "ITEM_MASK_KAFEIS_MASK",
+    0x37: "ITEM_MASK_KAFEI",
     0x38: "ITEM_MASK_ALL_NIGHT",
     0x39: "ITEM_MASK_BUNNY",
     0x3A: "ITEM_MASK_KEATON",
@@ -2558,7 +2558,7 @@ def unique_or_none(lst : List[T]) -> Optional[T]:
     return elem
 
 class MessageDecoder:
-    def __init__(self, control_end : int, control_codes : Dict[int, Tuple[str, str, Optional[Tuple[Callable[[int], str]]]]], 
+    def __init__(self, control_end : int, control_codes : Dict[int, Tuple[str, str, Optional[Tuple[Callable[[int], str]]]]],
                  control_header : Tuple[str, str, Optional[Tuple[Callable[[int], str]]]], extraction_charmap : Dict[int, str]) -> None:
         self.control_end : int = control_end
         self.control_codes : Dict[int, Tuple[str, str, Optional[Tuple[Callable[[int], str]]]]] = control_codes
@@ -2604,10 +2604,10 @@ class MessageDecoder:
                 return f"{sfx_ids[c]} - SFX_FLAG"
         except KeyError:
             return f"0x{c:04X}"
-        
+
     def format_byte_hex(self, c: int) -> str:
         return f"0x{c:02X}"
-    
+
     def format_2byte_hex(self, c: int) -> str:
         return f"0x{c:04X}"
 
@@ -2924,7 +2924,7 @@ class MessageDecoderNES(MessageDecoder):
             0xFF: ("DEKU_PLAYGROUND_NAME_DAY_3", "", None)
         }
         control_header = (
-            "HEADER", "hbhhhh", 
+            "HEADER", "hbhhhh",
             (
                 self.format_2byte_hex, self.format_byte_hex, self.format_text_id,
                 self.format_2byte_hex, self.format_2byte_hex, self.format_2byte_hex,
@@ -3064,7 +3064,7 @@ class MessageEntry:
 
         return out
 
-def collect_messages(message_tables : List[Optional[MessageTableDesc]], baserom_segments_dir : Path, 
+def collect_messages(message_tables : List[Optional[MessageTableDesc]], baserom_segments_dir : Path,
                      version_info : GameVersionInfo, code_vram : int, code_bin : bytes):
 
     messages : Dict[int,MessageEntry] = {}

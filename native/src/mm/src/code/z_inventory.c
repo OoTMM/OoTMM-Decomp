@@ -163,7 +163,7 @@ TexturePtr gItemIcons[] = {
     gItemIconZoraMaskTex,            // ITEM_MASK_ZORA
     gItemIconFierceDeityMaskTex,     // ITEM_MASK_FIERCE_DEITY
     gItemIconMaskOfTruthTex,         // ITEM_MASK_TRUTH
-    gItemIconKafeisMaskTex,          // ITEM_MASK_KAFEIS_MASK
+    gItemIconKafeisMaskTex,          // ITEM_MASK_KAFEI
     gItemIconAllNightMaskTex,        // ITEM_MASK_ALL_NIGHT
     gItemIconBunnyHoodTex,           // ITEM_MASK_BUNNY
     gItemIconKeatonMaskTex,          // ITEM_MASK_KEATON
@@ -713,7 +713,7 @@ u8 gPlayerFormItemRestrictions[PLAYER_FORM_MAX][114] = {
         false, // ITEM_MASK_ZORA
         true,  // ITEM_MASK_FIERCE_DEITY
         false, // ITEM_MASK_TRUTH
-        false, // ITEM_MASK_KAFEIS_MASK
+        false, // ITEM_MASK_KAFEI
         false, // ITEM_MASK_ALL_NIGHT
         false, // ITEM_MASK_BUNNY
         false, // ITEM_MASK_KEATON
@@ -830,7 +830,7 @@ u8 gPlayerFormItemRestrictions[PLAYER_FORM_MAX][114] = {
         true,  // ITEM_MASK_ZORA
         true,  // ITEM_MASK_FIERCE_DEITY
         false, // ITEM_MASK_TRUTH
-        false, // ITEM_MASK_KAFEIS_MASK
+        false, // ITEM_MASK_KAFEI
         false, // ITEM_MASK_ALL_NIGHT
         false, // ITEM_MASK_BUNNY
         false, // ITEM_MASK_KEATON
@@ -947,7 +947,7 @@ u8 gPlayerFormItemRestrictions[PLAYER_FORM_MAX][114] = {
         true,  // ITEM_MASK_ZORA
         true,  // ITEM_MASK_FIERCE_DEITY
         false, // ITEM_MASK_TRUTH
-        false, // ITEM_MASK_KAFEIS_MASK
+        false, // ITEM_MASK_KAFEI
         false, // ITEM_MASK_ALL_NIGHT
         false, // ITEM_MASK_BUNNY
         false, // ITEM_MASK_KEATON
@@ -1064,7 +1064,7 @@ u8 gPlayerFormItemRestrictions[PLAYER_FORM_MAX][114] = {
         true,  // ITEM_MASK_ZORA
         true,  // ITEM_MASK_FIERCE_DEITY
         false, // ITEM_MASK_TRUTH
-        false, // ITEM_MASK_KAFEIS_MASK
+        false, // ITEM_MASK_KAFEI
         false, // ITEM_MASK_ALL_NIGHT
         false, // ITEM_MASK_BUNNY
         false, // ITEM_MASK_KEATON
@@ -1181,7 +1181,7 @@ u8 gPlayerFormItemRestrictions[PLAYER_FORM_MAX][114] = {
         true,  // ITEM_MASK_ZORA
         true,  // ITEM_MASK_FIERCE_DEITY
         true,  // ITEM_MASK_TRUTH
-        true,  // ITEM_MASK_KAFEIS_MASK
+        true,  // ITEM_MASK_KAFEI
         true,  // ITEM_MASK_ALL_NIGHT
         true,  // ITEM_MASK_BUNNY
         true,  // ITEM_MASK_KEATON
