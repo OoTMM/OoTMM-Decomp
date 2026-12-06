@@ -1,6 +1,7 @@
 #ifndef SAVE_H
 #define SAVE_H
 
+#include <combo/util.h>
 #include <combo/save/oot.h>
 #include <combo/save/mm.h>
 #include <combo/save/custom.h>
@@ -9,14 +10,22 @@
 
 typedef struct
 {
-    char        magic[16];
-    OotSave     oot;
-    MmSave      mm;
-    CustomSave  custom;
-    u8          unused[0x6000 - sizeof(OotSave) - sizeof(MmSave) - 16 - 4];
-    u32         checksum;
+    union
+    {
+        struct
+        {
+            char        magic[16];
+            OotSave     oot;
+            MmSave      mm;
+            CustomSave  custom;
+        };
+        u8 raw[0x6000 - 4];
+    };
+    u32 checksum;
 }
 Save;
+
+static_assert(sizeof(Save) == 0x6000, "Unexpected save size");
 
 typedef union
 {

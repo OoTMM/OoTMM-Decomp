@@ -51,36 +51,6 @@ typedef enum {
 } UpgradeType;
 
 typedef enum {
-    /* 0x00 */ QUEST_REMAINS_ODOLWA,
-    /* 0x01 */ QUEST_REMAINS_GOHT,
-    /* 0x02 */ QUEST_REMAINS_GYORG,
-    /* 0x03 */ QUEST_REMAINS_TWINMOLD,
-    /* 0x04 */ QUEST_SHIELD,
-    /* 0x05 */ QUEST_SWORD,
-    /* 0x06 */ QUEST_SONG_SONATA,
-    /* 0x07 */ QUEST_SONG_LULLABY,
-    /* 0x08 */ QUEST_SONG_BOSSA_NOVA,
-    /* 0x09 */ QUEST_SONG_ELEGY,
-    /* 0x0A */ QUEST_SONG_OATH,
-    /* 0x0B */ QUEST_SONG_SARIA,
-    /* 0x0C */ QUEST_SONG_TIME,
-    /* 0x0D */ QUEST_SONG_HEALING,
-    /* 0x0E */ QUEST_SONG_EPONA,
-    /* 0x0F */ QUEST_SONG_SOARING,
-    /* 0x10 */ QUEST_SONG_STORMS,
-    /* 0x11 */ QUEST_SONG_SUN,
-    /* 0x12 */ QUEST_BOMBERS_NOTEBOOK, // Obtained Bombers Notebook
-    /* 0x13 */ QUEST_QUIVER,
-    /* 0x14 */ QUEST_BOMB_BAG,
-    /* 0x15 */ QUEST_SKULL_TOKEN,
-    /* 0x16 */ QUEST_HEART_PIECE,  // for `pauseCtx->cursorPoint[PAUSE_QUEST]`
-    /* 0x17 */ QUEST_17, // Used in a conditional for quest cursors
-    /* 0x18 */ QUEST_SONG_LULLABY_INTRO,
-    /* 0x19 */ QUEST_PICTOGRAPH, // A photo from the pictograph box is saved
-    /* 0x1C */ QUEST_HEART_PIECE_COUNT = 0x1C
-} QuestItem;
-
-typedef enum {
     /* -1 */ DUNGEON_NONE = -1,
     /*  0 */ DUNGEON_BOSS_KEY,
     /*  1 */ DUNGEON_COMPASS,

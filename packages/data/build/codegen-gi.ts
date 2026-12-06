@@ -78,6 +78,7 @@ function giSource(gi: Gi[]): string {
     '#include <combo/drawgi.h>',
     '#include <combo/text.h>',
     '#include <combo/item.h>',
+    '#include <combo/save.h>',
     '',
     'const u8 kGetItemDrawID[] = {',
     ...gi.map((g) => `DRAWGI_${g.draw ?? 'NONE'},`),

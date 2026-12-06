@@ -1,0 +1,119 @@
+#ifndef COMBO_ITEM_QUEST_ID_H
+#define COMBO_ITEM_QUEST_ID_H
+
+#define QUEST_OOT_MEDALLION_FOREST      0x00
+#define QUEST_OOT_MEDALLION_FIRE        0x01
+#define QUEST_OOT_MEDALLION_WATER       0x02
+#define QUEST_OOT_MEDALLION_SPIRIT      0x03
+#define QUEST_OOT_MEDALLION_SHADOW      0x04
+#define QUEST_OOT_MEDALLION_LIGHT       0x05
+#define QUEST_OOT_SONG_MINUET           0x06
+#define QUEST_OOT_SONG_BOLERO           0x07
+#define QUEST_OOT_SONG_SERENADE         0x08
+#define QUEST_OOT_SONG_REQUIEM          0x09
+#define QUEST_OOT_SONG_NOCTURNE         0x0A
+#define QUEST_OOT_SONG_PRELUDE          0x0B
+#define QUEST_OOT_SONG_LULLABY          0x0C
+#define QUEST_OOT_SONG_EPONA            0x0D
+#define QUEST_OOT_SONG_SARIA            0x0E
+#define QUEST_OOT_SONG_SUN              0x0F
+#define QUEST_OOT_SONG_TIME             0x10
+#define QUEST_OOT_SONG_STORMS           0x11
+#define QUEST_OOT_KOKIRI_EMERALD        0x12
+#define QUEST_OOT_GORON_RUBY            0x13
+#define QUEST_OOT_ZORA_SAPPHIRE         0x14
+#define QUEST_OOT_STONE_OF_AGONY        0x15
+#define QUEST_OOT_GERUDOS_CARD          0x16
+#define QUEST_OOT_SKULL_TOKEN           0x17
+#define QUEST_OOT_HEART_PIECE           0x18
+#define QUEST_OOT_HEART_PIECE_COUNT     0x1C
+
+#define QUEST_MM_REMAINS_ODOLWA         0x00
+#define QUEST_MM_REMAINS_GOHT           0x01
+#define QUEST_MM_REMAINS_GYORG          0x02
+#define QUEST_MM_REMAINS_TWINMOLD       0x03
+#define QUEST_MM_SHIELD                 0x04
+#define QUEST_MM_SWORD                  0x05
+#define QUEST_MM_SONG_SONATA            0x06
+#define QUEST_MM_SONG_LULLABY           0x07
+#define QUEST_MM_SONG_BOSSA_NOVA        0x08
+#define QUEST_MM_SONG_ELEGY             0x09
+#define QUEST_MM_SONG_OATH              0x0A
+#define QUEST_MM_SONG_SARIA             0x0B
+#define QUEST_MM_SONG_TIME              0x0C
+#define QUEST_MM_SONG_HEALING           0x0D
+#define QUEST_MM_SONG_EPONA             0x0E
+#define QUEST_MM_SONG_SOARING           0x0F
+#define QUEST_MM_SONG_STORMS            0x10
+#define QUEST_MM_SONG_SUN               0x11
+#define QUEST_MM_BOMBERS_NOTEBOOK       0x12
+#define QUEST_MM_QUIVER                 0x13
+#define QUEST_MM_BOMB_BAG               0x14
+#define QUEST_MM_SKULL_TOKEN            0x15
+#define QUEST_MM_HEART_PIECE            0x16
+#define QUEST_MM_17                     0x17
+#define QUEST_MM_SONG_LULLABY_INTRO     0x18
+#define QUEST_MM_PICTOGRAPH             0x19
+#define QUEST_MM_HEART_PIECE_COUNT      0x1C
+
+#if defined(__OOT__)
+# define QUEST_MEDALLION_FOREST          QUEST_OOT_MEDALLION_FOREST
+# define QUEST_MEDALLION_FIRE            QUEST_OOT_MEDALLION_FIRE
+# define QUEST_MEDALLION_WATER           QUEST_OOT_MEDALLION_WATER
+# define QUEST_MEDALLION_SPIRIT          QUEST_OOT_MEDALLION_SPIRIT
+# define QUEST_MEDALLION_SHADOW          QUEST_OOT_MEDALLION_SHADOW
+# define QUEST_MEDALLION_LIGHT           QUEST_OOT_MEDALLION_LIGHT
+# define QUEST_SONG_MINUET               QUEST_OOT_SONG_MINUET
+# define QUEST_SONG_BOLERO               QUEST_OOT_SONG_BOLERO
+# define QUEST_SONG_SERENADE             QUEST_OOT_SONG_SERENADE
+# define QUEST_SONG_REQUIEM              QUEST_OOT_SONG_REQUIEM
+# define QUEST_SONG_NOCTURNE             QUEST_OOT_SONG_NOCTURNE
+# define QUEST_SONG_PRELUDE              QUEST_OOT_SONG_PRELUDE
+# define QUEST_SONG_LULLABY              QUEST_OOT_SONG_LULLABY
+# define QUEST_SONG_EPONA                QUEST_OOT_SONG_EPONA
+# define QUEST_SONG_SARIA                QUEST_OOT_SONG_SARIA
+# define QUEST_SONG_SUN                  QUEST_OOT_SONG_SUN
+# define QUEST_SONG_TIME                 QUEST_OOT_SONG_TIME
+# define QUEST_SONG_STORMS               QUEST_OOT_SONG_STORMS
+# define QUEST_KOKIRI_EMERALD            QUEST_OOT_KOKIRI_EMERALD
+# define QUEST_GORON_RUBY                QUEST_OOT_GORON_RUBY
+# define QUEST_ZORA_SAPPHIRE             QUEST_OOT_ZORA_SAPPHIRE
+# define QUEST_STONE_OF_AGONY            QUEST_OOT_STONE_OF_AGONY
+# define QUEST_GERUDOS_CARD              QUEST_OOT_GERUDOS_CARD
+# define QUEST_SKULL_TOKEN               QUEST_OOT_SKULL_TOKEN
+# define QUEST_HEART_PIECE               QUEST_OOT_HEART_PIECE
+# define QUEST_HEART_PIECE_COUNT         QUEST_OOT_HEART_PIECE_COUNT
+#endif
+
+#if defined(__MM__)
+# define QUEST_REMAINS_ODOLWA          QUEST_MM_REMAINS_ODOLWA
+# define QUEST_REMAINS_GOHT            QUEST_MM_REMAINS_GOHT
+# define QUEST_REMAINS_GYORG           QUEST_MM_REMAINS_GYORG
+# define QUEST_REMAINS_TWINMOLD        QUEST_MM_REMAINS_TWINMOLD
+# define QUEST_SHIELD                  QUEST_MM_SHIELD
+# define QUEST_SWORD                   QUEST_MM_SWORD
+# define QUEST_SONG_SONATA             QUEST_MM_SONG_SONATA
+# define QUEST_SONG_LULLABY            QUEST_MM_SONG_LULLABY
+# define QUEST_SONG_BOSSA_NOVA         QUEST_MM_SONG_BOSSA_NOVA
+# define QUEST_SONG_ELEGY              QUEST_MM_SONG_ELEGY
+# define QUEST_SONG_OATH               QUEST_MM_SONG_OATH
+# define QUEST_SONG_SARIA              QUEST_MM_SONG_SARIA
+# define QUEST_SONG_TIME               QUEST_MM_SONG_TIME
+# define QUEST_SONG_HEALING            QUEST_MM_SONG_HEALING
+# define QUEST_SONG_EPONA              QUEST_MM_SONG_EPONA
+# define QUEST_SONG_SOARING            QUEST_MM_SONG_SOARING
+# define QUEST_SONG_STORMS             QUEST_MM_SONG_STORMS
+# define QUEST_SONG_SUN                QUEST_MM_SONG_SUN
+# define QUEST_BOMBERS_NOTEBOOK        QUEST_MM_BOMBERS_NOTEBOOK
+# define QUEST_QUIVER                  QUEST_MM_QUIVER
+# define QUEST_BOMB_BAG                QUEST_MM_BOMB_BAG
+# define QUEST_SKULL_TOKEN             QUEST_MM_SKULL_TOKEN
+# define QUEST_HEART_PIECE             QUEST_MM_HEART_PIECE
+# define QUEST_17                      QUEST_MM_17
+# define QUEST_SONG_LULLABY_INTRO      QUEST_MM_SONG_LULLABY_INTRO
+# define QUEST_PICTOGRAPH              QUEST_MM_PICTOGRAPH
+# define QUEST_HEART_PIECE_COUNT       QUEST_MM_HEART_PIECE_COUNT
+#endif
+
+#endif
+
