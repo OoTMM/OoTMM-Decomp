@@ -11,15 +11,40 @@ typedef struct OotItemEquips {
 } OotItemEquips; // size = 0x0A
 
 typedef struct OotInventory {
-    /* 0x00 */ u8 items[24];
-    /* 0x18 */ s8 ammo[16];
-    /* 0x28 */ u16 equipment; // a mask where each nibble corresponds to a type of equipment `EquipmentType`, and each bit to an owned piece `EquipInv*`
-    /* 0x2C */ u32 upgrades;
-    /* 0x30 */ u32 questItems;
-    /* 0x34 */ u8 dungeonItems[20];
-    /* 0x48 */ s8 dungeonKeys[19];
-    /* 0x5B */ s8 defenseHearts;
-    /* 0x5C */ s16 gsTokens;
+    u8 items[24];
+    s8 ammo[16];
+    union
+    {
+        u16 equipment;
+        struct
+        {
+            u16  boots:4;
+            u16  tunics:4;
+            u16  shields:4;
+            u16  swords:4;
+        };
+    };
+    union
+    {
+        u32 upgrades;
+        struct
+        {
+            u32  upgradesUnused:9;
+            u32  dekuNut:3;
+            u32  dekuStick:3;
+            u32  bulletBag:3;
+            u32  wallet:2;
+            u32  dive:3;
+            u32  strength:3;
+            u32  bombBag:3;
+            u32  quiver:3;
+        };
+    };
+    u32 questItems;
+    u8 dungeonItems[20];
+    s8 dungeonKeys[19];
+    s8 defenseHearts;
+    s16 gsTokens;
 } OotInventory; // size = 0x5E
 
 typedef struct OotSavedSceneFlags {

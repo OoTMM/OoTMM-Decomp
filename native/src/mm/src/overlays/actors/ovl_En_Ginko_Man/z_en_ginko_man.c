@@ -424,8 +424,7 @@ void EnGinkoMan_WaitForDialogueInput(EnGinkoMan* this, PlayState* play) {
                     Actor_ChangeAnimationByInfo(&this->skelAnime, sAnimationInfo, GINKO_ANIM_LEGSMACKING);
                     Message_StartTextbox(play, 0x476, &this->actor);
                     this->curTextId = 0x476;
-                } else if (CUR_CAPACITY(UPG_WALLET) <
-                           (play->msgCtx.rupeesSelected + gMmSave.saveInfo.playerData.rupees)) {
+                } else if (CUR_CAPACITY(UPG_WALLET) < (play->msgCtx.rupeesSelected + gMmSave.saveInfo.playerData.rupees)) {
                     // check if wallet is big enough
                     Audio_PlaySfx(NA_SE_SY_ERROR);
                     Message_StartTextbox(play, 0x475, &this->actor);

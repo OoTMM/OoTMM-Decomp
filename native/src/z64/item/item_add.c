@@ -267,25 +267,29 @@ int ItemAdd_ShieldMm(PlayState* play, s16 gi, u16 param)
 
 int ItemAdd_Tunic(PlayState* play, s16 gi, u16 param)
 {
-    // Dummy
+    gOotSave.info.inventory.tunics |= (1 << (param - 1));
     return 0;
 }
 
 int ItemAdd_Boots(PlayState* play, s16 gi, u16 param)
 {
-    // Dummy
+    gOotSave.info.inventory.boots |= (1 << (param - 1));
     return 0;
 }
 
 int ItemAdd_StrengthOot(PlayState* play, s16 gi, u16 param)
 {
-    // Dummy
+    if (param > gOotSave.info.inventory.strength)
+        gOotSave.info.inventory.strength = param;
     return 0;
 }
 
 int ItemAdd_ScaleOot(PlayState* play, s16 gi, u16 param)
 {
-    // Dummy
+    // TODO: Handle broze scale
+    param--;
+    if (param > gOotSave.info.inventory.dive)
+        gOotSave.info.inventory.dive = param;
     return 0;
 }
 
